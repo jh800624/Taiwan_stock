@@ -440,8 +440,12 @@ function staticToYahoo(h,interval,range){
     indicators:{quote:[{open:rows.map(r=>r.o),high:rows.map(r=>r.h),low:rows.map(r=>r.l),close:rows.map(r=>r.c),volume:rows.map(r=>r.v)}]}};
 }
 async function yahooFetch(sym,interval,range){
-  const published=await loadStaticHistory(sym);
-  if(published&&Array.isArray(published.t)&&published.t.length)return staticToYahoo(published,interval,range);
+  // 使用者只輸入代號時預設 .TW；上櫃股票的靜態檔是 .TWO，所以兩個都試。
+  const candidates=sym.endsWith('.TW')?[sym,sym+'O']:[sym];
+  for(const candidate of candidates){
+    const published=await loadStaticHistory(candidate);
+    if(published&&Array.isArray(published.t)&&published.t.length)return staticToYahoo(published,interval,range);
+  }
   const t=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=${interval}&range=${range}&includePrePost=false`;
   let lastErr;
   for(const mkP of PROXIES){try{const res=await fetch(mkP(t),{signal:AbortSignal.timeout(12000)});if(!res.ok)throw new Error('HTTP '+res.status);const txt=await res.text();if(!txt||!txt.trim())throw new Error('empty');const j=JSON.parse(txt);const r=j?.chart?.result?.[0];if(!r)throw new Error('no result');return r;}catch(e){lastErr=e;}}
@@ -453,7 +457,7 @@ function parseYahoo(r){
   const m=r.meta||{};return{candles:cs,name:m.longName||m.shortName||m.symbol||''};
 }
 function buildWeekly(d){const w={};d.forEach(c=>{const p=c.date.split('/'),dt=new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2]));const diff=dt.getDay()===0?-6:1-dt.getDay(),mon=new Date(dt);mon.setDate(dt.getDate()+diff);const key=mon.toISOString().slice(0,10);if(!w[key]){w[key]={date:c.date,open:c.open,high:c.high,low:c.low,close:c.close};}else{if(c.high>w[key].high)w[key].high=c.high;if(c.low<w[key].low)w[key].low=c.low;w[key].close=c.close;}});return Object.values(w);}
-function normalize(s){s=s.trim().toUpperCase();if(/^\d{4,5}$/.test(s))s+='.TW';return s;}
+function normalize(s){s=s.trim().toUpperCase();if(/^\d{4,6}[A-Z]?$/.test(s))s+='.TW';return s;}
 function parseSymbols(txt){return txt.split(/[\n,\s]+/).map(s=>s.trim()).filter(s=>s).map(normalize);}
 function calcMAs(arr){const ma=n=>{if(arr.length<n)return null;return Math.round(arr.slice(-n).reduce((a,b)=>a+b,0)/n*100)/100;};return{ma5:ma(5),ma10:ma(10),ma20:ma(20),ma60:ma(60)};}
 
