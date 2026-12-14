@@ -1,0 +1,45 @@
+name: Refresh stock list (quarterly)
+
+on:
+  schedule:
+    # 22:20 UTC on Jan/Apr/Jul/Oct 1st = Taiwan 06:20 on the 2nd.
+    - cron: '20 22 1 1,4,7,10 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-list
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+      - name: Download official market snapshot
+        run: python scripts/fetch_market_universe.py
+      - name: Clean builtin stock list
+        run: python scripts/refresh_builtin_stocks.py --report "$RUNNER_TEMP/stock-list-report.json" | tee "$RUNNER_TEMP/stock-list-report.txt"
+      - name: Commit if changed
+        run: |
+          if [ -z "$(git status --porcelain -- index.html data/market-universe.json)" ]; then
+            echo "Stock list already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/market-universe.json
+          git commit -q -F - <<EOF
+          chore: quarterly stock list refresh
+
+          $(cat "$RUNNER_TEMP/stock-list-report.txt")
+          EOF
+          git push
