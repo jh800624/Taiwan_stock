@@ -24,6 +24,7 @@ REQUEST_PAUSE_SECONDS = 0.25
 REQUEST_TIMEOUT_SECONDS = 20
 MIN_SUCCESS_RATIO = 0.5
 EXTRA_SYMBOLS = [
+    ("00770.TW", "國泰北美科技"),  # 持股，常不在成交值前 300
     ("^TWII", "加權指數"),
     ("^GSPC", "S&P 500"),
     ("^IXIC", "Nasdaq"),
