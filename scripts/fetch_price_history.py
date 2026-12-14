@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Download daily price history for GitHub Pages so the site needs no CORS proxy.
+
+Output (written to --out, published to the `market-data` branch by the workflow):
+  history/<symbol>.json  compact daily OHLCV, about two years
+  summary.json           latest close, change and moving averages per symbol
+"""
+
+import argparse
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import re
+import time
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+UNIVERSE_FILE = ROOT / "data" / "market-universe.json"
+INDEX_FILE = ROOT / "index.html"
+CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=1d&range=2y&includePrePost=false"
+TOP_N_BY_TURNOVER = 300
+REQUEST_PAUSE_SECONDS = 0.25
+REQUEST_TIMEOUT_SECONDS = 20
+MIN_SUCCESS_RATIO = 0.5
+EXTRA_SYMBOLS = [
+    ("^TWII", "加權指數"),
+    ("^GSPC", "S&P 500"),
+    ("^IXIC", "Nasdaq"),
+    ("^SOX", "費城半導體"),
+    ("^VIX", "VIX"),
+    ("^TNX", "美國10年債殖利率"),
+    ("DX-Y.NYB", "美元指數"),
+    ("CL=F", "WTI原油"),
+    ("BZ=F", "Brent原油"),
+    ("TSM", "台積電ADR"),
+    ("NVDA", "NVIDIA"),
+    ("AMD", "AMD"),
+    ("AVGO", "Broadcom"),
+    ("MU", "Micron"),
+    ("TWD=X", "美元兌新台幣"),
+]
+
+
+def parse_builtin_stocks(html: str):
+    match = re.search(r"const ALL_STOCKS=(\[.*?\]\]);", html, re.S)
+    if not match:
+        return []
+    return [(str(code), str(name)) for code, name in json.loads(match.group(1))]
+
+
+def select_symbols(rows, builtin, top_n, extras):
+    market_of = {row["code"]: row.get("market", "TW") for row in rows}
+    ranked = sorted(rows, key=lambda row: row.get("turnover", 0), reverse=True)[:top_n]
+    candidates = [(row["code"], row["name"]) for row in ranked] + list(builtin)
+    selected, seen = [], set()
+    for code, name in candidates:
+        symbol = f"{code}.{market_of.get(code, 'TW')}"
+        if symbol not in seen:
+            seen.add(symbol)
+            selected.append({"symbol": symbol, "name": name})
+    for symbol, name in extras:
+        if symbol not in seen:
+            seen.add(symbol)
+            selected.append({"symbol": symbol, "name": name})
+    return selected
+
+
+def parse_chart(payload):
+    chart = payload.get("chart") or {}
+    results = chart.get("result")
+    if not results:
+        raise ValueError(f"no chart result: {chart.get('error')}")
+    result = results[0]
+    quote_block = (result.get("indicators") or {}).get("quote") or [{}]
+    q = quote_block[0]
+    series = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": []}
+    for i, ts in enumerate(result.get("timestamp") or []):
+        close = q.get("close", [None])[i] if i < len(q.get("close", [])) else None
+        if close is None:
+            continue
+        pick = lambda key: q.get(key, [None])[i] if i < len(q.get(key, [])) else None  # noqa: E731
+        series["t"].append(ts)
+        series["o"].append(round(pick("open") or close, 4))
+        series["h"].append(round(pick("high") or close, 4))
+        series["l"].append(round(pick("low") or close, 4))
+        series["c"].append(round(close, 4))
+        series["v"].append(int(pick("volume") or 0))
+    meta = result.get("meta") or {}
+    series["name"] = meta.get("longName") or meta.get("shortName") or ""
+    return series
+
+
+def moving_average(closes, n):
+    if len(closes) < n:
+        return None
+    return round(sum(closes[-n:]) / n, 2)
+
+
+def summarize(symbol, name, series):
+    closes = series["c"]
+    close = closes[-1]
+    prev = closes[-2] if len(closes) > 1 else None
+    ma20 = moving_average(closes, 20)
+    return {
+        "symbol": symbol,
+        "name": name or series.get("name", ""),
+        "date": datetime.fromtimestamp(series["t"][-1], timezone.utc).strftime("%Y-%m-%d"),
+        "close": close,
+        "change": round(close - prev, 4) if prev else None,
+        "changePct": round((close - prev) / prev * 100, 2) if prev else None,
+        "ma5": moving_average(closes, 5),
+        "ma20": ma20,
+        "ma60": moving_average(closes, 60),
+        "aboveMa20": None if ma20 is None else close >= ma20,
+    }
+
+
+def fetch_chart(symbol):
+    request = Request(CHART_URL.format(symbol=quote(symbol)), headers={"User-Agent": "Mozilla/5.0 Taiwan-stock-pages-updater/1.0"})
+    with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+        return json.load(response)
+
+
+def safe_filename(symbol):
+    return re.sub(r"[^A-Za-z0-9._=-]", "_", symbol) + ".json"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default="out")
+    parser.add_argument("--limit", type=int, default=0, help="only fetch the first N symbols (testing)")
+    args = parser.parse_args()
+
+    universe = json.loads(UNIVERSE_FILE.read_text(encoding="utf-8")).get("rows", [])
+    builtin = parse_builtin_stocks(INDEX_FILE.read_text(encoding="utf-8"))
+    symbols = select_symbols(universe, builtin, TOP_N_BY_TURNOVER, EXTRA_SYMBOLS)
+    if args.limit:
+        symbols = symbols[: args.limit]
+
+    out = Path(args.out)
+    (out / "history").mkdir(parents=True, exist_ok=True)
+    summaries, failed = [], []
+    for item in symbols:
+        symbol = item["symbol"]
+        try:
+            series = parse_chart(fetch_chart(symbol))
+            if not series["c"]:
+                raise ValueError("empty series")
+            (out / "history" / safe_filename(symbol)).write_text(json.dumps({"symbol": symbol, **series}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            summaries.append(summarize(symbol, item["name"], series))
+        except Exception as error:  # keep going; one bad symbol must not stop the run
+            print(f"{symbol} failed: {error}")
+            failed.append(symbol)
+        time.sleep(REQUEST_PAUSE_SECONDS)
+
+    if len(summaries) < len(symbols) * MIN_SUCCESS_RATIO:
+        raise RuntimeError(f"Only {len(summaries)}/{len(symbols)} symbols succeeded; not publishing.")
+
+    payload = {
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source": "Yahoo Finance chart API (daily, 2y)",
+        "count": len(summaries),
+        "failed": failed,
+        "symbols": summaries,
+    }
+    (out / "summary.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Wrote {len(summaries)} symbols ({len(failed)} failed) to {out}")
+
+
+if __name__ == "__main__":
+    main()
