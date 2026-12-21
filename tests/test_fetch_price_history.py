@@ -1,3 +1,4 @@
+from datetime import datetime
 import sys
 import unittest
 from pathlib import Path
@@ -89,6 +90,45 @@ class SummaryTest(unittest.TestCase):
         self.assertFalse(summary["aboveMa20"])
         self.assertEqual(summary["ma60"], 99.83)
         self.assertIsNone(fph.summarize("X", "", fph.parse_chart(chart_payload(closes[:30])))["ma60"])
+
+
+class FreshnessTest(unittest.TestCase):
+    # 2026-12-21 (Mon) 09:00 Taipei = 01:00 UTC, the timestamp Yahoo gives a Taiwan daily bar.
+    BAR_1221 = 1_797_814_800
+    BAR_1218 = BAR_1221 - 3 * 86_400
+
+    def at(self, text):
+        return datetime.fromisoformat(text)
+
+    def series(self):
+        return {"t": [self.BAR_1218, self.BAR_1221], "o": [1, 2], "h": [1, 2], "l": [1, 2], "c": [1.0, 2.0], "v": [1, 2]}
+
+    def test_drops_todays_taiwan_bar_before_close_settles(self):
+        result = fph.drop_intraday_bar("2330.TW", self.series(), self.at("2026-12-21T02:14:00+00:00"))
+        self.assertEqual(result["c"], [1.0])
+        self.assertEqual(len(result["t"]), 1)
+
+    def test_keeps_todays_taiwan_bar_after_close(self):
+        result = fph.drop_intraday_bar("^TWII", self.series(), self.at("2026-12-21T06:10:00+00:00"))
+        self.assertEqual(result["c"], [1.0, 2.0])
+
+    def test_keeps_us_symbols_untouched(self):
+        result = fph.drop_intraday_bar("TSM", self.series(), self.at("2026-12-21T02:14:00+00:00"))
+        self.assertEqual(result["c"], [1.0, 2.0])
+
+    def test_keeps_previous_day_bar_when_run_is_next_morning(self):
+        series = self.series()
+        for key in series:
+            series[key] = series[key][:1]
+        result = fph.drop_intraday_bar("2330.TW", series, self.at("2026-12-21T02:14:00+00:00"))
+        self.assertEqual(result["c"], [1.0])
+
+    def test_already_fresh_only_after_todays_close(self):
+        now = self.at("2026-12-21T09:30:00+00:00")
+        self.assertTrue(fph.already_fresh({"generatedAt": "2026-12-21T06:12:00+00:00"}, now))
+        self.assertFalse(fph.already_fresh({"generatedAt": "2026-12-21T02:14:00+00:00"}, now))
+        self.assertFalse(fph.already_fresh({"generatedAt": "2026-12-18T12:36:33+00:00"}, now))
+        self.assertFalse(fph.already_fresh(None, now))
 
 
 if __name__ == "__main__":

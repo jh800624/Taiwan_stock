@@ -8,7 +8,15 @@ on:
       - 'scripts/fetch_price_history.py'
   schedule:
     # 06:10 UTC = Taiwan 14:10, after the 13:30 close settles (weekdays).
-    - cron: '10 6 * * 1-5'
+    # GitHub often starts scheduled runs hours late or drops them, so the same
+    # job is queued several times; the first one that runs after the close does
+    # the work and the later ones see fresh data and exit early.
+    - cron: '10 6 * * 1-5'   # 14:10 Taipei
+    - cron: '50 6 * * 1-5'   # 14:50
+    - cron: '40 7 * * 1-5'   # 15:40
+    - cron: '40 8 * * 1-5'   # 16:40
+    - cron: '10 10 * * 1-5'  # 18:10
+    - cron: '10 12 * * 1-5'  # 20:10
   workflow_dispatch:
 
 permissions:
@@ -29,9 +37,19 @@ jobs:
           python-version: '3.12'
       - name: Unit tests
         run: python -m unittest discover -s tests
+      - name: Read current market-data summary
+        if: github.event_name == 'schedule'
+        run: |
+          git fetch -q --depth=1 origin market-data && git show origin/market-data:summary.json > "$RUNNER_TEMP/current-summary.json" || echo "no market-data yet"
       - name: Download daily history
-        run: python scripts/fetch_price_history.py --out market-data
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python scripts/fetch_price_history.py --out market-data --skip-if-fresh "$RUNNER_TEMP/current-summary.json"
+          else
+            python scripts/fetch_price_history.py --out market-data
+          fi
       - name: Publish to market-data branch (single commit, history replaced)
+        if: hashFiles('market-data/.skip') == ''
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

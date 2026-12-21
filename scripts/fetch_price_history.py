@@ -7,7 +7,7 @@ Output (written to --out, published to the `market-data` branch by the workflow)
 """
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import re
@@ -23,6 +23,9 @@ TOP_N_BY_TURNOVER = 300
 REQUEST_PAUSE_SECONDS = 0.25
 REQUEST_TIMEOUT_SECONDS = 20
 MIN_SUCCESS_RATIO = 0.5
+TAIPEI = timezone(timedelta(hours=8))
+# 台股 13:30 收盤；13:45 之後的資料才當作當日收盤，之前抓到的是盤中價。
+TW_CLOSE_SETTLED = (13, 45)
 EXTRA_SYMBOLS = [
     ("00770.TW", "國泰北美科技"),  # 持股，常不在成交值前 300
     ("^TWII", "加權指數"),
@@ -117,6 +120,38 @@ def summarize(symbol, name, series):
     }
 
 
+def is_taiwan_symbol(symbol):
+    return symbol.endswith(".TW") or symbol.endswith(".TWO") or symbol == "^TWII"
+
+
+def after_tw_close(moment):
+    local = moment.astimezone(TAIPEI)
+    return (local.hour, local.minute) >= TW_CLOSE_SETTLED
+
+
+def drop_intraday_bar(symbol, series, now):
+    """排程延遲到隔天盤中才跑時，台股最後一根是盤中價，先拿掉，只留確定的收盤。"""
+    if not is_taiwan_symbol(symbol) or not series["t"] or after_tw_close(now):
+        return series
+    today = now.astimezone(TAIPEI).date()
+    last = datetime.fromtimestamp(series["t"][-1], timezone.utc).astimezone(TAIPEI).date()
+    if last != today:
+        return series
+    for key in ("t", "o", "h", "l", "c", "v"):
+        series[key] = series[key][:-1]
+    return series
+
+
+def already_fresh(summary, now):
+    """market-data 已經有今天收盤後產生的資料，就不用再跑（給多個排程時段用）。"""
+    stamp = (summary or {}).get("generatedAt")
+    if not stamp:
+        return False
+    generated = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    same_day = generated.astimezone(TAIPEI).date() == now.astimezone(TAIPEI).date()
+    return same_day and after_tw_close(generated)
+
+
 def fetch_chart(symbol):
     request = Request(CHART_URL.format(symbol=quote(symbol)), headers={"User-Agent": "Mozilla/5.0 Taiwan-stock-pages-updater/1.0"})
     with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
@@ -131,7 +166,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="out")
     parser.add_argument("--limit", type=int, default=0, help="only fetch the first N symbols (testing)")
+    parser.add_argument("--skip-if-fresh", metavar="SUMMARY", help="existing summary.json; exit early if it already holds today's close")
     args = parser.parse_args()
+    now = datetime.now(timezone.utc)
+
+    if args.skip_if_fresh:
+        existing = Path(args.skip_if_fresh)
+        summary = json.loads(existing.read_text(encoding="utf-8")) if existing.exists() else None
+        if already_fresh(summary, now):
+            print(f"market-data already updated at {summary['generatedAt']}; skipping.")
+            Path(args.out).mkdir(parents=True, exist_ok=True)
+            (Path(args.out) / ".skip").write_text("fresh\n", encoding="utf-8")
+            return
 
     universe = json.loads(UNIVERSE_FILE.read_text(encoding="utf-8")).get("rows", [])
     builtin = parse_builtin_stocks(INDEX_FILE.read_text(encoding="utf-8"))
@@ -145,7 +191,7 @@ def main():
     for item in symbols:
         symbol = item["symbol"]
         try:
-            series = parse_chart(fetch_chart(symbol))
+            series = drop_intraday_bar(symbol, parse_chart(fetch_chart(symbol)), now)
             if not series["c"]:
                 raise ValueError("empty series")
             (out / "history" / safe_filename(symbol)).write_text(json.dumps({"symbol": symbol, **series}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
