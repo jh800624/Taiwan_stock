@@ -248,7 +248,7 @@ footer{text-align:center;padding:16px 16px 28px;font-size:11px;color:var(--tx3);
 
 <!-- TAB 3 -->
 <div class="tab-content" id="tab-scanner"><div class="wrap">
-  <div class="info-badge">預設從 TWSE／TPEx 取得最近交易日全市場行情，再挑出流動性最高的候選；K 線先抓即時資料，抓不到才用每日資料檔</div>
+  <div class="info-badge">預設用證交所即時報價挑出今天成交額最高的候選；K 線也先抓即時資料，抓不到才用每日資料檔</div>
   <div class="info-badge" id="scanSrc" style="display:none"></div>
   <div class="scanner-cfg">
     <div class="cfg-title">掃描條件設定</div>
@@ -343,26 +343,6 @@ function shouldScanAsset(assetFilter,code,name){
   if(assetFilter==='stocks-only')return isCommonStock&&!isEtf&&!isBond;
   return true;
 }
-function cleanNumber(value){return Number(String(value??'').replace(/[,$\s]/g,''))||0;}
-function valueOf(row,...keys){for(const key of keys){if(row[key]!=null&&row[key]!=='')return row[key];}return '';}
-async function fetchJsonThroughProxies(url){
-  // TWSE／TPEx 的 OpenAPI 本身通常可跨網域讀取；先直連，避免把每次掃描
-  // 都建立在不穩定的公開 proxy 上。若使用者網路仍擋住官方站，再逐一備援。
-  let lastErr;
-  const sources=[u=>u];
-  for(const mkP of sources){
-    try{
-      const res=await fetch(mkP(url),{signal:AbortSignal.timeout(8000),headers:{Accept:'application/json'}});
-      if(!res.ok)throw new Error('HTTP '+res.status);
-      const text=await res.text();
-      if(!text.trim())throw new Error('回傳空白資料');
-      const data=JSON.parse(text);
-      if(!Array.isArray(data))throw new Error('資料格式不符');
-      return data;
-    }catch(e){lastErr=e;}
-  }
-  throw new Error(lastErr?.name==='TimeoutError'?'連線逾時':(lastErr?.message||'無法取得資料'));
-}
 async function fetchPublishedUniverse(){
   // 由 GitHub Actions 每日產生、和網站同網域的資料檔，不受瀏覽器跨網域限制。
   const res=await fetch('./data/market-universe.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
@@ -371,51 +351,51 @@ async function fetchPublishedUniverse(){
   if(!Array.isArray(data.rows)||!data.rows.length)throw new Error('每日市場資料為空');
   return data;
 }
-async function fetchOfficialUniverse(){
-  const twseUrl='https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL';
-  const tpexUrl='https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes';
-  // 其中一個市場暫時不可用時仍可掃描另一個市場，別讓單一端點中斷整個功能。
-  const [twseResult,tpexResult]=await Promise.allSettled([
-    fetchJsonThroughProxies(twseUrl),fetchJsonThroughProxies(tpexUrl)
-  ]);
-  if(twseResult.status==='rejected'&&tpexResult.status==='rejected'){
-    throw new Error(`TWSE：${twseResult.reason?.message||'失敗'}；TPEx：${tpexResult.reason?.message||'失敗'}`);
-  }
-  const twse=twseResult.status==='fulfilled'?twseResult.value:[];
-  const tpex=tpexResult.status==='fulfilled'?tpexResult.value:[];
-  const parseRows=(rows,market)=>rows.map(row=>{
-    const code=String(valueOf(row,'Code','證券代號','SecuritiesCompanyCode')).trim();
-    const name=String(valueOf(row,'Name','證券名稱','CompanyName','SecuritiesCompanyName')).trim();
-    const close=cleanNumber(valueOf(row,'ClosingPrice','收盤價','Close'));
-    const volume=cleanNumber(valueOf(row,'TradeVolume','成交股數','TradingShares'));
-    const turnover=cleanNumber(valueOf(row,'TradeValue','成交金額','TradingValue','TransactionAmount'));
-    return {code,name,market,close,volume,turnover};
-  }).filter(row=>row.code&&row.name&&row.close>0&&row.volume>0);
-  // 標的類型會由使用者的「標的排除」設定決定，不把資料來源的商品先行寫死。
-  const unavailable=[
-    twseResult.status==='rejected'?'TWSE':null,
-    tpexResult.status==='rejected'?'TPEx':null
-  ].filter(Boolean);
-  return {rows:[...parseRows(twse,'TW'),...parseRows(tpex,'TWO')],unavailable,source:'official'};
+// 候選池用證交所 MIS 即時報價（上市＋上櫃），經自架代理分批查詢。
+const QUOTE_BATCH=100,QUOTE_CONCURRENCY=6;
+const QUOTABLE=/^(0[0-2]\d{2,4}[A-Z]?|[1-9]\d{3}[A-Z]?)$/; // 股票、特別股、ETF／ETN；權證等不查
+const quoteKey=row=>(row.market==='TWO'?'otc_':'tse_')+row.code;
+async function fetchQuoteBatch(rows){
+  const url=`${LIVE_PROXY_BASE.replace(/\/$/,'')}/quotes?codes=${rows.map(quoteKey).join(',')}`;
+  const res=await fetch(url,{signal:AbortSignal.timeout(8000)});
+  if(!res.ok)throw new Error('即時代理回應 HTTP '+res.status);
+  const data=await res.json();
+  if(!data.msgArray?.length)throw new Error(data.rtmessage||'即時報價是空的');
+  return data.msgArray;
+}
+function applyQuote(row,q){
+  // 盤中剛好沒有成交時 z 是「-」，依序改用試撮價、最佳買價、最佳賣價、昨收。
+  const close=[q.z,q.pz,q.b?.split('_')[0],q.a?.split('_')[0],q.y].map(Number).find(n=>n>0)||row.close;
+  const lots=Number(q.v)||0;
+  // MIS 沒有成交金額，用現價×成交量估算，只用來排序。
+  // 開盤初期累計量還少，成交量門檻取今天與前一交易日較大者，避免全部被濾掉。
+  return {...row,close,volume:Math.max(lots*1000,row.volume),turnover:close*lots*1000};
+}
+async function fetchLiveUniverse(published){
+  if(!LIVE_PROXY_BASE)throw new Error('即時代理尚未設定');
+  const targets=published.filter(row=>QUOTABLE.test(row.code));
+  const batches=[];
+  for(let i=0;i<targets.length;i+=QUOTE_BATCH)batches.push(targets.slice(i,i+QUOTE_BATCH));
+  const quotes=new Map();let next=0,failed=0,lastErr;
+  await Promise.all(Array.from({length:QUOTE_CONCURRENCY},async()=>{
+    while(next<batches.length){
+      const batch=batches[next++];
+      try{(await fetchQuoteBatch(batch).catch(()=>fetchQuoteBatch(batch))).forEach(q=>quotes.set(`${q.ex}_${q.c}`,q));}
+      catch(e){failed++;lastErr=e;}
+    }
+  }));
+  // 少了任何一批就會拿昨天和今天的成交額混著排名，寧可整份改用每日檔。
+  if(failed)throw new Error(`${failed}/${batches.length} 批即時報價失敗：${lastErr.message}`);
+  const rows=targets.filter(row=>quotes.has(quoteKey(row))).map(row=>applyQuote(row,quotes.get(quoteKey(row))));
+  if(!rows.some(row=>row.turnover>0))throw new Error('今天尚未有成交');
+  const stamp=[...quotes.values()].map(q=>`${q.d} ${q.t}`).filter(t=>/^\d{8} \d\d:\d\d/.test(t)).sort().pop()||'';
+  return {rows,quoteTime:stamp.replace(/^(\d{4})(\d\d)(\d\d) (\d\d:\d\d).*/,'$1/$2/$3 $4')};
 }
 async function fetchOnlineUniverse(){
-  // 先即時抓證交所／櫃買中心的最近交易日行情；抓不到再退回 GitHub Actions 每日產生的資料檔。
-  let officialError;
-  try{
-    const official=await fetchOfficialUniverse();
-    if(official.rows.length&&!official.unavailable.length)return official;
-    if(official.rows.length){
-      // 只拿到其中一個市場時，另一個市場用每日檔補上。
-      try{
-        const published=await fetchPublishedUniverse();
-        const missing=new Set(official.unavailable.map(m=>m==='TWSE'?'TW':'TWO'));
-        const rows=[...official.rows,...published.rows.filter(r=>missing.has(r.market))];
-        return {rows,unavailable:[],source:'mixed',generatedAt:published.generatedAt};
-      }catch(e){return official;}
-    }
-  }catch(e){officialError=e;console.warn('即時市場行情抓不到，改用每日資料檔：',e.message);}
+  // 代號清單來自每日資料檔，價量用即時報價覆蓋；抓不到即時報價就直接用每日檔。
   const published=await fetchPublishedUniverse();
-  return {rows:published.rows,unavailable:[],generatedAt:published.generatedAt,source:'github',liveError:officialError?.message};
+  try{return {...await fetchLiveUniverse(published.rows),source:'live'};}
+  catch(e){console.warn('即時報價抓不到，候選池改用每日資料檔：',e.message);return {rows:published.rows,source:'github',liveError:e.message};}
 }
 
 (function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleDateString('zh-TW')+' '+d.toTimeString().slice(0,5);setTimeout(tick,30000);})();
@@ -858,13 +838,13 @@ async function runScanner(){
   const minScore=parseInt(document.getElementById('minScore').value)||6;
   const maxScan=parseInt(document.getElementById('maxScan').value)||100;
 
-  let universe,onlineUnavailable=[],onlineSource='';
+  let universe,onlineUnavailable=[],poolNote='';
   try{
-    document.getElementById('sLbl').textContent=universeSource==='online'?'下載最近交易日全市場行情…':'讀取內建精選清單…';
+    document.getElementById('sLbl').textContent=universeSource==='online'?'下載全市場即時報價…':'讀取內建精選清單…';
     if(universeSource==='online'){
       const online=await fetchOnlineUniverse();
       universe=online.rows;
-      onlineUnavailable=online.unavailable;onlineSource=online.source;
+      poolNote=online.source==='live'?`（候選池：證交所即時報價 ${online.quoteTime}）`:`（候選池：每日資料檔，即時報價抓不到：${online.liveError}）`;
     }else{
       universe=ALL_STOCKS.map(([code,name])=>({code,name,market:'TW',close:0,volume:0,turnover:0}));
     }
@@ -890,7 +870,6 @@ async function runScanner(){
     return;
   }
   const marketNote=onlineUnavailable.length?`；${onlineUnavailable.join('／')} 暫時不可用`:'';
-  const poolNote=universeSource!=='online'?'':onlineSource==='official'?'（候選池：證交所／櫃買即時抓取的最近交易日行情）':onlineSource==='mixed'?'（候選池：即時行情＋每日資料檔補缺）':'（候選池：每日資料檔，即時行情抓不到）';
   document.getElementById('sDet').textContent=`候選池 ${universe.length} 檔，依流動性選出 ${toScan.length} 檔${marketNote}${poolNote}`;
   const results=await batchAnalyze(toScan,'sProg','sBar','sLbl','sDet');
 
