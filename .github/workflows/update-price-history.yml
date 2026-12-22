@@ -37,16 +37,20 @@ jobs:
           python-version: '3.12'
       - name: Unit tests
         run: python -m unittest discover -s tests
-      - name: Read current market-data summary
-        if: github.event_name == 'schedule'
+      - name: Read current market-data branch
         run: |
-          git fetch -q --depth=1 origin market-data && git show origin/market-data:summary.json > "$RUNNER_TEMP/current-summary.json" || echo "no market-data yet"
-      - name: Download daily history
+          mkdir -p "$RUNNER_TEMP/previous"
+          if git fetch -q --depth=1 origin market-data; then
+            git archive origin/market-data | tar -x -C "$RUNNER_TEMP/previous"
+          else
+            echo "no market-data yet"
+          fi
+      - name: Download daily history (newer published bars are kept)
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            python scripts/fetch_price_history.py --out market-data --skip-if-fresh "$RUNNER_TEMP/current-summary.json"
+            python scripts/fetch_price_history.py --out market-data --previous "$RUNNER_TEMP/previous" --skip-if-fresh
           else
-            python scripts/fetch_price_history.py --out market-data
+            python scripts/fetch_price_history.py --out market-data --previous "$RUNNER_TEMP/previous"
           fi
       - name: Publish to market-data branch (single commit, history replaced)
         if: hashFiles('market-data/.skip') == ''

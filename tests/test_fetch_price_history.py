@@ -123,13 +123,32 @@ class FreshnessTest(unittest.TestCase):
         result = fph.drop_intraday_bar("2330.TW", series, self.at("2026-12-21T02:14:00+00:00"))
         self.assertEqual(result["c"], [1.0])
 
-    def test_already_fresh_only_after_todays_close(self):
+    def test_already_fresh_when_twii_has_todays_date_after_close(self):
         now = self.at("2026-12-21T09:30:00+00:00")
-        self.assertTrue(fph.already_fresh({"generatedAt": "2026-12-21T06:12:00+00:00"}, now))
-        self.assertFalse(fph.already_fresh({"generatedAt": "2026-12-21T02:14:00+00:00"}, now))
-        self.assertFalse(fph.already_fresh({"generatedAt": "2026-12-18T12:36:33+00:00"}, now))
+        summary = lambda date: {"symbols": [{"symbol": "2330.TW", "date": "2026-12-21"}, {"symbol": "^TWII", "date": date}]}
+        self.assertTrue(fph.already_fresh(summary("2026-12-21"), now))
+        self.assertFalse(fph.already_fresh(summary("2026-12-18"), now))
+        self.assertFalse(fph.already_fresh(summary("2026-12-21"), self.at("2026-12-21T04:00:00+00:00")))
         self.assertFalse(fph.already_fresh(None, now))
 
+    def test_merge_keeps_newer_bars_from_previous_run(self):
+        fetched = self.series()
+        for key in ("t", "o", "h", "l", "c", "v"):
+            fetched[key] = fetched[key][:1]  # Yahoo only returned up to 12/18
+        previous = self.series()  # already published 12/18 and 12/21
+        merged = fph.merge_with_previous(fetched, previous)
+        self.assertEqual(merged["t"], [self.BAR_1218, self.BAR_1221])
+        self.assertEqual(merged["c"], [1.0, 2.0])
+
+    def test_merge_prefers_fresh_values_for_same_days(self):
+        fetched = self.series()
+        fetched["c"] = [1.5, 2.5]
+        merged = fph.merge_with_previous(fetched, self.series())
+        self.assertEqual(merged["c"], [1.5, 2.5])
+        self.assertEqual(len(merged["t"]), 2)
+
+    def test_merge_without_previous_is_unchanged(self):
+        self.assertEqual(fph.merge_with_previous(self.series(), None)["c"], [1.0, 2.0])
 
 if __name__ == "__main__":
     unittest.main()

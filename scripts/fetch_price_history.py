@@ -142,14 +142,44 @@ def drop_intraday_bar(symbol, series, now):
     return series
 
 
+def bar_date(ts):
+    return datetime.fromtimestamp(ts, timezone.utc).date()
+
+
+def merge_with_previous(series, previous):
+    """Yahoo 有時回傳少了最近幾天的日線（例如半夜跑時），不能讓較舊的資料蓋掉已發佈的較新資料。
+    以這次抓到的為主，再把舊檔裡比這次最後一天更新的 K 棒接回去。"""
+    if not previous or not previous.get("t"):
+        return series
+    if not series["t"]:
+        last = None
+    else:
+        last = bar_date(series["t"][-1])
+    keys = ("t", "o", "h", "l", "c", "v")
+    for i, ts in enumerate(previous["t"]):
+        if last is None or bar_date(ts) > last:
+            for key in keys:
+                series[key].append(previous[key][i])
+    return series
+
+
 def already_fresh(summary, now):
-    """market-data 已經有今天收盤後產生的資料，就不用再跑（給多個排程時段用）。"""
-    stamp = (summary or {}).get("generatedAt")
-    if not stamp:
+    """market-data 的加權指數已經是今天收盤，就不用再跑（給多個排程時段用）。
+    用資料日期判斷，不用產生時間：Yahoo 偶爾晚給當天資料，這時後面的時段要再試。"""
+    if not summary or not after_tw_close(now):
         return False
-    generated = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
-    same_day = generated.astimezone(TAIPEI).date() == now.astimezone(TAIPEI).date()
-    return same_day and after_tw_close(generated)
+    today = now.astimezone(TAIPEI).date().isoformat()
+    for row in summary.get("symbols", []):
+        if row.get("symbol") == "^TWII":
+            return row.get("date") == today
+    return False
+
+
+def load_json(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
 
 
 def fetch_chart(symbol):
@@ -166,15 +196,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="out")
     parser.add_argument("--limit", type=int, default=0, help="only fetch the first N symbols (testing)")
-    parser.add_argument("--skip-if-fresh", metavar="SUMMARY", help="existing summary.json; exit early if it already holds today's close")
+    parser.add_argument("--previous", metavar="DIR", help="copy of the current market-data branch; newer bars there are kept")
+    parser.add_argument("--skip-if-fresh", action="store_true", help="exit early if --previous already holds today's Taiwan close")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
+    previous_dir = Path(args.previous) if args.previous else None
 
-    if args.skip_if_fresh:
-        existing = Path(args.skip_if_fresh)
-        summary = json.loads(existing.read_text(encoding="utf-8")) if existing.exists() else None
+    if args.skip_if_fresh and previous_dir:
+        summary = load_json(previous_dir / "summary.json")
         if already_fresh(summary, now):
-            print(f"market-data already updated at {summary['generatedAt']}; skipping.")
+            print(f"market-data already has today's close (generated {summary.get('generatedAt')}); skipping.")
             Path(args.out).mkdir(parents=True, exist_ok=True)
             (Path(args.out) / ".skip").write_text("fresh\n", encoding="utf-8")
             return
@@ -187,21 +218,36 @@ def main():
 
     out = Path(args.out)
     (out / "history").mkdir(parents=True, exist_ok=True)
-    summaries, failed = [], []
+    summaries, failed, kept_from_previous = [], [], []
     for item in symbols:
         symbol = item["symbol"]
+        previous = load_json(previous_dir / "history" / safe_filename(symbol)) if previous_dir else None
         try:
-            series = drop_intraday_bar(symbol, parse_chart(fetch_chart(symbol)), now)
+            try:
+                series = drop_intraday_bar(symbol, parse_chart(fetch_chart(symbol)), now)
+            except Exception as error:
+                if not previous:
+                    raise
+                print(f"{symbol} fetch failed ({error}); keeping previous history")
+                failed.append(symbol)
+                series = {"t": [], "o": [], "h": [], "l": [], "c": [], "v": [], "name": previous.get("name", "")}
+            before = bar_date(series["t"][-1]) if series["t"] else None
+            series = merge_with_previous(series, previous)
+            if series["t"] and before and bar_date(series["t"][-1]) > before:
+                kept_from_previous.append(symbol)
             if not series["c"]:
                 raise ValueError("empty series")
             (out / "history" / safe_filename(symbol)).write_text(json.dumps({"symbol": symbol, **series}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             summaries.append(summarize(symbol, item["name"], series))
         except Exception as error:  # keep going; one bad symbol must not stop the run
             print(f"{symbol} failed: {error}")
-            failed.append(symbol)
+            if symbol not in failed:
+                failed.append(symbol)
         time.sleep(REQUEST_PAUSE_SECONDS)
 
-    if len(summaries) < len(symbols) * MIN_SUCCESS_RATIO:
+    if kept_from_previous:
+        print(f"Yahoo returned older data for {len(kept_from_previous)} symbols; kept newer bars from previous run: {', '.join(kept_from_previous[:20])}")
+    if len(summaries) - len(failed) < len(symbols) * MIN_SUCCESS_RATIO:
         raise RuntimeError(f"Only {len(summaries)}/{len(symbols)} symbols succeeded; not publishing.")
 
     payload = {
@@ -209,6 +255,7 @@ def main():
         "source": "Yahoo Finance chart API (daily, 2y)",
         "count": len(summaries),
         "failed": failed,
+        "keptFromPrevious": kept_from_previous,
         "symbols": summaries,
     }
     (out / "summary.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
