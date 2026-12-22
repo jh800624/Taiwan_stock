@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/update-price-history.yml'
       - 'scripts/fetch_price_history.py'
+      - 'scripts/fetch_fundamentals.py'
   schedule:
     # 06:10 UTC = Taiwan 14:10, after the 13:30 close settles (weekdays).
     # GitHub often starts scheduled runs hours late or drops them, so the same
@@ -52,6 +53,10 @@ jobs:
           else
             python scripts/fetch_price_history.py --out market-data --previous "$RUNNER_TEMP/previous"
           fi
+      - name: Download fundamentals (P/E, ROE, margins…)
+        if: hashFiles('market-data/.skip') == ''
+        continue-on-error: true
+        run: python scripts/fetch_fundamentals.py --out market-data --previous "$RUNNER_TEMP/previous"
       - name: Publish to market-data branch (single commit, history replaced)
         if: hashFiles('market-data/.skip') == ''
         env:

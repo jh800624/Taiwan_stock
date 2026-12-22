@@ -503,6 +503,8 @@ function analyze(candles){
   return{sigs,bull,bear,warn,vMain,vSub,vCls,sltp,cur:{o,h,l,c,isLR,isLB},mas:{ma5,ma20,ma60}};
 }
 
+// 台股成交量單位是「股」，1 張 = 1000 股
+function fmtLots(shares){const lots=shares/1000;return lots>=10000?`${(lots/10000).toFixed(1)}萬張`:`${Math.round(lots).toLocaleString()}張`;}
 function scoreStock(dr,wr,avgVol){
   let bull=0,bear=0,reasons=[];
   if(!dr||!wr)return{bull:0,bear:0,reasons:[]};
@@ -519,7 +521,7 @@ function scoreStock(dr,wr,avgVol){
   if(dDir==='bear'&&wDir==='bear'){bear+=3;reasons.push({t:'bear',s:'雙週期同步偏空'});}
   if(cur.isLR){bull+=2;reasons.push({t:'bull',s:'長紅棒'});}
   if(cur.isLB){bear+=2;reasons.push({t:'bear',s:'長黑棒'});}
-  if(avgVol>=3000){bull+=1;bear+=1;reasons.push({t:'neut',s:`量${(avgVol/1000).toFixed(0)}K張`});}
+  if(avgVol>=3000*1000){bull+=1;bear+=1;reasons.push({t:'neut',s:`量${fmtLots(avgVol)}`});}
   return{bull,bear,reasons};
 }
 
@@ -541,6 +543,11 @@ function hideS(id){document.getElementById(id).style.display='none';}
 
 // ── Yahoo Finance 基本面 ──
 async function fetchFundamentals(sym){
+  // 先讀每日由 GitHub Actions 產生的基本面（market-data 分支）；Yahoo 的 quoteSummary 需要 cookie，公開 proxy 幾乎都拿不到。
+  try{
+    const res=await fetch(`${DATA_BASE}/fundamentals/${staticFileName(sym)}`,{signal:AbortSignal.timeout(8000)});
+    if(res.ok){const j=await res.json();if(j&&(j.summaryDetail||j.defaultKeyStatistics||j.financialData||j.assetProfile))return j;}
+  }catch(e){}
   const modules='summaryDetail,defaultKeyStatistics,financialData,assetProfile';
   const target=`https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=${modules}`;
   let lastErr;
@@ -563,7 +570,7 @@ function fmtBillion(v){if(v==null||isNaN(v))return '—';if(v>=1e12)return (v/1e
 
 function renderFundamentals(data,sym){
   const fb=document.getElementById('fundBox');
-  if(!data){fb.style.display='block';document.getElementById('fundContent').innerHTML='<div class="fund-loading">無法取得基本面資料</div>';return;}
+  if(!data){fb.style.display='block';document.getElementById('fundContent').innerHTML='<div class="fund-loading">無法取得基本面資料（每日資料只涵蓋成交值前 300 名與內建清單）</div>';return;}
   const sd=data.summaryDetail||{},ks=data.defaultKeyStatistics||{},fd=data.financialData||{},ap=data.assetProfile||{};
 
   const raw=(obj,key)=>obj[key]?.raw??obj[key];
@@ -623,12 +630,14 @@ function renderFundamentals(data,sym){
     {l:'EV/EBITDA',v:evToEbitda?fmtNum(evToEbitda,1):'—',cls:evToEbitda?evToEbitda<10?'fund-good':evToEbitda<20?'fund-mid':'fund-bad':''},
   ];
 
+  const upd=data.updatedAt?new Date(data.updatedAt):null;
+  const note=data.source||upd?`<div class="fund-sub" style="margin-top:8px">資料來源：${data.source||'Yahoo Finance'}${upd?`｜更新於 ${upd.getFullYear()}/${String(upd.getMonth()+1).padStart(2,'0')}/${String(upd.getDate()).padStart(2,'0')}`:''}</div>`:'';
   const html=`<div class="fund-grid">${items.map(item=>`
     <div class="fund-item">
       <div class="fund-lbl">${item.l}</div>
       <div class="fund-val ${item.cls||''}">${item.raw?item.v:(item.v||'—')}</div>
       ${item.sub?`<div class="fund-sub">${item.sub}</div>`:''}
-    </div>`).join('')}</div>`;
+    </div>`).join('')}</div>${note}`;
 
   document.getElementById('fundContent').innerHTML=html;
   fb.style.display='block';
@@ -853,7 +862,7 @@ function renderCard(r,showAction,scoreDir){
   const sv=scoreDir==='bear'?r.score?.bear:r.score?.bull;
   const sMax=14,sColor=scoreDir==='bear'?'var(--bear)':'var(--bull)';
   const sFill=scoreDir==='bear'?'sf-bear':'sf-bull';
-  const volStr=r.avgVol?`量${(r.avgVol/1000).toFixed(0)}K張`:'';
+  const volStr=r.avgVol?`5日均量 ${fmtLots(r.avgVol)}`:'';
   const tagHTML=(r.score?.reasons||[]).slice(0,4).map(t=>`<span class="tag tag-${t.t}">${t.s}</span>`).join('');
   const ab=showAction&&r.action?`<div class="action-badge ${r.action.cls}">${r.action.action}</div><div style="font-size:11px;color:var(--tx2);margin-bottom:6px">${r.action.detail}</div>`:'';
   return`<div class="stock-card" onclick="jumpTo('${r.code}')">
