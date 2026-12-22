@@ -242,12 +242,14 @@ footer{text-align:center;padding:16px 16px 28px;font-size:11px;color:var(--tx3);
     <div class="prog-detail" id="pDet"></div>
   </div>
   <div class="status" id="s2"></div>
+  <div class="info-badge" id="pfSrc" style="display:none"></div>
   <div id="portfolioResults"></div>
 </div></div>
 
 <!-- TAB 3 -->
 <div class="tab-content" id="tab-scanner"><div class="wrap">
-  <div class="info-badge">預設從 TWSE／TPEx 取得最近交易日全市場行情，再挑出流動性最高的候選</div>
+  <div class="info-badge">預設從 TWSE／TPEx 取得最近交易日全市場行情，再挑出流動性最高的候選；K 線先抓即時資料，抓不到才用每日資料檔</div>
+  <div class="info-badge" id="scanSrc" style="display:none"></div>
   <div class="scanner-cfg">
     <div class="cfg-title">掃描條件設定</div>
     <div class="cfg-grid">
@@ -818,6 +820,11 @@ async function batchAnalyze(syms,progressId,barId,lblId,detId){
   return results;
 }
 
+function showSourceBadge(id,text){
+  const el=document.getElementById(id);if(!el)return;
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  el.textContent=`${p(d.getHours())}:${p(d.getMinutes())} 分析完成｜${text}`;el.style.display='block';
+}
 function batchSourceText(){
   const st=batchAnalyze.stats||{live:0,intraday:0,fallback:0};
   return `資料：即時 ${st.live} 檔${st.intraday?`（其中 ${st.intraday} 檔是盤中價）`:''}、每日資料檔 ${st.fallback} 檔`;
@@ -837,6 +844,7 @@ async function runPortfolio(){
   const results=await batchAnalyze(syms,'pProg','pBar','pLbl','pDet');
   document.getElementById('pBar').style.width='100%';
   document.getElementById('pLbl').textContent=`完成 ${results.length} 檔｜${batchSourceText()}`;
+  showSourceBadge('pfSrc',batchSourceText());
   setTimeout(()=>{document.getElementById('pProg').style.display='none';},2000);
   btn.disabled=false;document.getElementById('pSp').style.display='none';document.getElementById('pTxt').textContent='開始健診';
   const order={'✓ 考慮買進':0,'↓ 考慮放空':1,'⚠ 停損出場':0,'⟳ 觀望':2,'— 均線糾結':3,'— 持有觀察':4,'無法分析':9};
@@ -921,6 +929,7 @@ async function runScanner(){
   document.getElementById('dBear').textContent=`空方候選 (${scanBear.length})`;
   document.getElementById('scanWrap').style.display='block';
   showS('s3',`掃描完成：多方${scanBull.length}檔，空方${scanBear.length}檔；實際掃描${toScan.length}檔${skipped?`，已略過${skipped}檔` : ''}${onlineUnavailable.length?`（${onlineUnavailable.join('／')} 資料暫不可用）`:''}｜${batchSourceText()}`,'s-ok');
+  showSourceBadge('scanSrc',`${poolNote?poolNote.replace(/[（）]/g,'')+'｜':''}${batchSourceText()}`);
   setTimeout(()=>hideS('s3'),5000);
 }
 
