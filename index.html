@@ -424,7 +424,7 @@ let stopped=false;
 
 // 即時行情代理：自架的 Cloudflare Worker（程式在 worker/yahoo-proxy.js）。部署後把網址填在這裡；
 // 空字串代表還沒設定，網站會直接讀每日資料檔，不用等逾時。三個公開代理已失效，已移除。
-const LIVE_PROXY_BASE='';
+const LIVE_PROXY_BASE='https://tw-stock-proxy.jh800624.workers.dev';
 // 每日由 GitHub Actions 產生的日線資料（market-data 分支）；即時資料抓不到時的備援。
 const DATA_BASE='https://raw.githubusercontent.com/jh800624/Taiwan_stock/market-data';
 const RANGE_DAYS={'6mo':183,'1y':366,'2y':731};
