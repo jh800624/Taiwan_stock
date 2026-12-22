@@ -350,7 +350,7 @@ async function fetchJsonThroughProxies(url){
   const sources=[u=>u,...PROXIES];
   for(const mkP of sources){
     try{
-      const res=await fetch(mkP(url),{signal:AbortSignal.timeout(10000),headers:{Accept:'application/json'}});
+      const res=await fetch(mkP(url),{signal:AbortSignal.timeout(8000),headers:{Accept:'application/json'}});
       if(!res.ok)throw new Error('HTTP '+res.status);
       const text=await res.text();
       if(!text.trim())throw new Error('回傳空白資料');
@@ -369,14 +369,7 @@ async function fetchPublishedUniverse(){
   if(!Array.isArray(data.rows)||!data.rows.length)throw new Error('每日市場資料為空');
   return data;
 }
-async function fetchOnlineUniverse(){
-  // 正常情況只讀 GitHub Pages 自己的靜態資料；下方直連僅保留給首次部署前的短暫備援。
-  try{
-    const published=await fetchPublishedUniverse();
-    return {rows:published.rows,unavailable:[],generatedAt:published.generatedAt,source:'github'};
-  }catch(publishedError){
-    console.warn('無法讀取已發布的市場資料，改嘗試官方來源：',publishedError.message);
-  }
+async function fetchOfficialUniverse(){
   const twseUrl='https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL';
   const tpexUrl='https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes';
   // 其中一個市場暫時不可用時仍可掃描另一個市場，別讓單一端點中斷整個功能。
@@ -403,13 +396,32 @@ async function fetchOnlineUniverse(){
   ].filter(Boolean);
   return {rows:[...parseRows(twse,'TW'),...parseRows(tpex,'TWO')],unavailable,source:'official'};
 }
+async function fetchOnlineUniverse(){
+  // 先即時抓證交所／櫃買中心的最近交易日行情；抓不到再退回 GitHub Actions 每日產生的資料檔。
+  let officialError;
+  try{
+    const official=await fetchOfficialUniverse();
+    if(official.rows.length&&!official.unavailable.length)return official;
+    if(official.rows.length){
+      // 只拿到其中一個市場時，另一個市場用每日檔補上。
+      try{
+        const published=await fetchPublishedUniverse();
+        const missing=new Set(official.unavailable.map(m=>m==='TWSE'?'TW':'TWO'));
+        const rows=[...official.rows,...published.rows.filter(r=>missing.has(r.market))];
+        return {rows,unavailable:[],source:'mixed',generatedAt:published.generatedAt};
+      }catch(e){return official;}
+    }
+  }catch(e){officialError=e;console.warn('即時市場行情抓不到，改用每日資料檔：',e.message);}
+  const published=await fetchPublishedUniverse();
+  return {rows:published.rows,unavailable:[],generatedAt:published.generatedAt,source:'github',liveError:officialError?.message};
+}
 
 (function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleDateString('zh-TW')+' '+d.toTimeString().slice(0,5);setTimeout(tick,30000);})();
 function switchTab(id,el){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+id).classList.add('on');el.classList.add('on');}
 let stopped=false;
 
 const PROXIES=[u=>`https://corsproxy.io/?${encodeURIComponent(u)}`,u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,u=>`https://thingproxy.freeboard.io/fetch/${u}`];
-// 每日由 GitHub Actions 產生的日線資料（market-data 分支）；有資料就不必經過不穩定的公開 proxy。
+// 每日由 GitHub Actions 產生的日線資料（market-data 分支）；即時資料抓不到時的備援。
 const DATA_BASE='https://raw.githubusercontent.com/jh800624/Taiwan_stock/market-data';
 const RANGE_DAYS={'6mo':183,'1y':366,'2y':731};
 const TW_OFFSET_SEC=8*3600;
@@ -439,17 +451,64 @@ function staticToYahoo(h,interval,range){
   return{__static:true,meta:{shortName:h.name,symbol:h.symbol},timestamp:rows.map(r=>r.t),
     indicators:{quote:[{open:rows.map(r=>r.o),high:rows.map(r=>r.h),low:rows.map(r=>r.l),close:rows.map(r=>r.c),volume:rows.map(r=>r.v)}]}};
 }
-async function yahooFetch(sym,interval,range){
-  // 使用者只輸入代號時預設 .TW；上櫃股票的靜態檔是 .TWO，所以兩個都試。
-  const candidates=sym.endsWith('.TW')?[sym,sym+'O']:[sym];
-  for(const candidate of candidates){
-    const published=await loadStaticHistory(candidate);
-    if(published&&Array.isArray(published.t)&&published.t.length)return staticToYahoo(published,interval,range);
-  }
+class NoChartData extends Error{}
+async function fetchLiveYahoo(sym,interval,range){
   const t=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=${interval}&range=${range}&includePrePost=false`;
   let lastErr;
-  for(const mkP of PROXIES){try{const res=await fetch(mkP(t),{signal:AbortSignal.timeout(12000)});if(!res.ok)throw new Error('HTTP '+res.status);const txt=await res.text();if(!txt||!txt.trim())throw new Error('empty');const j=JSON.parse(txt);const r=j?.chart?.result?.[0];if(!r)throw new Error('no result');return r;}catch(e){lastErr=e;}}
-  throw new Error(lastErr?.message||'failed');
+  for(const mkP of PROXIES){
+    try{
+      const res=await fetch(mkP(t),{signal:AbortSignal.timeout(8000)});
+      if(res.status===404)throw new NoChartData('查無此代號');
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const txt=await res.text();if(!txt||!txt.trim())throw new Error('empty');
+      const j=JSON.parse(txt);
+      if(j?.chart?.error?.code==='Not Found')throw new NoChartData('查無此代號');
+      const r=j?.chart?.result?.[0];
+      if(!r||!(r.timestamp||[]).length)throw new Error('no result');
+      r.__live=true;return r;
+    }catch(e){lastErr=e;if(e instanceof NoChartData)throw e;}
+  }
+  throw new Error(lastErr?.name==='TimeoutError'?'連線逾時':(lastErr?.message||'failed'));
+}
+async function yahooFetch(sym,interval,range,opts={}){
+  // 即時優先：先經公開 proxy 抓 Yahoo 即時資料（盤中是盤中價）；
+  // 抓不到或逾時，才退回 GitHub Actions 每日產生的日線檔（market-data 分支，盤後收盤價）。
+  // 使用者只輸入代號時預設 .TW；上櫃股票是 .TWO，所以兩個都試。
+  const candidates=sym.endsWith('.TW')?[sym,sym+'O']:[sym];
+  let liveErr=null;
+  if(!opts.skipLive){
+    for(const candidate of candidates){
+      try{return await fetchLiveYahoo(candidate,interval,range);}
+      catch(e){liveErr=e;if(!(e instanceof NoChartData))break;} // 連線問題就不必再試 .TWO
+    }
+  }
+  for(const candidate of candidates){
+    const published=await loadStaticHistory(candidate);
+    if(published&&Array.isArray(published.t)&&published.t.length){
+      const r=staticToYahoo(published,interval,range);
+      r.__liveError=opts.skipLive?'本次批次已改用每日資料檔':(liveErr?.message||'');
+      return r;
+    }
+  }
+  throw new Error(liveErr?.message||'failed');
+}
+// 說明目前畫面用的是即時資料還是每日資料檔，以及資料時間。
+function fmtTaipei(sec,withTime){
+  const d=new Date(sec*1000);
+  const p=n=>String(n).padStart(2,'0');
+  const date=`${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())}`;
+  return withTime?`${date} ${p(d.getHours())}:${p(d.getMinutes())}`:date;
+}
+function dataSourceInfo(r){
+  if(r&&r.__live){
+    const m=r.meta||{},now=Date.now()/1000,reg=m.currentTradingPeriod?.regular;
+    const t=m.regularMarketTime||(r.timestamp||[]).slice(-1)[0];
+    const intraday=reg&&now>=reg.start&&now<reg.end;
+    return {live:true,intraday,short:intraday?'即時・盤中':'即時',text:intraday?`即時資料（Yahoo Finance）· 盤中價，非收盤 · 資料時間 ${fmtTaipei(t,true)}`:`即時資料（Yahoo Finance）· 資料時間 ${fmtTaipei(t,true)}`};
+  }
+  const ts=(r?.timestamp||[]).slice(-1)[0];
+  const why=r?.__liveError?`（即時資料抓不到：${r.__liveError}）`:'';
+  return {live:false,intraday:false,short:'每日檔',text:`每日資料檔（盤後排程）· ${ts?fmtTaipei(ts,false):''} 收盤${why}`};
 }
 function parseYahoo(r){
   const ts=r.timestamp||[],q=r.indicators?.quote?.[0]||{},cs=[];
@@ -665,7 +724,7 @@ async function runSingle(){
     const{candles:dC,name}=parseYahoo(dR);const{candles:wC}=parseYahoo(wR);
     if(dC.length<2)throw new Error('資料不足');
     gD=dC;gW=wC.length>=2?wC:buildWeekly(dC);
-    renderHero(gD,raw,name);drawChart(cMode);
+    renderHero(gD,raw,name,dataSourceInfo(dR));drawChart(cMode);
     document.getElementById('chartBox').style.display='block';
     const dr=analyze(gD),wr=analyze(gW);
     renderPanel('pbD',dr);renderPanel('pbW',wr);renderCompare(dr,wr);
@@ -679,12 +738,13 @@ async function runSingle(){
   finally{btn.disabled=false;document.getElementById('sp').style.display='none';document.getElementById('btnTxt').textContent='分析';}
 }
 
-function renderHero(daily,code,name){
+function renderHero(daily,code,name,src){
   const last=daily[daily.length-1],prev=daily[daily.length-2];
   const delta=last.close-prev.close,pct=(delta/prev.close)*100;
   const mas=calcMAs(daily.map(x=>x.close));
   document.getElementById('hName').textContent=name?`${name} (${code})`:code;
-  document.getElementById('hMeta').textContent=`Yahoo Finance · ${last.date}`;
+  document.getElementById('hMeta').textContent=src?src.text:`Yahoo Finance · ${last.date}`;
+  document.getElementById('hMeta').style.color=src&&src.intraday?'var(--bear)':'';
   document.getElementById('hPrice').textContent=last.close.toFixed(2);
   document.getElementById('hPrice').className='p-big '+(delta>=0?'cbull':'cbear');
   document.getElementById('hDelta').innerHTML=`${delta>=0?'▲':'▼'} ${Math.abs(delta).toFixed(2)} (${delta>=0?'+':''}${pct.toFixed(2)}%)`;
@@ -726,7 +786,10 @@ function renderCompare(d,w){
 // ── 批次共用 ──
 async function batchAnalyze(syms,progressId,barId,lblId,detId){
   const results=[];
-  syms.forEach(([code,,market='TW'])=>loadStaticHistory(code+'.'+market)); // 先平行下載靜態日線
+  syms.forEach(([code,,market='TW'])=>loadStaticHistory(code+'.'+market)); // 先平行下載每日日線檔當備援
+  // 即時優先；公開 proxy 連續 3 檔抓不到時，剩下的改讀每日資料檔，免得每檔都要等逾時。
+  let liveFails=0,skipLive=false;
+  batchAnalyze.stats={live:0,intraday:0,fallback:0};
   for(let i=0;i<syms.length;i++){
     if(stopped)break;
     const[code,name,market='TW']=syms[i];
@@ -735,7 +798,10 @@ async function batchAnalyze(syms,progressId,barId,lblId,detId){
     document.getElementById(barId).style.width=pct+'%';
     document.getElementById(lblId).textContent=`分析 ${code} ${name}… (${i+1}/${syms.length})`;
     try{
-      const[dR,wR]=await Promise.all([yahooFetch(sym,'1d','6mo'),yahooFetch(sym,'1wk','2y')]);
+      const[dR,wR]=await Promise.all([yahooFetch(sym,'1d','6mo',{skipLive}),yahooFetch(sym,'1wk','2y',{skipLive})]);
+      const src=dataSourceInfo(dR);
+      if(src.live){liveFails=0;batchAnalyze.stats.live++;if(src.intraday)batchAnalyze.stats.intraday++;}
+      else{batchAnalyze.stats.fallback++;if(!skipLive&&++liveFails>=3)skipLive=true;}
       const{candles:dC}=parseYahoo(dR);const{candles:wC}=parseYahoo(wR);
       if(dC.length<10)continue;
       const daily=dC,weekly=wC.length>=2?wC:buildWeekly(dC);
@@ -744,12 +810,17 @@ async function batchAnalyze(syms,progressId,barId,lblId,detId){
       const score=scoreStock(dr,wr,avgVol);
       const action=getAction(dr,wr);
       const last=daily[daily.length-1],prev=daily[daily.length-2];
-      results.push({code,name,sym,last,delta:last.close-prev.close,pct:(last.close-prev.close)/prev.close*100,dr,wr,score,action,avgVol});
+      results.push({code,name,sym,last,delta:last.close-prev.close,pct:(last.close-prev.close)/prev.close*100,dr,wr,score,action,avgVol,src});
       if(dR.__static)continue; // 靜態資料不需要替 proxy 節流
     }catch(e){}
     await new Promise(r=>setTimeout(r,380));
   }
   return results;
+}
+
+function batchSourceText(){
+  const st=batchAnalyze.stats||{live:0,intraday:0,fallback:0};
+  return `資料：即時 ${st.live} 檔${st.intraday?`（其中 ${st.intraday} 檔是盤中價）`:''}、每日資料檔 ${st.fallback} 檔`;
 }
 
 // ── TAB2: 持股健診 ──
@@ -765,7 +836,7 @@ async function runPortfolio(){
   const syms=raw.map(s=>{const code=s.replace('.TW','');const found=ALL_STOCKS.find(([c])=>c===code);return[code,found?found[1]:''];});
   const results=await batchAnalyze(syms,'pProg','pBar','pLbl','pDet');
   document.getElementById('pBar').style.width='100%';
-  document.getElementById('pLbl').textContent=`完成 ${results.length} 檔`;
+  document.getElementById('pLbl').textContent=`完成 ${results.length} 檔｜${batchSourceText()}`;
   setTimeout(()=>{document.getElementById('pProg').style.display='none';},2000);
   btn.disabled=false;document.getElementById('pSp').style.display='none';document.getElementById('pTxt').textContent='開始健診';
   const order={'✓ 考慮買進':0,'↓ 考慮放空':1,'⚠ 停損出場':0,'⟳ 觀望':2,'— 均線糾結':3,'— 持有觀察':4,'無法分析':9};
@@ -792,13 +863,13 @@ async function runScanner(){
   const minScore=parseInt(document.getElementById('minScore').value)||6;
   const maxScan=parseInt(document.getElementById('maxScan').value)||100;
 
-  let universe,onlineUnavailable=[];
+  let universe,onlineUnavailable=[],onlineSource='';
   try{
     document.getElementById('sLbl').textContent=universeSource==='online'?'下載最近交易日全市場行情…':'讀取內建精選清單…';
     if(universeSource==='online'){
       const online=await fetchOnlineUniverse();
       universe=online.rows;
-      onlineUnavailable=online.unavailable;
+      onlineUnavailable=online.unavailable;onlineSource=online.source;
     }else{
       universe=ALL_STOCKS.map(([code,name])=>({code,name,market:'TW',close:0,volume:0,turnover:0}));
     }
@@ -824,7 +895,8 @@ async function runScanner(){
     return;
   }
   const marketNote=onlineUnavailable.length?`；${onlineUnavailable.join('／')} 暫時不可用`:'';
-  document.getElementById('sDet').textContent=`候選池 ${universe.length} 檔，依流動性選出 ${toScan.length} 檔${marketNote}`;
+  const poolNote=universeSource!=='online'?'':onlineSource==='official'?'（候選池：證交所／櫃買即時抓取的最近交易日行情）':onlineSource==='mixed'?'（候選池：即時行情＋每日資料檔補缺）':'（候選池：每日資料檔，即時行情抓不到）';
+  document.getElementById('sDet').textContent=`候選池 ${universe.length} 檔，依流動性選出 ${toScan.length} 檔${marketNote}${poolNote}`;
   const results=await batchAnalyze(toScan,'sProg','sBar','sLbl','sDet');
 
   // 過濾條件
@@ -848,7 +920,7 @@ async function runScanner(){
   document.getElementById('dBull').textContent=`多方候選 (${scanBull.length})`;
   document.getElementById('dBear').textContent=`空方候選 (${scanBear.length})`;
   document.getElementById('scanWrap').style.display='block';
-  showS('s3',`掃描完成：多方${scanBull.length}檔，空方${scanBear.length}檔；實際掃描${toScan.length}檔${skipped?`，已略過${skipped}檔` : ''}${onlineUnavailable.length?`（${onlineUnavailable.join('／')} 資料暫不可用）`:''}`,'s-ok');
+  showS('s3',`掃描完成：多方${scanBull.length}檔，空方${scanBear.length}檔；實際掃描${toScan.length}檔${skipped?`，已略過${skipped}檔` : ''}${onlineUnavailable.length?`（${onlineUnavailable.join('／')} 資料暫不可用）`:''}｜${batchSourceText()}`,'s-ok');
   setTimeout(()=>hideS('s3'),5000);
 }
 
@@ -865,7 +937,7 @@ function renderCard(r,showAction,scoreDir){
   const sv=scoreDir==='bear'?r.score?.bear:r.score?.bull;
   const sMax=14,sColor=scoreDir==='bear'?'var(--bear)':'var(--bull)';
   const sFill=scoreDir==='bear'?'sf-bear':'sf-bull';
-  const volStr=r.avgVol?`5日均量 ${fmtLots(r.avgVol)}`:'';
+  const volStr=(r.avgVol?`5日均量 ${fmtLots(r.avgVol)}`:'')+(r.src?` · ${r.src.short} ${r.last.date}`:'');
   const tagHTML=(r.score?.reasons||[]).slice(0,4).map(t=>`<span class="tag tag-${t.t}">${t.s}</span>`).join('');
   const ab=showAction&&r.action?`<div class="action-badge ${r.action.cls}">${r.action.action}</div><div style="font-size:11px;color:var(--tx2);margin-bottom:6px">${r.action.detail}</div>`:'';
   return`<div class="stock-card" onclick="jumpTo('${r.code}')">
