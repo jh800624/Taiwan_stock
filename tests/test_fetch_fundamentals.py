@@ -8,12 +8,17 @@ import fetch_fundamentals as ff  # noqa: E402
 
 
 class FundamentalsTest(unittest.TestCase):
-    def test_trim_keeps_only_shown_fields_as_plain_numbers(self):
-        result = {
-            "summaryDetail": {"trailingPE": {"raw": 22.5, "fmt": "22.50"}, "volume": {"raw": 1}, "dividendYield": {}},
-            "assetProfile": {"sector": "Technology", "longBusinessSummary": "..."},
-        }
-        self.assertEqual(ff.trim(result), {"summaryDetail": {"trailingPE": 22.5}, "assetProfile": {"sector": "Technology"}})
+    def test_year_range_uses_last_52_weeks(self):
+        day = 86_400
+        history = {"t": [0, 200 * day, 400 * day], "h": [999.0, 50.0, 60.0], "l": [1.0, 40.0, 45.0]}
+        self.assertEqual(ff.year_range(history), {"fiftyTwoWeekHigh": 60.0, "fiftyTwoWeekLow": 40.0})
+        self.assertEqual(ff.year_range(None), {})
+
+    def test_build_combines_official_ratios_and_range(self):
+        history = {"t": [0], "h": [10.0], "l": [8.0]}
+        data = ff.build("2330.TW", {"pe": 25.0, "pb": None, "dy": 0.01}, history)
+        self.assertEqual(data["summaryDetail"], {"trailingPE": 25.0, "dividendYield": 0.01, "fiftyTwoWeekHigh": 10.0, "fiftyTwoWeekLow": 8.0})
+        self.assertNotIn("defaultKeyStatistics", data)
 
     def test_parse_official_ratios_for_both_exchanges(self):
         twse = [{"Code": "2330", "Name": "台積電", "PEratio": "25.31", "DividendYield": "1.05", "PBratio": "7.80"}]

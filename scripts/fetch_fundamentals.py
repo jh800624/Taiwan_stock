@@ -1,48 +1,26 @@
 #!/usr/bin/env python3
-"""Download fundamentals for the symbols in summary.json, so the site needs no CORS proxy.
+"""Build per-symbol valuation data for the site's 基本面概覽 box, so the page needs no CORS proxy.
 
-Yahoo's quoteSummary needs a cookie and a crumb, which public CORS proxies can't
-supply, so the browser could never load it. This runs in GitHub Actions instead.
-For Taiwan stocks the official TWSE/TPEx P/E, P/B and dividend yield fill any
-gaps Yahoo leaves.
+The page used to call Yahoo's quoteSummary through public CORS proxies, which no
+longer works. This uses the official TWSE/TPEx open data instead (daily P/E,
+P/B and dividend yield) plus the 52-week high and low from our own daily history.
 
 Output: <out>/fundamentals/<symbol>.json, shaped like the quoteSummary modules
-the page reads (summaryDetail, defaultKeyStatistics, financialData, assetProfile).
-Files from the previous run are copied first, so a failed symbol keeps its last data.
+the page reads (summaryDetail, defaultKeyStatistics). Files from the previous run
+are copied first, so a symbol missing today keeps its last data.
 """
 
 import argparse
 from datetime import datetime, timezone
-from http.cookiejar import CookieJar
 import json
 from pathlib import Path
 import re
 import shutil
-import time
-from urllib.error import HTTPError
-from urllib.parse import quote
-from urllib.request import HTTPCookieProcessor, Request, build_opener
+from urllib.request import Request, urlopen
 
-USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-MODULES = "summaryDetail,defaultKeyStatistics,financialData,assetProfile"
-SUMMARY_URL = "https://query2.finance.yahoo.com/v10/finance/quoteSummary/{symbol}?modules={modules}&crumb={crumb}"
-CRUMB_URL = "https://query2.finance.yahoo.com/v1/test/getcrumb"
-COOKIE_URLS = ["https://fc.yahoo.com", "https://finance.yahoo.com/"]
 TWSE_RATIOS = "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
 TPEX_RATIOS = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_peratio_analysis"
-REQUEST_PAUSE_SECONDS = 0.3
-TIMEOUT = 20
-
-# Only the fields the page shows; everything else Yahoo sends is dropped.
-KEEP = {
-    "summaryDetail": ["trailingPE", "forwardPE", "dividendYield", "marketCap", "fiftyTwoWeekHigh", "fiftyTwoWeekLow", "beta"],
-    "defaultKeyStatistics": ["priceToBook", "trailingEps", "enterpriseToEbitda", "sharesShortPriorMonth", "shortRatio"],
-    "financialData": [
-        "returnOnEquity", "returnOnAssets", "grossMargins", "profitMargins", "debtToEquity",
-        "currentRatio", "revenueGrowth", "earningsGrowth",
-    ],
-    "assetProfile": ["sector", "industry"],
-}
+YEAR_SECONDS = 365 * 86_400
 
 
 def safe_filename(symbol):
@@ -52,23 +30,6 @@ def safe_filename(symbol):
 def wanted(symbol):
     """Stocks and ETFs only; indices, futures, FX and the dollar index have no fundamentals."""
     return not (symbol.startswith("^") or "=" in symbol or symbol.startswith("DX-"))
-
-
-def plain(value):
-    if isinstance(value, dict):
-        return value.get("raw")
-    return value
-
-
-def trim(result):
-    out = {}
-    for module, keys in KEEP.items():
-        block = (result or {}).get(module) or {}
-        values = {key: plain(block.get(key)) for key in keys}
-        values = {key: value for key, value in values.items() if value not in (None, "", {})}
-        if values:
-            out[module] = values
-    return out
 
 
 def number(value):
@@ -106,7 +67,7 @@ def parse_official_ratios(rows, market):
 
 
 def apply_official(data, official):
-    """Fill P/E, P/B and yield from the exchange when Yahoo has none."""
+    """Fill P/E, P/B and yield from the exchange data."""
     if not official:
         return data
     sd = data.setdefault("summaryDetail", {})
@@ -120,64 +81,48 @@ def apply_official(data, official):
     return {module: values for module, values in data.items() if values}
 
 
-class Yahoo:
-    def __init__(self):
-        self.opener = build_opener(HTTPCookieProcessor(CookieJar()))
-        self.crumb = None
-
-    def get(self, url):
-        request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-        with self.opener.open(request, timeout=TIMEOUT) as response:
-            return response.read()
-
-    def login(self):
-        for url in COOKIE_URLS:
-            try:
-                self.get(url)
-            except HTTPError:
-                pass  # fc.yahoo.com answers 404 but still sets the cookie
-            except Exception as error:
-                print(f"cookie page {url} failed: {error}")
-            try:
-                crumb = self.get(CRUMB_URL).decode("utf-8").strip()
-            except Exception as error:
-                print(f"crumb after {url} failed: {error}")
-                continue
-            if crumb and "<" not in crumb and len(crumb) < 64:
-                self.crumb = crumb
-                return True
-        return False
-
-    def summary(self, symbol):
-        url = SUMMARY_URL.format(symbol=quote(symbol), modules=MODULES, crumb=quote(self.crumb or ""))
-        payload = json.loads(self.get(url))
-        results = (payload.get("quoteSummary") or {}).get("result") or []
-        return results[0] if results else None
-
-
 def get_json(url):
     request = Request(url, headers={"Accept": "application/json", "User-Agent": "Taiwan-stock-pages-updater/1.0"})
-    with build_opener().open(request, timeout=45) as response:
+    with urlopen(request, timeout=45) as response:
         return json.load(response)
+
+
+def year_range(history):
+    """52-week high and low from our own daily bars."""
+    if not history or not history.get("t"):
+        return {}
+    cutoff = history["t"][-1] - YEAR_SECONDS
+    idx = [i for i, ts in enumerate(history["t"]) if ts >= cutoff]
+    highs = [history["h"][i] for i in idx if history["h"][i] is not None]
+    lows = [history["l"][i] for i in idx if history["l"][i] is not None]
+    if not highs or not lows:
+        return {}
+    return {"fiftyTwoWeekHigh": max(highs), "fiftyTwoWeekLow": min(lows)}
+
+
+def build(symbol, official, history):
+    data = apply_official({}, official)
+    rng = year_range(history)
+    if rng:
+        data.setdefault("summaryDetail", {}).update(rng)
+    return data
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default="out", help="market-data folder that already holds summary.json")
+    parser.add_argument("--out", default="out", help="market-data folder that already holds summary.json and history/")
     parser.add_argument("--previous", metavar="DIR", help="copy of the current market-data branch")
-    parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
 
-    out = Path(args.out) / "fundamentals"
+    root = Path(args.out)
+    out = root / "fundamentals"
     out.mkdir(parents=True, exist_ok=True)
     if args.previous and (Path(args.previous) / "fundamentals").is_dir():
         for path in (Path(args.previous) / "fundamentals").glob("*.json"):
             shutil.copy2(path, out / path.name)
 
-    summary = json.loads((Path(args.out) / "summary.json").read_text(encoding="utf-8"))
+    summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
     symbols = [row["symbol"] for row in summary.get("symbols", []) if wanted(row["symbol"])]
-    if args.limit:
-        symbols = symbols[: args.limit]
 
     official = {}
     for url, market in ((TWSE_RATIOS, "TW"), (TPEX_RATIOS, "TWO")):
@@ -187,32 +132,22 @@ def main():
             print(f"official ratios {market} failed: {error}")
     print(f"official ratios: {len(official)} symbols")
 
-    yahoo = Yahoo()
-    has_yahoo = yahoo.login()
-    if not has_yahoo:
-        print("Yahoo crumb unavailable; using official ratios only")
-
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    written, kept = 0, 0
+    written = 0
     for symbol in symbols:
-        data = {}
-        if has_yahoo:
-            try:
-                data = trim(yahoo.summary(symbol))
-            except Exception as error:
-                print(f"{symbol} quoteSummary failed: {error}")
-            time.sleep(REQUEST_PAUSE_SECONDS)
-        data = apply_official(data, official.get(symbol))
+        history_path = root / "history" / safe_filename(symbol)
+        try:
+            history = json.loads(history_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            history = None
+        data = build(symbol, official.get(symbol), history)
         if not data:
-            kept += (out / safe_filename(symbol)).exists()
             continue
-        sources = (["Yahoo Finance"] if has_yahoo and any(k in data for k in ("financialData", "assetProfile")) else []) + (
-            ["證交所／櫃買中心"] if symbol in official else []
-        )
-        payload = {"symbol": symbol, "updatedAt": now, "source": "、".join(sources) or "Yahoo Finance", **data}
+        source = "證交所／櫃買中心（本益比、股價淨值比、殖利率）、日線資料（52週高低）" if symbol in official else "日線資料（52週高低）"
+        payload = {"symbol": symbol, "updatedAt": now, "source": source, **data}
         (out / safe_filename(symbol)).write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         written += 1
-    print(f"fundamentals: wrote {written}/{len(symbols)}, kept {kept} from previous run")
+    print(f"fundamentals: wrote {written}/{len(symbols)}")
 
 
 if __name__ == "__main__":

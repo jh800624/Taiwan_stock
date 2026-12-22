@@ -570,7 +570,7 @@ function fmtBillion(v){if(v==null||isNaN(v))return '—';if(v>=1e12)return (v/1e
 
 function renderFundamentals(data,sym){
   const fb=document.getElementById('fundBox');
-  if(!data){fb.style.display='block';document.getElementById('fundContent').innerHTML='<div class="fund-loading">無法取得基本面資料（每日資料只涵蓋成交值前 300 名與內建清單）</div>';return;}
+  if(!data){fb.style.display='block';document.getElementById('fundContent').innerHTML='<div class="fund-loading">無法取得基本面資料（每日資料只涵蓋成交值前 300 名、內建清單與持股）</div>';return;}
   const sd=data.summaryDetail||{},ks=data.defaultKeyStatistics||{},fd=data.financialData||{},ap=data.assetProfile||{};
 
   const raw=(obj,key)=>obj[key]?.raw??obj[key];
@@ -632,7 +632,10 @@ function renderFundamentals(data,sym){
 
   const upd=data.updatedAt?new Date(data.updatedAt):null;
   const note=data.source||upd?`<div class="fund-sub" style="margin-top:8px">資料來源：${data.source||'Yahoo Finance'}${upd?`｜更新於 ${upd.getFullYear()}/${String(upd.getMonth()+1).padStart(2,'0')}/${String(upd.getDate()).padStart(2,'0')}`:''}</div>`:'';
-  const html=`<div class="fund-grid">${items.map(item=>`
+  // 只顯示有數值的項目；每日資料只有官方本益比、股價淨值比、殖利率與 52 週高低
+  const shown=items.filter(item=>item.v&&item.v!=='—');
+  if(!shown.length){fb.style.display='block';document.getElementById('fundContent').innerHTML='<div class="fund-loading">無法取得基本面資料</div>';return;}
+  const html=`<div class="fund-grid">${shown.map(item=>`
     <div class="fund-item">
       <div class="fund-lbl">${item.l}</div>
       <div class="fund-val ${item.cls||''}">${item.raw?item.v:(item.v||'—')}</div>

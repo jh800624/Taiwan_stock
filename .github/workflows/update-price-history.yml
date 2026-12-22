@@ -53,7 +53,7 @@ jobs:
           else
             python scripts/fetch_price_history.py --out market-data --previous "$RUNNER_TEMP/previous"
           fi
-      - name: Download fundamentals (P/E, ROE, margins…)
+      - name: Build fundamentals (official P/E, P/B, yield; 52-week range)
         if: hashFiles('market-data/.skip') == ''
         continue-on-error: true
         run: python scripts/fetch_fundamentals.py --out market-data --previous "$RUNNER_TEMP/previous"
