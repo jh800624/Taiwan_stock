@@ -163,16 +163,17 @@ def merge_with_previous(series, previous):
     return series
 
 
-def already_fresh(summary, now):
-    """market-data 的加權指數已經是今天收盤，就不用再跑（給多個排程時段用）。
-    用資料日期判斷，不用產生時間：Yahoo 偶爾晚給當天資料，這時後面的時段要再試。"""
+def already_fresh(summary, now, min_ratio=0.95):
+    """market-data 的台股大多已經是今天收盤，就不用再跑（給多個排程時段用）。
+    用資料日期判斷，不用產生時間：Yahoo 偶爾晚給當天資料（常見是部分 ETF），這時後面的時段要再試。"""
     if not summary or not after_tw_close(now):
         return False
     today = now.astimezone(TAIPEI).date().isoformat()
-    for row in summary.get("symbols", []):
-        if row.get("symbol") == "^TWII":
-            return row.get("date") == today
-    return False
+    rows = [row for row in summary.get("symbols", []) if is_taiwan_symbol(row.get("symbol", ""))]
+    if not rows:
+        return False
+    current = sum(1 for row in rows if row.get("date") == today)
+    return current >= len(rows) * min_ratio
 
 
 def load_json(path):

@@ -123,9 +123,9 @@ class FreshnessTest(unittest.TestCase):
         result = fph.drop_intraday_bar("2330.TW", series, self.at("2026-12-21T02:14:00+00:00"))
         self.assertEqual(result["c"], [1.0])
 
-    def test_already_fresh_when_twii_has_todays_date_after_close(self):
+    def test_already_fresh_when_taiwan_symbols_have_todays_date_after_close(self):
         now = self.at("2026-12-21T09:30:00+00:00")
-        summary = lambda date: {"symbols": [{"symbol": "2330.TW", "date": "2026-12-21"}, {"symbol": "^TWII", "date": date}]}
+        summary = lambda date: {"symbols": [{"symbol": "TSM", "date": "2026-12-18"}, {"symbol": "2330.TW", "date": "2026-12-21"}, {"symbol": "^TWII", "date": date}]}
         self.assertTrue(fph.already_fresh(summary("2026-12-21"), now))
         self.assertFalse(fph.already_fresh(summary("2026-12-18"), now))
         self.assertFalse(fph.already_fresh(summary("2026-12-21"), self.at("2026-12-21T04:00:00+00:00")))
