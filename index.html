@@ -349,7 +349,7 @@ async function fetchJsonThroughProxies(url){
   // TWSE／TPEx 的 OpenAPI 本身通常可跨網域讀取；先直連，避免把每次掃描
   // 都建立在不穩定的公開 proxy 上。若使用者網路仍擋住官方站，再逐一備援。
   let lastErr;
-  const sources=[u=>u,...PROXIES];
+  const sources=[u=>u];
   for(const mkP of sources){
     try{
       const res=await fetch(mkP(url),{signal:AbortSignal.timeout(8000),headers:{Accept:'application/json'}});
@@ -422,7 +422,9 @@ async function fetchOnlineUniverse(){
 function switchTab(id,el){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));document.getElementById('tab-'+id).classList.add('on');el.classList.add('on');}
 let stopped=false;
 
-const PROXIES=[u=>`https://corsproxy.io/?${encodeURIComponent(u)}`,u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,u=>`https://thingproxy.freeboard.io/fetch/${u}`];
+// 即時行情代理：自架的 Cloudflare Worker（程式在 worker/yahoo-proxy.js）。部署後把網址填在這裡；
+// 空字串代表還沒設定，網站會直接讀每日資料檔，不用等逾時。三個公開代理已失效，已移除。
+const LIVE_PROXY_BASE='';
 // 每日由 GitHub Actions 產生的日線資料（market-data 分支）；即時資料抓不到時的備援。
 const DATA_BASE='https://raw.githubusercontent.com/jh800624/Taiwan_stock/market-data';
 const RANGE_DAYS={'6mo':183,'1y':366,'2y':731};
@@ -454,26 +456,23 @@ function staticToYahoo(h,interval,range){
     indicators:{quote:[{open:rows.map(r=>r.o),high:rows.map(r=>r.h),low:rows.map(r=>r.l),close:rows.map(r=>r.c),volume:rows.map(r=>r.v)}]}};
 }
 class NoChartData extends Error{}
+class NoLiveProxy extends Error{}
 async function fetchLiveYahoo(sym,interval,range){
-  const t=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=${interval}&range=${range}&includePrePost=false`;
-  let lastErr;
-  for(const mkP of PROXIES){
-    try{
-      const res=await fetch(mkP(t),{signal:AbortSignal.timeout(8000)});
-      if(res.status===404)throw new NoChartData('查無此代號');
-      if(!res.ok)throw new Error('HTTP '+res.status);
-      const txt=await res.text();if(!txt||!txt.trim())throw new Error('empty');
-      const j=JSON.parse(txt);
-      if(j?.chart?.error?.code==='Not Found')throw new NoChartData('查無此代號');
-      const r=j?.chart?.result?.[0];
-      if(!r||!(r.timestamp||[]).length)throw new Error('no result');
-      r.__live=true;return r;
-    }catch(e){lastErr=e;if(e instanceof NoChartData)throw e;}
-  }
-  throw new Error(lastErr?.name==='TimeoutError'?'連線逾時':(lastErr?.message||'failed'));
+  if(!LIVE_PROXY_BASE)throw new NoLiveProxy('即時代理尚未設定');
+  const url=`${LIVE_PROXY_BASE.replace(/\/$/,'')}/chart/${encodeURIComponent(sym)}?interval=${interval}&range=${range}`;
+  let res;
+  try{res=await fetch(url,{signal:AbortSignal.timeout(8000)});}
+  catch(e){throw new Error(e?.name==='TimeoutError'?'連線逾時':'連不到即時代理');}
+  if(res.status===404)throw new NoChartData('查無此代號');
+  if(!res.ok)throw new Error('即時代理回應 HTTP '+res.status);
+  const j=await res.json().catch(()=>null);
+  if(j?.chart?.error?.code==='Not Found')throw new NoChartData('查無此代號');
+  const r=j?.chart?.result?.[0];
+  if(!r||!(r.timestamp||[]).length)throw new Error('即時資料是空的');
+  r.__live=true;return r;
 }
 async function yahooFetch(sym,interval,range,opts={}){
-  // 即時優先：先經公開 proxy 抓 Yahoo 即時資料（盤中是盤中價）；
+  // 即時優先：先經自架代理（LIVE_PROXY_BASE）抓 Yahoo 即時資料（盤中是盤中價）；
   // 抓不到或逾時，才退回 GitHub Actions 每日產生的日線檔（market-data 分支，盤後收盤價）。
   // 使用者只輸入代號時預設 .TW；上櫃股票是 .TWO，所以兩個都試。
   const candidates=sym.endsWith('.TW')?[sym,sym+'O']:[sym];
@@ -488,7 +487,7 @@ async function yahooFetch(sym,interval,range,opts={}){
     const published=await loadStaticHistory(candidate);
     if(published&&Array.isArray(published.t)&&published.t.length){
       const r=staticToYahoo(published,interval,range);
-      r.__liveError=opts.skipLive?'本次批次已改用每日資料檔':(liveErr?.message||'');
+      r.__liveError=!LIVE_PROXY_BASE?'即時代理尚未設定':opts.skipLive?'本次批次已改用每日資料檔':(liveErr?.message||'');
       return r;
     }
   }
@@ -604,24 +603,12 @@ function hideS(id){document.getElementById(id).style.display='none';}
 
 // ── Yahoo Finance 基本面 ──
 async function fetchFundamentals(sym){
-  // 先讀每日由 GitHub Actions 產生的基本面（market-data 分支）；Yahoo 的 quoteSummary 需要 cookie，公開 proxy 幾乎都拿不到。
+  // 讀每日由 GitHub Actions 產生的基本面（market-data 分支，證交所／櫃買官方資料）。
   try{
     const res=await fetch(`${DATA_BASE}/fundamentals/${staticFileName(sym)}`,{signal:AbortSignal.timeout(8000)});
     if(res.ok){const j=await res.json();if(j&&(j.summaryDetail||j.defaultKeyStatistics||j.financialData||j.assetProfile))return j;}
   }catch(e){}
-  const modules='summaryDetail,defaultKeyStatistics,financialData,assetProfile';
-  const target=`https://query1.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(sym)}?modules=${modules}`;
-  let lastErr;
-  for(const mkP of PROXIES){
-    try{
-      const res=await fetch(mkP(target),{signal:AbortSignal.timeout(12000)});
-      if(!res.ok)throw new Error('HTTP '+res.status);
-      const txt=await res.text();
-      if(!txt||!txt.trim())throw new Error('empty');
-      const j=JSON.parse(txt);
-      return j?.quoteSummary?.result?.[0]||null;
-    }catch(e){lastErr=e;}
-  }
+  // Yahoo 的 quoteSummary 需要登入 cookie，網頁無法即時取得，所以只用每日官方資料。
   return null;
 }
 
@@ -789,8 +776,8 @@ function renderCompare(d,w){
 async function batchAnalyze(syms,progressId,barId,lblId,detId){
   const results=[];
   syms.forEach(([code,,market='TW'])=>loadStaticHistory(code+'.'+market)); // 先平行下載每日日線檔當備援
-  // 即時優先；公開 proxy 連續 3 檔抓不到時，剩下的改讀每日資料檔，免得每檔都要等逾時。
-  let liveFails=0,skipLive=false;
+  // 即時優先；代理連續 3 檔抓不到時，剩下的改讀每日資料檔，免得每檔都要等逾時。代理沒設定就直接讀每日檔。
+  let liveFails=0,skipLive=!LIVE_PROXY_BASE;
   batchAnalyze.stats={live:0,intraday:0,fallback:0};
   for(let i=0;i<syms.length;i++){
     if(stopped)break;
@@ -813,7 +800,7 @@ async function batchAnalyze(syms,progressId,barId,lblId,detId){
       const action=getAction(dr,wr);
       const last=daily[daily.length-1],prev=daily[daily.length-2];
       results.push({code,name,sym,last,delta:last.close-prev.close,pct:(last.close-prev.close)/prev.close*100,dr,wr,score,action,avgVol,src});
-      if(dR.__static)continue; // 靜態資料不需要替 proxy 節流
+      if(dR.__static)continue; // 每日檔不需要替即時代理節流
     }catch(e){}
     await new Promise(r=>setTimeout(r,380));
   }
