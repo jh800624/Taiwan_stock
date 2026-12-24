@@ -432,8 +432,23 @@ function staticToYahoo(h,interval,range){
   const cutoff=Date.now()/1000-(RANGE_DAYS[range]||RANGE_DAYS['2y'])*86400;
   const daily=h.t.map((t,i)=>({t,o:h.o[i],h:h.h[i],l:h.l[i],c:h.c[i],v:h.v[i]})).filter(r=>r.t>=cutoff);
   const rows=interval==='1wk'?aggregateWeekly(daily):daily;
-  return{__static:true,meta:{shortName:h.name,symbol:h.symbol},timestamp:rows.map(r=>r.t),
+  return{__static:true,meta:{shortName:h.name,symbol:h.symbol},...rowsToChart(rows)};
+}
+function rowsToChart(rows){
+  return{timestamp:rows.map(r=>r.t),
     indicators:{quote:[{open:rows.map(r=>r.o),high:rows.map(r=>r.h),low:rows.map(r=>r.l),close:rows.map(r=>r.c),volume:rows.map(r=>r.v)}]}};
+}
+// Yahoo 的台股日線常缺最新一天的收盤價，週線則把今天另列一根；補上同一天的報價並併回當週。
+function normalizeLive(r,interval){
+  const q=r.indicators?.quote?.[0]||{},m=r.meta||{},last=r.timestamp.length-1;
+  const day=t=>Math.floor((t+(m.gmtoffset??TW_OFFSET_SEC))/86400);
+  const close=[...(q.close||[])];
+  if(close[last]==null&&day(m.regularMarketTime)===day(r.timestamp[last])){
+    if(!(m.regularMarketPrice>0))throw new Error('即時資料缺最新收盤價');
+    close[last]=m.regularMarketPrice;
+  }
+  const rows=r.timestamp.map((t,i)=>({t,o:q.open?.[i]||close[i],h:q.high?.[i]||close[i],l:q.low?.[i]||close[i],c:close[i],v:q.volume?.[i]||0})).filter(x=>x.c!=null);
+  return{...r,...rowsToChart(interval==='1wk'?aggregateWeekly(rows):rows)};
 }
 class NoChartData extends Error{}
 class NoLiveProxy extends Error{}
@@ -449,7 +464,7 @@ async function fetchLiveYahoo(sym,interval,range){
   if(j?.chart?.error?.code==='Not Found')throw new NoChartData('查無此代號');
   const r=j?.chart?.result?.[0];
   if(!r||!(r.timestamp||[]).length)throw new Error('即時資料是空的');
-  r.__live=true;return r;
+  return{...normalizeLive(r,interval),__live:true};
 }
 async function yahooFetch(sym,interval,range,opts={}){
   // 即時優先：先經自架代理（LIVE_PROXY_BASE）抓 Yahoo 即時資料（盤中是盤中價）；
