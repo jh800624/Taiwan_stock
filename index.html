@@ -516,46 +516,88 @@ function normalize(s){s=s.trim().toUpperCase();if(/^\d{4,6}[A-Z]?$/.test(s))s+='
 function parseSymbols(txt){return txt.split(/[\n,\s]+/).map(s=>s.trim()).filter(s=>s).map(normalize);}
 function calcMAs(arr){const ma=n=>{if(arr.length<n)return null;return Math.round(arr.slice(-n).reduce((a,b)=>a+b,0)/n*100)/100;};return{ma5:ma(5),ma10:ma(10),ma20:ma(20),ma60:ma(60)};}
 
-function analyze(candles){
+// ── 策略規則（依「投資教學」講義，括號內為集數）──
+// 長紅／長黑：振幅 6% 以上且實體佔 8 成；中紅／中黑：2% 以上（EP2、EP3，個股標準）。
+function classifyBar({open:o,high:h,low:l,close:c}){
+  const total=h-l,body=Math.abs(c-o),amp=total>0?total/Math.max(o,c)*100:0,solid=total>0&&body/total>=0.8;
+  return{red:c>o,black:c<o,amp,long:solid&&amp>=6,mid:solid&&amp>=2&&amp<6};
+}
+// 最近的那根長紅／長黑才是關鍵 K 棒；很久沒出現時用最近的中紅／中黑代替（EP3）。
+// shortcut: 講義沒定義「很久」，這裡取 60 根；回測後有更好的數字再改。
+function findKeyBar(candles){
+  const recent=candles.slice(-60).reverse();
+  const bar=recent.find(x=>classifyBar(x).long)||recent.find(x=>classifyBar(x).mid);
+  if(!bar)return null;
+  const k=classifyBar(bar);
+  return{red:k.red,date:bar.date,level:k.red?bar.low:bar.high,name:(k.long?'長':'中')+(k.red?'紅低點':'黑高點')};
+}
+
+// 日 K 看 MA5/20/60，MA60 分多空（EP7）；週 K 的 MA60 太長，改看 MA5/10/20（EP13、EP17）。
+function analyze(candles,isWeekly=false){
   if(!candles||candles.length<2)return null;
   const cur=candles[candles.length-1],prv=candles[candles.length-2];
-  const{open:o,high:h,low:l,close:c}=cur,{open:po,high:ph,low:pl,close:pc}=prv;
-  const body=Math.abs(c-o),total=h-l;
-  const amp=total>0?(total/Math.max(o,c))*100:0,bRatio=total>0?body/total:0;
-  const isRed=c>o,isBlack=c<o;
-  const isLR=isRed&&amp>=6&&bRatio>=0.8,isLB=isBlack&&amp>=6&&bRatio>=0.8;
-  const uSh=isRed?(h-c):(h-o),longUp=total>0&&uSh>body*2.5;
-  const pBody=Math.abs(pc-po),pTotal=ph-pl,pAmp=pTotal>0?(pTotal/Math.max(po,pc))*100:0,pBR=pTotal>0?pBody/pTotal:0;
-  const pLR=pc>po&&pAmp>=6&&pBR>=0.8,pLB=pc<po&&pAmp>=6&&pBR>=0.8;
-  const closes=candles.map(x=>x.close),{ma5,ma20,ma60}=calcMAs(closes);
-  const maLong=ma5&&ma20&&ma60&&ma5>ma20&&ma20>ma60,maShort=ma5&&ma20&&ma60&&ma5<ma20&&ma20<ma60,maTangle=ma5&&ma20&&ma60&&!maLong&&!maShort;
+  const{open:o,high:h,low:l,close:c}=cur,k=classifyBar(cur),amp=k.amp;
+  const isLR=k.long&&k.red,isLB=k.long&&k.black;
+  const mas=calcMAs(candles.map(x=>x.close)),{ma5,ma20}=mas;
+  const [mid,far]=isWeekly?[10,20]:[20,60],mMid=mas['ma'+mid],mFar=mas['ma'+far];
+  const hasMA=ma5!=null&&mMid!=null&&mFar!=null;
+  const maLong=hasMA&&ma5>mMid&&mMid>mFar,maShort=hasMA&&ma5<mMid&&mMid<mFar,maTangle=hasMA&&!maLong&&!maShort;
   let sigs=[],bull=0,bear=0,warn=0;
   if(isLR){sigs.push({t:'bull',h:'長紅棒',b:`振幅${amp.toFixed(1)}%，低點${l}為支撐。`});bull+=2;}
   else if(isLB){sigs.push({t:'bear',h:'長黑棒',b:`振幅${amp.toFixed(1)}%，高點${h}為壓力。`});bear+=2;}
-  else if(isRed){sigs.push({t:'neut',h:'中紅棒',b:`振幅${amp.toFixed(1)}%。`});}
-  else if(isBlack){sigs.push({t:'neut',h:'中黑棒',b:`振幅${amp.toFixed(1)}%。`});}
-  if(longUp){sigs.push({t:'warn',h:'長上引線',b:'多方衝高失敗。'});warn+=1;}
-  if(pLR&&c<pl){sigs.push({t:'bear',h:'跌破前長紅低點',b:`${c}跌破${pl}，空單訊號。`});bear+=3;}
-  else if(pLR){sigs.push({t:'bull',h:'守住前長紅低點',b:`在${pl}之上，支撐有效。`});bull+=1;}
-  if(pLB&&c>ph){sigs.push({t:'bull',h:'漲破前長黑高點',b:`${c}突破${ph}，多單訊號。`});bull+=3;}
-  else if(pLB){sigs.push({t:'bear',h:'在前長黑高點以下',b:`壓力在${ph}。`});bear+=1;}
-  if(maLong){sigs.push({t:'bull',h:'均線多頭排列',b:`MA5(${ma5})>MA20(${ma20})>MA60(${ma60})。`});bull+=2;}
-  else if(maShort){sigs.push({t:'bear',h:'均線空頭排列',b:`MA5(${ma5})<MA20(${ma20})<MA60(${ma60})。`});bear+=2;}
-  else if(maTangle){sigs.push({t:'warn',h:'均線糾結',b:'等方向確立。'});warn+=2;}
-  if(ma60!=null&&c>ma60){sigs.push({t:'bull',h:'站上MA60',b:`多空分界偏多。`});bull+=1;}
-  else if(ma60!=null){sigs.push({t:'bear',h:'在MA60以下',b:`多空分界偏空。`});bear+=1;}
+  else if(k.red||k.black){sigs.push({t:'neut',h:(k.mid?'中':'一般')+(k.red?'紅棒':'黑棒'),b:`振幅${amp.toFixed(1)}%。`});}
+  // 長引線：引線為實體 2.5 倍以上，只代表多空拉鋸，不單獨判斷方向（EP3）
+  const body=Math.abs(c-o),isLongShadow=x=>x>=body*2.5&&x>(h-l)/2;
+  const shadow=isLongShadow(h-Math.max(o,c))?'上':isLongShadow(Math.min(o,c)-l)?'下':'';
+  if(shadow)sigs.push({t:'neut',h:`長${shadow}引線`,b:'多空拉鋸，等後續K棒表態，不單獨判斷方向。'});
+  // 關鍵 K 棒：線上偏多、線下偏空，直到出現新的關鍵 K 棒（EP2、EP3）
+  const key=findKeyBar(candles.slice(0,-1));
+  if(key){
+    const{level,name,date}=key;
+    if(c<level&&prv.close>=level&&key.red){sigs.push({t:'bear',h:`跌破${name}`,b:`收盤${c}跌破${level}（${date}），不做多。`});bear+=3;}
+    else if(c>level&&prv.close<=level&&!key.red){sigs.push({t:'bull',h:`漲破${name}`,b:`收盤${c}突破${level}（${date}），不做空。`});bull+=3;}
+    else if(key.red?c>=level:c>level){sigs.push({t:'bull',h:`在${name}之上`,b:`${level}（${date}）為多空分界，線上偏多看。`});bull+=1;}
+    else{sigs.push({t:'bear',h:`在${name}之下`,b:`${level}（${date}）為多空分界，線下偏空看。`});bear+=1;}
+  }
+  if(maLong){sigs.push({t:'bull',h:'均線多頭排列',b:`MA5(${ma5})>MA${mid}(${mMid})>MA${far}(${mFar})。`});bull+=2;}
+  else if(maShort){sigs.push({t:'bear',h:'均線空頭排列',b:`MA5(${ma5})&lt;MA${mid}(${mMid})&lt;MA${far}(${mFar})。`});bear+=2;}
+  else if(maTangle){sigs.push({t:'warn',h:'均線未成排列',b:'糾結或轉換中，等方向確立。'});warn+=2;}
+  if(mFar!=null&&c>mFar){sigs.push({t:'bull',h:`站上MA${far}`,b:'多空分界偏多。'});bull+=1;}
+  else if(mFar!=null){sigs.push({t:'bear',h:`在MA${far}以下`,b:'多空分界偏空。'});bear+=1;}
   if(ma5!=null&&c>ma5&&maLong){sigs.push({t:'bull',h:'站上MA5（多頭中）',b:'強勢特徵。'});bull+=1;}
+  // shortcut: 爆量講義沒給明確數字，取前 20 根均量的 2 倍（EP4 提到平常的兩三倍）
+  const vols=candles.slice(-21,-1).map(x=>x.volume||0),avgV=vols.reduce((a,b)=>a+b,0)/vols.length;
+  if(vols.length===20&&avgV>0&&cur.volume>=avgV*2){sigs.push({t:'warn',h:'爆量',b:`量為前20根均量的${(cur.volume/avgV).toFixed(1)}倍，持有者先減碼，不是放空訊號。`});warn+=1;}
+  // 多頭排列或在多空分界之上不做空，空頭排列或在分界之下不做多，未成排列不做單（EP5、EP6）
+  const noLong=maShort||(mFar!=null&&c<mFar),noShort=maLong||(mFar!=null&&c>mFar);
+  const lean=bull>bear&&bull>=3?'bull':bear>bull&&bear>=3?'bear':'neut';
+  // 收盤已在 MA20 停損線的另一側時，不再建議進場（EP4）
+  const stopped=ma20!=null&&((lean==='bull'&&c<ma20)||(lean==='bear'&&c>ma20));
+  const dir=maTangle||stopped||(lean==='bull'&&noLong)||(lean==='bear'&&noShort)?'neut':lean;
   let vMain,vSub,vCls;
-  if(warn>=3||maTangle){vMain='暫時觀望';vSub='等方向確立。';vCls='vd-neut';}
-  else if(bull>bear&&bull>=3){vMain='偏多訊號';vSub=`多方得分${bull}。`;vCls='vd-bull';}
-  else if(bear>bull&&bear>=3){vMain='偏空訊號';vSub=`空方得分${bear}。`;vCls='vd-bear';}
+  if(maTangle){vMain='暫時觀望';vSub='均線未成排列，不做單。';vCls='vd-neut';}
+  else if(dir==='bull'){vMain='偏多訊號';vSub=`多方得分${bull}。`;vCls='vd-bull';}
+  else if(dir==='bear'){vMain='偏空訊號';vSub=`空方得分${bear}。`;vCls='vd-bear';}
+  else if(lean!=='neut'){vMain='暫時觀望';vSub=(lean==='bull'?noLong:noShort)?(lean==='bull'?'K棒偏多但均線偏空，不做多。':'K棒偏空但均線偏多，不做空。'):`收盤已${lean==='bull'?'跌破':'站上'}MA20，等方向確立。`;vCls='vd-neut';}
   else{vMain='訊號不明確';vSub='觀望。';vCls='vd-neut';}
+  // 停損以最新的關鍵 K 棒為準，均線為輔；都看收盤價（EP2、EP4、EP7）
   let sltp=[];
-  if(isLR){sltp.push({cls:'st-bull',tag:'多單停損',txt:`跌破長紅低點<span class="sval">${l}</span>`});sltp.push({cls:'st-bull',tag:'移動停利',txt:'跌破前一日低點出場'});if(ma5)sltp.push({cls:'st-bull',tag:'加碼點',txt:`拉回MA5(<span class="sval">${ma5}</span>)守住可加碼`});}
-  if(isLB){sltp.push({cls:'st-bear',tag:'空單停損',txt:`漲破長黑高點<span class="sval">${h}</span>`});sltp.push({cls:'st-bear',tag:'移動停利',txt:'站回前一日高點出場'});if(ma5)sltp.push({cls:'st-bear',tag:'加碼點',txt:`反彈MA5(<span class="sval">${ma5}</span>)壓回可加碼`});}
-  if(ma20)sltp.push({cls:bull>bear?'st-bull':'st-bear',tag:'均線停損',txt:`MA20(<span class="sval">${ma20}</span>)跌破未站回視為趨勢改變`});
-  if(!isLR&&!isLB)sltp.push({cls:'st-neut',tag:'建議',txt:'觀望等關鍵K棒確立後再設停損點'});
-  return{sigs,bull,bear,warn,vMain,vSub,vCls,sltp,cur:{o,h,l,c,isLR,isLB},mas:{ma5,ma20,ma60}};
+  const stop=findKeyBar(candles),num=v=>`<span class="sval">${v}</span>`;
+  if(dir==='bull'){
+    if(stop&&c>=stop.level)sltp.push({cls:'st-bull',tag:'多單停損',txt:`收盤跌破${stop.name}${num(stop.level)}`});
+    sltp.push({cls:'st-bull',tag:'移動停利',txt:`跌破前一根低點${num(l)}出場`});
+    if(ma5!=null&&c>=ma5)sltp.push({cls:'st-bull',tag:'加碼點',txt:`拉回MA5(${num(ma5)})守住可加碼`});
+    if(ma20!=null)sltp.push({cls:'st-bull',tag:'均線停損',txt:`收盤跌破MA20(${num(ma20)})出場，但不代表可以轉做空`});
+  }else if(dir==='bear'){
+    if(stop&&c<=stop.level)sltp.push({cls:'st-bear',tag:'空單停損',txt:`收盤漲破${stop.name}${num(stop.level)}`});
+    sltp.push({cls:'st-bear',tag:'移動停利',txt:`漲破前一根高點${num(h)}出場`});
+    if(ma5!=null&&c<=ma5)sltp.push({cls:'st-bear',tag:'加碼點',txt:`反彈MA5(${num(ma5)})壓回可加碼`});
+    if(ma20!=null)sltp.push({cls:'st-bear',tag:'均線停損',txt:`收盤漲破MA20(${num(ma20)})出場`});
+  }else{
+    sltp.push({cls:'st-neut',tag:'建議',txt:'方向未確立，先不進場'});
+    if(stop)sltp.push({cls:'st-neut',tag:'關鍵價',txt:`${stop.name}${num(stop.level)}：收盤在上偏多看，在下偏空看`});
+  }
+  return{sigs,bull,bear,warn,dir,noLong,noShort,maTangle,vMain,vSub,vCls,sltp,cur:{o,h,l,c,isLR,isLB},mas};
 }
 
 // 台股成交量單位是「股」，1 張 = 1000 股
@@ -566,12 +608,10 @@ function scoreStock(dr,wr,avgVol){
   const{mas,cur}=dr;
   if(mas.ma60&&cur.c>mas.ma60){bull+=2;reasons.push({t:'bull',s:'站上MA60'});}
   else if(mas.ma60&&cur.c<=mas.ma60){bear+=2;reasons.push({t:'bear',s:'在MA60以下'});}
-  const dM=calcMAs(dr.sigs.map?dr.sigs:[])||{};
   if(mas.ma5&&mas.ma20&&mas.ma60&&mas.ma5>mas.ma20&&mas.ma20>mas.ma60){bull+=2;reasons.push({t:'bull',s:'日K多頭排列'});}
   else if(mas.ma5&&mas.ma20&&mas.ma60&&mas.ma5<mas.ma20&&mas.ma20<mas.ma60){bear+=2;reasons.push({t:'bear',s:'日K空頭排列'});}
   if(wr){const wm=wr.mas;if(wm.ma5&&wm.ma20&&wm.ma5>wm.ma20){bull+=2;reasons.push({t:'bull',s:'週K偏多'});}else if(wm.ma5&&wm.ma20&&wm.ma5<wm.ma20){bear+=2;reasons.push({t:'bear',s:'週K偏空'});}}
-  const dDir=dr.bull>dr.bear&&dr.bull>=3?'bull':dr.bear>dr.bull&&dr.bear>=3?'bear':'neut';
-  const wDir=wr&&wr.bull>wr.bear&&wr.bull>=3?'bull':wr&&wr.bear>wr.bull&&wr.bear>=3?'bear':'neut';
+  const dDir=dr.dir,wDir=wr.dir;
   if(dDir==='bull'&&wDir==='bull'){bull+=3;reasons.push({t:'bull',s:'雙週期同步偏多'});}
   if(dDir==='bear'&&wDir==='bear'){bear+=3;reasons.push({t:'bear',s:'雙週期同步偏空'});}
   if(cur.isLR){bull+=2;reasons.push({t:'bull',s:'長紅棒'});}
@@ -582,13 +622,12 @@ function scoreStock(dr,wr,avgVol){
 
 function getAction(dr,wr){
   if(!dr||!wr)return{action:'無法分析',cls:'ab-hold',detail:''};
-  const dDir=dr.bull>dr.bear&&dr.bull>=3?'bull':dr.bear>dr.bull&&dr.bear>=3?'bear':'neut';
-  const wDir=wr.bull>wr.bear&&wr.bull>=3?'bull':wr.bear>wr.bull&&wr.bear>=3?'bear':'neut';
+  const dDir=dr.dir,wDir=wr.dir;
   const{cur,mas}=dr;
   if(dDir==='bull'&&wDir==='bull'){let d=`雙週期同步偏多`;if(mas.ma20)d+=`，停損參考MA20(${mas.ma20})`;if(cur.isLR)d+=`，長紅低點${cur.l}最強支撐`;return{action:'✓ 考慮買進',cls:'ab-buy',detail:d};}
   if(dDir==='bear'&&wDir==='bear'){let d=`雙週期同步偏空`;if(mas.ma20)d+=`，反彈到MA20(${mas.ma20})可空`;return{action:'↓ 考慮放空',cls:'ab-sell',detail:d};}
   if(dDir!==wDir&&dDir!=='neut'&&wDir!=='neut')return{action:'⟳ 觀望',cls:'ab-watch',detail:`日K偏${dDir==='bull'?'多':'空'}但週K偏${wDir==='bull'?'多':'空'}，衝突`};
-  if(dr.warn>=3)return{action:'— 均線糾結',cls:'ab-hold',detail:'等方向確立再進場'};
+  if(dr.maTangle)return{action:'— 均線糾結',cls:'ab-hold',detail:'等方向確立再進場'};
   return{action:'— 持有觀察',cls:'ab-hold',detail:'訊號不明確'};
 }
 
@@ -710,7 +749,7 @@ async function runSingle(){
     gD=dC;gW=wC.length>=2?wC:buildWeekly(dC);
     renderHero(gD,raw,name,dataSourceInfo(dR));drawChart(cMode);
     document.getElementById('chartBox').style.display='block';
-    const dr=analyze(gD),wr=analyze(gW);
+    const dr=analyze(gD),wr=analyze(gW,true);
     renderPanel('pbD',dr);renderPanel('pbW',wr);renderCompare(dr,wr);
     document.getElementById('hero').style.display='block';
     document.getElementById('compare').style.display='flex';
@@ -759,8 +798,7 @@ function renderPanel(id,r){
 }
 
 function renderCompare(d,w){
-  const dir=r=>r.bull>r.bear&&r.bull>=3?'bull':r.bear>r.bull&&r.bear>=3?'bear':'neut';
-  const dD=dir(d),wD=dir(w);
+  const dD=d.dir,wD=w.dir;
   const badge=document.getElementById('cmpBadge'),note=document.getElementById('cmpNote');
   if(dD==='neut'||wD==='neut'){badge.className='cmp-badge cmp-warn';badge.textContent='訊號強度不足';note.textContent='日K或週K訊號尚不明確，建議觀望。';}
   else if(dD===wD){badge.className='cmp-badge cmp-align';badge.textContent='✓ 雙週期同步'+(dD==='bull'?'偏多':'偏空');note.textContent=dD==='bull'?'日K與週K同步確認多頭，勝率較高。':'日K與週K同步確認空頭，勝率較高。';}
@@ -789,7 +827,7 @@ async function batchAnalyze(syms,progressId,barId,lblId,detId){
       const{candles:dC}=parseYahoo(dR);const{candles:wC}=parseYahoo(wR);
       if(dC.length<10)continue;
       const daily=dC,weekly=wC.length>=2?wC:buildWeekly(dC);
-      const dr=analyze(daily),wr=analyze(weekly);
+      const dr=analyze(daily),wr=analyze(weekly,true);
       const avgVol=daily.slice(-5).reduce((a,c)=>a+c.volume,0)/5;
       const score=scoreStock(dr,wr,avgVol);
       const action=getAction(dr,wr);
@@ -891,9 +929,9 @@ async function runScanner(){
   // 過濾條件
   results.forEach(r=>{
     if(r.last.close<minPrice||r.last.close>maxPrice)return;
-    if(r.avgVol<minVol)return;
-    if(dir==='bull'||dir==='both'){if(r.score.bull>=minScore)scanBull.push(r);}
-    if(dir==='bear'||dir==='both'){if(r.score.bear>=minScore)scanBear.push(r);}
+    if(r.avgVol<minVol*1000)return; // avgVol 是股，minVol 是張
+    if(dir==='bull'||dir==='both'){if(r.score.bull>=minScore&&!r.dr.noLong)scanBull.push(r);}
+    if(dir==='bear'||dir==='both'){if(r.score.bear>=minScore&&!r.dr.noShort)scanBear.push(r);}
   });
 
   scanBull.sort((a,b)=>b.score.bull-a.score.bull);
@@ -925,7 +963,7 @@ function renderCard(r,showAction,scoreDir){
   if(!r.last)return'';
   const up=r.delta>=0;
   const sv=scoreDir==='bear'?r.score?.bear:r.score?.bull;
-  const sMax=14,sColor=scoreDir==='bear'?'var(--bear)':'var(--bull)';
+  const sMax=12,sColor=scoreDir==='bear'?'var(--bear)':'var(--bull)';
   const sFill=scoreDir==='bear'?'sf-bear':'sf-bull';
   const volStr=(r.avgVol?`5日均量 ${fmtLots(r.avgVol)}`:'')+(r.src?` · ${r.src.short} ${r.last.date}`:'');
   const tagHTML=(r.score?.reasons||[]).slice(0,4).map(t=>`<span class="tag tag-${t.t}">${t.s}</span>`).join('');

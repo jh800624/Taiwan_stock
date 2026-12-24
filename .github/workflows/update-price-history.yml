@@ -7,6 +7,8 @@ on:
       - '.github/workflows/update-price-history.yml'
       - 'scripts/fetch_price_history.py'
       - 'scripts/fetch_fundamentals.py'
+      - 'scripts/build_signals.mjs'
+      - 'index.html'
   schedule:
     # 06:10 UTC = Taiwan 14:10, after the 13:30 close settles (weekdays).
     # GitHub often starts scheduled runs hours late or drops them, so the same
@@ -37,7 +39,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Unit tests
-        run: python -m unittest discover -s tests
+        run: |
+          python -m unittest discover -s tests
+          node --test tests/*.mjs
       - name: Read current market-data branch
         run: |
           mkdir -p "$RUNNER_TEMP/previous"
@@ -57,6 +61,10 @@ jobs:
         if: hashFiles('market-data/.skip') == ''
         continue-on-error: true
         run: python scripts/fetch_fundamentals.py --out market-data --previous "$RUNNER_TEMP/previous"
+      - name: Build teaching-rule signals (same rules as index.html)
+        if: hashFiles('market-data/.skip') == ''
+        continue-on-error: true
+        run: node scripts/build_signals.mjs market-data
       - name: Publish to market-data branch (single commit, history replaced)
         if: hashFiles('market-data/.skip') == ''
         env:
