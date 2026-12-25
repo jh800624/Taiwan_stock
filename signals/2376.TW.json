@@ -1,0 +1,55 @@
+{
+ "symbol": "2376.TW",
+ "name": "Giga-Byte Technology Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 241,
+ "changePct": 1.9,
+ "avgVolume5Lots": 13901,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅2.9%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長紅低點之上：200.5（2026/12/16）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(239.9)<MA20(243.85)<MA60(298.43)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 200.5,
+   "date": "2026/12/16",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 239.9,
+   "ma20": 243.85,
+   "ma60": 298.43
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅4.6%。",
+   "在長紅低點之下：242.5（2026/11/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(247.4)<MA10(275.2)<MA20(317.98)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 242.5,
+   "date": "2026/11/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 247.4,
+   "ma10": 275.2,
+   "ma20": 317.98
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

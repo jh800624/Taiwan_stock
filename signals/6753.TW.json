@@ -1,0 +1,54 @@
+{
+ "symbol": "6753.TW",
+ "name": "Lungteh Shipbuilding Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 127,
+ "changePct": 4.1,
+ "avgVolume5Lots": 1494,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅4.3%。",
+   "在長紅低點之上：106.5（2026/12/10）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 106.5,
+   "date": "2026/12/10",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 122,
+   "ma20": 111.78,
+   "ma60": 115.16
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "長紅棒：振幅9.1%，低點116為支撐。",
+   "在長黑高點之下：159（2026/08/17）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 116,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 112.6,
+   "ma10": 111.56,
+   "ma20": 123.91
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

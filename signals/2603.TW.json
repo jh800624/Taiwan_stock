@@ -1,0 +1,56 @@
+{
+ "symbol": "2603.TW",
+ "name": "Evergreen Marine Corporation (Taiwan) Ltd.",
+ "date": "2026/12/24",
+ "close": 256,
+ "changePct": -0.19,
+ "avgVolume5Lots": 7595,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已跌破MA20，等方向確立。",
+  "signals": [
+   "一般黑棒：振幅1.6%。",
+   "在中紅低點之上：245（2026/12/17）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(257.1)>MA20(256.13)>MA60(254.47)。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 245,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 257.1,
+   "ma20": 256.13,
+   "ma60": 254.47
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.1%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：266.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線多頭排列：MA5(254.9)>MA10(254.3)>MA20(246.7)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 266.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 254.9,
+   "ma10": 254.3,
+   "ma20": 246.7
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

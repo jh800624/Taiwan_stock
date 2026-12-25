@@ -1,0 +1,54 @@
+{
+ "symbol": "3034.TW",
+ "name": "Novatek Microelectronics Corp.",
+ "date": "2026/12/24",
+ "close": 437,
+ "changePct": -0.34,
+ "avgVolume5Lots": 2141,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅1.8%。",
+   "在長黑高點之下：469（2026/11/24）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(441.5)<MA20(442.3)<MA60(494.56)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 469,
+   "date": "2026/11/24",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 441.5,
+   "ma20": 442.3,
+   "ma60": 494.56
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.8%。",
+   "在長黑高點之下：479.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(439.5)<MA10(474.15)<MA20(507.28)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 479.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 439.5,
+   "ma10": 474.15,
+   "ma20": 507.28
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

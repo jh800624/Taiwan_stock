@@ -1,0 +1,54 @@
+{
+ "symbol": "6278.TW",
+ "name": "Taiwan Surface Mounting Technology Corp.",
+ "date": "2026/12/24",
+ "close": 159.5,
+ "changePct": -0.93,
+ "avgVolume5Lots": 4980,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.1%。",
+   "在長黑高點之下：185（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(167.1)<MA20(175.7)<MA60(214.6)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 185,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 167.1,
+   "ma20": 175.7,
+   "ma60": 214.6
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅13.3%。",
+   "在長黑高點之下：228（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(171.6)<MA10(196.55)<MA20(204.25)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 228,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 171.6,
+   "ma10": 196.55,
+   "ma20": 204.25
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

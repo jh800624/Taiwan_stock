@@ -1,0 +1,54 @@
+{
+ "symbol": "6442.TW",
+ "name": "EZconn Corporation",
+ "date": "2026/12/24",
+ "close": 893,
+ "changePct": 0.45,
+ "avgVolume5Lots": 2195,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.2%。",
+   "在長黑高點之下：1005（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(944.2)<MA20(983.25)<MA60(1196.52)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 1005,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 944.2,
+   "ma20": 983.25,
+   "ma60": 1196.52
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅19.2%。",
+   "在長黑高點之下：1070（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(958.8)<MA10(1046.3)<MA20(1330.4)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 1070,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 958.8,
+   "ma10": 1046.3,
+   "ma20": 1330.4
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

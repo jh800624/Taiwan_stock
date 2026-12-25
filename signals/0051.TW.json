@@ -1,0 +1,54 @@
+{
+ "symbol": "0051.TW",
+ "name": "Yuanta/P-shares Taiwan Mid-Cap 100 ETF",
+ "date": "2026/12/24",
+ "close": 113.65,
+ "changePct": 0.44,
+ "avgVolume5Lots": 40,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅1.2%。",
+   "在中黑高點之下：116.25（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(114.34)<MA20(114.68)<MA60(130.78)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 116.25,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 114.34,
+   "ma20": 114.68,
+   "ma60": 130.78
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅4.8%。",
+   "在長黑高點之下：132.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(114.35)<MA10(122.64)<MA20(134.87)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 132.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 114.35,
+   "ma10": 122.64,
+   "ma20": 134.87
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

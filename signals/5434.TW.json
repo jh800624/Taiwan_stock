@@ -1,0 +1,54 @@
+{
+ "symbol": "5434.TW",
+ "name": "Topco Scientific Co.,Ltd.",
+ "date": "2026/12/24",
+ "close": 397,
+ "changePct": 0,
+ "avgVolume5Lots": 856,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅3.7%。",
+   "在長黑高點之下：436.02（2026/12/18）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(409.14)<MA20(419.15)<MA60(491.21)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 436.02,
+   "date": "2026/12/18",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 409.14,
+   "ma20": 419.15,
+   "ma60": 491.21
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅8.8%。",
+   "在長黑高點之下：514.2（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(413.82)<MA10(453.38)<MA20(499.94)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 514.2,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 413.82,
+   "ma10": 453.38,
+   "ma20": 499.94
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

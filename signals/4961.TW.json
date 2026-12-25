@@ -1,0 +1,56 @@
+{
+ "symbol": "4961.TW",
+ "name": "Fitipower Integrated Technology Inc.",
+ "date": "2026/12/24",
+ "close": 182.5,
+ "changePct": -3.44,
+ "avgVolume5Lots": 1085,
+ "daily": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "中黑棒：振幅5.2%。",
+   "跌破長紅低點：收盤182.5跌破184.5（2026/12/21），不做多。",
+   "均線多頭排列：MA5(189.5)>MA20(180.6)>MA60(179.83)。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 184.5,
+   "date": "2026/12/21",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 189.5,
+   "ma20": 180.6,
+   "ma60": 179.83
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分4。",
+  "signals": [
+   "一般黑棒：振幅9.8%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：185.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線多頭排列：MA5(178.5)>MA10(177.65)>MA20(175.9)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 185.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 178.5,
+   "ma10": 177.65,
+   "ma20": 175.9
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

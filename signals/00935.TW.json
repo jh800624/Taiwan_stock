@@ -1,0 +1,54 @@
+{
+ "symbol": "00935.TW",
+ "name": "NEXT FUNDS - Nomura Taiwan Innovative Technology 50 ETF",
+ "date": "2026/12/24",
+ "close": 43.11,
+ "changePct": 2.37,
+ "avgVolume5Lots": 8173,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅2.2%。",
+   "在長黑高點之下：50.65（2026/12/02）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(43.7)<MA20(44.89)<MA60(50.6)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 50.65,
+   "date": "2026/12/02",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 43.7,
+   "ma20": 44.89,
+   "ma60": 50.6
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅8.6%。",
+   "在長黑高點之下：46.65（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(44.36)<MA10(46.49)<MA20(52.82)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 46.65,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 44.36,
+   "ma10": 46.49,
+   "ma20": 52.82
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

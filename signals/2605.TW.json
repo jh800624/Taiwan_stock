@@ -1,0 +1,54 @@
+{
+ "symbol": "2605.TW",
+ "name": "Sincere Navigation Corporation",
+ "date": "2026/12/24",
+ "close": 32.6,
+ "changePct": 2.03,
+ "avgVolume5Lots": 3483,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅2.6%。",
+   "在長紅低點之上：29.9（2026/12/21）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 29.9,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 31.82,
+   "ma20": 31.06,
+   "ma60": 33.01
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "長紅棒：振幅8.4%，低點29.9為支撐。",
+   "在長黑高點之下：34.25（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(31.01)<MA10(31.89)<MA20(33.88)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 29.9,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 31.01,
+   "ma10": 31.89,
+   "ma20": 33.88
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

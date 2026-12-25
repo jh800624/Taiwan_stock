@@ -1,0 +1,54 @@
+{
+ "symbol": "6176.TW",
+ "name": "Radiant Opto-Electronics Corporation",
+ "date": "2026/12/24",
+ "close": 77.2,
+ "changePct": 0.92,
+ "avgVolume5Lots": 1229,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅2.2%。",
+   "在長黑高點之下：81.7（2026/11/19）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 81.7,
+   "date": "2026/11/19",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 76.34,
+   "ma20": 74.24,
+   "ma60": 81.47
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.8%。",
+   "在長黑高點之下：81.7（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(74.44)<MA10(78.16)<MA20(86.77)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 81.7,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 74.44,
+   "ma10": 78.16,
+   "ma20": 86.77
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

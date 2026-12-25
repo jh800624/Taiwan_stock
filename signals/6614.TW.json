@@ -1,0 +1,56 @@
+{
+ "symbol": "6614.TW",
+ "name": "International Integrated Systems, Inc.",
+ "date": "2026/12/24",
+ "close": 81.2,
+ "changePct": -4.92,
+ "avgVolume5Lots": 10701,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分4。",
+  "signals": [
+   "一般黑棒：振幅10.1%。",
+   "在長紅低點之上：67.5（2026/12/16）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(82.42)>MA20(63.31)>MA60(45.31)。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 67.5,
+   "date": "2026/12/16",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 82.42,
+   "ma20": 63.31,
+   "ma60": 45.31
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅11.0%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長紅低點之上：42.3（2026/11/30）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(63.92)>MA10(49.85)>MA20(42.73)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 42.3,
+   "date": "2026/11/30",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 63.92,
+   "ma10": 49.85,
+   "ma20": 42.73
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

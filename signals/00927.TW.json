@@ -1,0 +1,54 @@
+{
+ "symbol": "00927.TW",
+ "name": "Capital TIP Taiwan Semiconductor Dividend Yield ETF",
+ "date": "2026/12/24",
+ "close": 28.5,
+ "changePct": 0.74,
+ "avgVolume5Lots": 13888,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般黑棒：振幅2.1%。",
+   "在長紅低點之上：25.6（2026/11/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(28.54)<MA20(28.58)<MA60(32.37)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 25.6,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 28.54,
+   "ma20": 28.58,
+   "ma60": 32.37
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.9%。",
+   "在長黑高點之下：29.12（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(28.35)<MA10(29.62)<MA20(33.82)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 29.12,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 28.35,
+   "ma10": 29.62,
+   "ma20": 33.82
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

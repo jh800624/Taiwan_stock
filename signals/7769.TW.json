@@ -1,0 +1,54 @@
+{
+ "symbol": "7769.TW",
+ "name": "Hon. Precision, Inc.",
+ "date": "2026/12/24",
+ "close": 2450,
+ "changePct": 0.2,
+ "avgVolume5Lots": 776,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅4.2%。",
+   "在長黑高點之下：2665（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(2620)<MA20(2962)<MA60(4112.92)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 2665,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 2620,
+   "ma20": 2962,
+   "ma60": 4112.92
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分6。",
+  "signals": [
+   "長黑棒：振幅15.5%，高點2860為壓力。",
+   "在長黑高點之下：3250（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(2876)<MA10(3525)<MA20(4801.25)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 2860,
+   "date": "2026/12/21",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 2876,
+   "ma10": 3525,
+   "ma20": 4801.25
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

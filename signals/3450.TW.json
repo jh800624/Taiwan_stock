@@ -1,0 +1,54 @@
+{
+ "symbol": "3450.TW",
+ "name": "Elite Advanced Laser Corporation",
+ "date": "2026/12/24",
+ "close": 248.5,
+ "changePct": 0,
+ "avgVolume5Lots": 5621,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.5%。",
+   "在長黑高點之下：281（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(264.2)<MA20(279.18)<MA60(363.82)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 281,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 264.2,
+   "ma20": 279.18,
+   "ma60": 363.82
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅19.9%。",
+   "在長黑高點之下：303（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(272.7)<MA10(312.75)<MA20(424.43)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 303,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 272.7,
+   "ma10": 312.75,
+   "ma20": 424.43
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

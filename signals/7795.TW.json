@@ -1,0 +1,54 @@
+{
+ "symbol": "7795.TW",
+ "name": "Eternal Precision Mechanics Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 208,
+ "changePct": 0.24,
+ "avgVolume5Lots": 417,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.2%。",
+   "在長黑高點之下：225.5（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(224.5)<MA20(264.05)<MA60(358.37)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 225.5,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 224.5,
+   "ma20": 264.05,
+   "ma60": 358.37
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分6。",
+  "signals": [
+   "長黑棒：振幅16.2%，高點242為壓力。",
+   "在長黑高點之下：299.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(256.8)<MA10(303.25)<MA20(410.8)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 242,
+   "date": "2026/12/21",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 256.8,
+   "ma10": 303.25,
+   "ma20": 410.8
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

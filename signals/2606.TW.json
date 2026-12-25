@@ -1,0 +1,54 @@
+{
+ "symbol": "2606.TW",
+ "name": "U-Ming Marine Transport Corporation",
+ "date": "2026/12/24",
+ "close": 67.7,
+ "changePct": 1.8,
+ "avgVolume5Lots": 2378,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "一般紅棒：振幅3.0%。",
+   "在長黑高點之下：68（2026/11/20）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(67.08)<MA20(67.36)<MA60(70.57)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 68,
+   "date": "2026/11/20",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 67.08,
+   "ma20": 67.36,
+   "ma60": 70.57
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.6%。",
+   "在長黑高點之下：74（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(67.18)<MA10(68.69)<MA20(71.64)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 74,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 67.18,
+   "ma10": 68.69,
+   "ma20": 71.64
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

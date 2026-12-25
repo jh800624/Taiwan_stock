@@ -1,0 +1,54 @@
+{
+ "symbol": "6669.TW",
+ "name": "Wiwynn Corporation",
+ "date": "2026/12/24",
+ "close": 1675,
+ "changePct": 8.41,
+ "avgVolume5Lots": 7792,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "長紅棒：振幅6.6%，低點1570為支撐。",
+   "在長黑高點之下：1690（2026/12/04）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 1570,
+   "date": "2026/12/24",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 1624,
+   "ma20": 1553.75,
+   "ma60": 1723.83
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅10.7%。",
+   "在長紅低點之上：1275（2026/11/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(1579)<MA10(1606)<MA20(1901.41)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 1275,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 1579,
+   "ma10": 1606,
+   "ma20": 1901.41
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

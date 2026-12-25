@@ -1,0 +1,54 @@
+{
+ "symbol": "6505.TW",
+ "name": "Formosa Petrochemical Corporation",
+ "date": "2026/12/24",
+ "close": 76.6,
+ "changePct": 2.13,
+ "avgVolume5Lots": 39712,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.4%。",
+   "在長黑高點之下：89.6（2026/11/24）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(74.12)<MA20(80)<MA60(92.07)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 89.6,
+   "date": "2026/11/24",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 74.12,
+   "ma20": 80,
+   "ma60": 92.07
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅11.5%。",
+   "在長黑高點之下：92.7（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(79.72)<MA10(86.22)<MA20(87.43)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 92.7,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 79.72,
+   "ma10": 86.22,
+   "ma20": 87.43
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

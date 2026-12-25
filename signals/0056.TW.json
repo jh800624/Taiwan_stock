@@ -1,0 +1,55 @@
+{
+ "symbol": "0056.TW",
+ "name": "Yuanta/P-shares Taiwan Dividend Plus ETF",
+ "date": "2026/12/24",
+ "close": 44.76,
+ "changePct": 0.99,
+ "avgVolume5Lots": 32556,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.3%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在中黑高點之下：45.33（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(44.92)<MA20(46.23)<MA60(51.68)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 45.33,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 44.92,
+   "ma20": 46.23,
+   "ma60": 51.68
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅4.0%。",
+   "在長黑高點之下：52.75（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(45.98)<MA10(48.93)<MA20(52.36)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 52.75,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 45.98,
+   "ma10": 48.93,
+   "ma20": 52.36
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

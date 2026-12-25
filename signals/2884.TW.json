@@ -1,0 +1,54 @@
+{
+ "symbol": "2884.TW",
+ "name": "E.SUN Financial Holding Company, Ltd.",
+ "date": "2026/12/24",
+ "close": 36.7,
+ "changePct": -0.81,
+ "avgVolume5Lots": 49230,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅2.3%。",
+   "在長黑高點之下：46.55（2026/11/18）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(37.59)<MA20(38.55)<MA60(43.66)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 46.55,
+   "date": "2026/11/18",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 37.59,
+   "ma20": 38.55,
+   "ma60": 43.66
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅6.1%。",
+   "在長黑高點之下：49.3（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(38.82)<MA10(42.78)<MA20(43.18)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 49.3,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 38.82,
+   "ma10": 42.78,
+   "ma20": 43.18
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "symbol": "3653.TW",
+ "name": "Jentech Precision Industrial Co., Ltd",
+ "date": "2026/12/24",
+ "close": 4925,
+ "changePct": 9.93,
+ "avgVolume5Lots": 1288,
+ "daily": {
+  "direction": "觀望",
+  "reason": "K棒偏多但均線偏空，不做多。",
+  "signals": [
+   "長紅棒：振幅7.6%，低點4550為支撐。",
+   "漲破長黑高點：收盤4925突破4865（2026/12/23），不做空。",
+   "均線空頭排列：MA5(4999)<MA20(5016.5)<MA60(5618)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 4550,
+   "date": "2026/12/24",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 4999,
+   "ma20": 5016.5,
+   "ma60": 5618
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般黑棒：振幅21.0%。",
+   "在長紅低點之上：3335（2026/11/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(5011)<MA10(5171.5)<MA20(5626.5)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 3335,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 5011,
+   "ma10": 5171.5,
+   "ma20": 5626.5
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

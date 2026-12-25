@@ -1,0 +1,54 @@
+{
+ "symbol": "3231.TW",
+ "name": "Wistron Corporation",
+ "date": "2026/12/24",
+ "close": 147,
+ "changePct": 2.44,
+ "avgVolume5Lots": 27136,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.1%。",
+   "在長紅低點之下：155（2026/11/26）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(147.9)<MA20(154.15)<MA60(169.15)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 155,
+   "date": "2026/11/26",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 147.9,
+   "ma20": 154.15,
+   "ma60": 169.15
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅7.4%。",
+   "在長黑高點之下：161.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(154.1)<MA10(162.2)<MA20(174.05)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 161.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 154.1,
+   "ma10": 162.2,
+   "ma20": 174.05
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

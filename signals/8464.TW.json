@@ -1,0 +1,55 @@
+{
+ "symbol": "8464.TW",
+ "name": "Nien Made Enterprise Co., LTD.",
+ "date": "2026/12/24",
+ "close": 356,
+ "changePct": 2.45,
+ "avgVolume5Lots": 466,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "一般紅棒：振幅3.1%。",
+   "在長黑高點之上：342（2026/12/15）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(353.4)<MA20(354.18)<MA60(359.45)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 342,
+   "date": "2026/12/15",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 353.4,
+   "ma20": 354.18,
+   "ma60": 359.45
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅6.0%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之上：342（2026/05/11）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(357.3)<MA10(357.55)<MA20(363.68)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 342,
+   "date": "2026/05/11",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 357.3,
+   "ma10": 357.55,
+   "ma20": 363.68
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

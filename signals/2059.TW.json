@@ -1,0 +1,54 @@
+{
+ "symbol": "2059.TW",
+ "name": "King Slide Works Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 5525,
+ "changePct": 5.84,
+ "avgVolume5Lots": 553,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅4.9%。",
+   "在長黑高點之下：5860（2026/12/22）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(5585)<MA20(6368.25)<MA60(8214.17)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 5860,
+   "date": "2026/12/22",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 5585,
+   "ma20": 6368.25,
+   "ma60": 8214.17
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅13.9%。",
+   "在長黑高點之下：6955（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(6299)<MA10(7169.5)<MA20(9769)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 6955,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 6299,
+   "ma10": 7169.5,
+   "ma20": 9769
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

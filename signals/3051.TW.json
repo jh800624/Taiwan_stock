@@ -1,0 +1,55 @@
+{
+ "symbol": "3051.TW",
+ "name": "Optimax Technology Corporation",
+ "date": "2026/12/24",
+ "close": 27.15,
+ "changePct": -3.04,
+ "avgVolume5Lots": 12459,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分4。",
+  "signals": [
+   "一般黑棒：振幅6.0%。",
+   "在長紅低點之上：24.7（2026/12/17）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(28.42)>MA20(23.22)>MA60(21.24)。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 24.7,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 28.42,
+   "ma20": 23.22,
+   "ma60": 21.24
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅16.1%。",
+   "在長紅低點之上：16.7（2026/11/30）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。",
+   "爆量：量為前20根均量的8.6倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 16.7,
+   "date": "2026/11/30",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 23.06,
+   "ma10": 21.07,
+   "ma20": 21.77
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "symbol": "2615.TW",
+ "name": "Wan Hai Lines Ltd.",
+ "date": "2026/12/24",
+ "close": 103,
+ "changePct": 0.49,
+ "avgVolume5Lots": 11355,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "在長紅低點之上：93.1（2026/12/17）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 93.1,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 102.6,
+   "ma20": 101.13,
+   "ma60": 108.52
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅6.8%。",
+   "在長黑高點之下：105.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(100.64)<MA10(105.27)<MA20(109.47)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 105.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 100.64,
+   "ma10": 105.27,
+   "ma20": 109.47
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

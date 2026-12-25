@@ -1,0 +1,50 @@
+{
+ "symbol": "7710.TW",
+ "name": "ASRock Industrial Computer Corporation",
+ "date": "2026/12/24",
+ "close": 139,
+ "changePct": 6.11,
+ "avgVolume5Lots": 902,
+ "daily": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "一般紅棒：振幅10.4%。",
+   "在長紅低點之上：110.5（2026/12/17）為多空分界，線上偏多看。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 110.5,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 131.1,
+   "ma20": 112.89,
+   "ma60": null
+  },
+  "noLong": false,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "一般紅棒：振幅12.2%。",
+   "在長紅低點之上：105.5（2026/12/14）為多空分界，線上偏多看。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 105.5,
+   "date": "2026/12/14",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 115.6,
+   "ma10": null,
+   "ma20": null
+  },
+  "noLong": false,
+  "noShort": false
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "symbol": "2912.TW",
+ "name": "President Chain Store Corporation",
+ "date": "2026/12/24",
+ "close": 201.5,
+ "changePct": 0.75,
+ "avgVolume5Lots": 1971,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅0.7%。",
+   "均線空頭排列：MA5(201.1)<MA20(203.33)<MA60(211.87)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": null,
+  "ma": {
+   "ma5": 201.1,
+   "ma20": 203.33,
+   "ma60": 211.87
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.2%。",
+   "在長黑高點之下：228.5（2026/11/02）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(202.9)<MA10(209.6)<MA20(213.08)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 228.5,
+   "date": "2026/11/02",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 202.9,
+   "ma10": 209.6,
+   "ma20": 213.08
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

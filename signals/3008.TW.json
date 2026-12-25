@@ -1,0 +1,54 @@
+{
+ "symbol": "3008.TW",
+ "name": "Largan Precision Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 3870,
+ "changePct": 0.65,
+ "avgVolume5Lots": 1226,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅4.7%。",
+   "在長黑高點之下：4205（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(4025)<MA20(4205)<MA60(5099.5)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 4205,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 4025,
+   "ma20": 4205,
+   "ma60": 5099.5
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅11.4%。",
+   "在長黑高點之下：5140（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(4091)<MA10(4552)<MA20(5444.5)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 5140,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 4091,
+   "ma10": 4552,
+   "ma20": 5444.5
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

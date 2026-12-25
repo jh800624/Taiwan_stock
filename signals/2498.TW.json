@@ -1,0 +1,54 @@
+{
+ "symbol": "2498.TW",
+ "name": "HTC Corporation",
+ "date": "2026/12/24",
+ "close": 32.85,
+ "changePct": 1.39,
+ "avgVolume5Lots": 2645,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "一般黑棒：振幅2.4%。",
+   "在中紅低點之上：32.3（2026/12/21）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(32.62)<MA20(32.69)<MA60(36.19)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 32.3,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 32.62,
+   "ma20": 32.69,
+   "ma60": 36.19
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.7%。",
+   "在長黑高點之下：34.85（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(32.47)<MA10(34.2)<MA20(37.61)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 34.85,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 32.47,
+   "ma10": 34.2,
+   "ma20": 37.61
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

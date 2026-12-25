@@ -1,0 +1,55 @@
+{
+ "symbol": "7861.TW",
+ "name": "Bellwether Electronic Corp.",
+ "date": "2026/12/24",
+ "close": 440,
+ "changePct": 5.77,
+ "avgVolume5Lots": 896,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.6%。",
+   "在長紅低點之下：542（2026/11/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(443.4)<MA20(549.92)<MA60(742.41)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 542,
+   "date": "2026/11/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 443.4,
+   "ma20": 549.92,
+   "ma60": 742.41
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅10.7%。",
+   "在長黑高點之下：790（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(550.8)<MA10(646.3)<MA20(879.15)。",
+   "在MA20以下：多空分界偏空。",
+   "爆量：量為前20根均量的2.8倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 790,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 550.8,
+   "ma10": 646.3,
+   "ma20": 879.15
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

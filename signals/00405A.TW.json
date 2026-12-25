@@ -1,0 +1,54 @@
+{
+ "symbol": "00405A.TW",
+ "name": "Fubon Taiwan Glory Active ETF",
+ "date": "2026/12/24",
+ "close": 5.95,
+ "changePct": 2.76,
+ "avgVolume5Lots": 38668,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅2.4%。",
+   "在長黑高點之下：7.19（2026/12/02）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(6.14)<MA20(6.38)<MA60(7.5)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 7.19,
+   "date": "2026/12/02",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 6.14,
+   "ma20": 6.38,
+   "ma60": 7.5
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅10.3%。",
+   "在長黑高點之下：6.61（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(6.3)<MA10(6.76)<MA20(7.84)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 6.61,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 6.3,
+   "ma10": 6.76,
+   "ma20": 7.84
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

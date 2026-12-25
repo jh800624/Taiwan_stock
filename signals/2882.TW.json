@@ -1,0 +1,54 @@
+{
+ "symbol": "2882.TW",
+ "name": "Cathay Financial Holding Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 95.5,
+ "changePct": 1.38,
+ "avgVolume5Lots": 26782,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.8%。",
+   "在長黑高點之下：103（2026/11/20）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(95.26)<MA20(96.34)<MA60(105.99)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 103,
+   "date": "2026/11/20",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 95.26,
+   "ma20": 96.34,
+   "ma60": 105.99
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.9%。",
+   "在長黑高點之下：115.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(96.28)<MA10(102.83)<MA20(105.99)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 115.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 96.28,
+   "ma10": 102.83,
+   "ma20": 105.99
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

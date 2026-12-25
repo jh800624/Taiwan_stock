@@ -1,0 +1,54 @@
+{
+ "symbol": "3714.TW",
+ "name": "ENNOSTAR Inc.",
+ "date": "2026/12/24",
+ "close": 69.8,
+ "changePct": -2.1,
+ "avgVolume5Lots": 1360,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "中黑棒：振幅4.7%。",
+   "在長黑高點之下：84.9（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(73.4)<MA20(75.07)<MA60(95.38)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 84.9,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 73.4,
+   "ma20": 75.07,
+   "ma60": 95.38
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅10.9%。",
+   "在長黑高點之下：84.9（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(74.34)<MA10(87.05)<MA20(102.7)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 84.9,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 74.34,
+   "ma10": 87.05,
+   "ma20": 102.7
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

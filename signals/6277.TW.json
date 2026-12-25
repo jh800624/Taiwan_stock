@@ -1,0 +1,54 @@
+{
+ "symbol": "6277.TW",
+ "name": "Aten International Co., Ltd",
+ "date": "2026/12/24",
+ "close": 81.2,
+ "changePct": -4.47,
+ "avgVolume5Lots": 1510,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "長黑棒：振幅7.3%，高點86.8為壓力。",
+   "在長黑高點之上：78.9（2026/12/16）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 86.8,
+   "date": "2026/12/24",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 83.44,
+   "ma20": 73.39,
+   "ma60": 77.85
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長紅低點之上：66.5（2026/11/30）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(73.42)<MA10(76.89)<MA20(78.5)。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 66.5,
+   "date": "2026/11/30",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 73.42,
+   "ma10": 76.89,
+   "ma20": 78.5
+  },
+  "noLong": true,
+  "noShort": true
+ }
+}

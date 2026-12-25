@@ -1,0 +1,55 @@
+{
+ "symbol": "1102.TW",
+ "name": "Asia Cement Corporation",
+ "date": "2026/12/24",
+ "close": 31.85,
+ "changePct": 0,
+ "avgVolume5Lots": 5610,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅0.8%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在中黑高點之下：33.5（2026/11/30）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(32.05)<MA20(32.19)<MA60(34.9)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 33.5,
+   "date": "2026/11/30",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 32.05,
+   "ma20": 32.19,
+   "ma60": 34.9
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅2.0%。",
+   "在長黑高點之下：36（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(32.28)<MA10(34.27)<MA20(34.85)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 36,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 32.28,
+   "ma10": 34.27,
+   "ma20": 34.85
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

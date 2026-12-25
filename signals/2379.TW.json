@@ -1,0 +1,55 @@
+{
+ "symbol": "2379.TW",
+ "name": "Realtek Semiconductor Corp.",
+ "date": "2026/12/24",
+ "close": 830,
+ "changePct": -3.04,
+ "avgVolume5Lots": 11372,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅5.2%。",
+   "在長紅低點之上：791（2026/12/22）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 791,
+   "date": "2026/12/22",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 802.4,
+   "ma20": 723.3,
+   "ma60": 740.85
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅18.1%。",
+   "漲破長黑高點：收盤830突破765（2026/11/30），不做空。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。",
+   "爆量：量為前20根均量的3.3倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 765,
+   "date": "2026/11/30",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 725.4,
+   "ma10": 733.6,
+   "ma20": 733.35
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

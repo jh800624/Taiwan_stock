@@ -1,0 +1,54 @@
+{
+ "symbol": "1101.TW",
+ "name": "TCC Group Holdings Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 24.25,
+ "changePct": 3.41,
+ "avgVolume5Lots": 17010,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "一般紅棒：振幅1.9%。",
+   "在中黑高點之下：26.85（2026/10/13）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(23.78)<MA20(24.15)<MA60(25.78)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 26.85,
+   "date": "2026/10/13",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 23.78,
+   "ma20": 24.15,
+   "ma60": 25.78
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅4.1%。",
+   "在長黑高點之下：27.6（2026/11/16）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 27.6,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 24.22,
+   "ma10": 25.59,
+   "ma20": 25.32
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "symbol": "3576.TW",
+ "name": "United Renewable Energy Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 13.8,
+ "changePct": 0,
+ "avgVolume5Lots": 5717,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "中黑棒：振幅2.1%。",
+   "在長黑高點之下：16.35（2026/12/04）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(14.07)<MA20(14.55)<MA60(16.1)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 16.35,
+   "date": "2026/12/04",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 14.07,
+   "ma20": 14.55,
+   "ma60": 16.1
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅4.9%。",
+   "在長黑高點之下：15.2（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(14.32)<MA10(15.33)<MA20(16.5)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 15.2,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 14.32,
+   "ma10": 15.33,
+   "ma20": 16.5
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

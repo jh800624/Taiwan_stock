@@ -1,0 +1,56 @@
+{
+ "symbol": "2504.TW",
+ "name": "Goldsun Building Materials Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 33.5,
+ "changePct": 1.52,
+ "avgVolume5Lots": 1349,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅1.6%。",
+   "在中紅低點之上：31.7（2026/12/17）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(32.8)>MA20(32.17)>MA60(31.64)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 31.7,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 32.8,
+   "ma20": 32.17,
+   "ma60": 31.64
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅5.1%。",
+   "在長紅低點之上：29.05（2026/11/23）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(32.39)>MA10(31.71)>MA20(31.51)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 29.05,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 32.39,
+   "ma10": 31.71,
+   "ma20": 31.51
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

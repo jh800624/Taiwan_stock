@@ -1,0 +1,54 @@
+{
+ "symbol": "2392.TW",
+ "name": "Cheng Uei Precision Industry Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 26.95,
+ "changePct": -0.92,
+ "avgVolume5Lots": 761,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "中黑棒：振幅2.7%。",
+   "在中黑高點之下：28.45（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(27.54)<MA20(28.49)<MA60(33.85)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 27.65,
+   "date": "2026/12/24",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 27.54,
+   "ma20": 28.49,
+   "ma60": 33.85
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.8%。",
+   "在長黑高點之下：29.6（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(28.24)<MA10(31.58)<MA20(36.91)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 29.6,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 28.24,
+   "ma10": 31.58,
+   "ma20": 36.91
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "symbol": "00953B.TW",
+ "name": "CAPITAL BB-B Coupon Enhanced High Yield Bond ETF",
+ "date": "2026/12/24",
+ "close": 9.63,
+ "changePct": 0.31,
+ "avgVolume5Lots": 15370,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅0.4%。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": null,
+  "ma": {
+   "ma5": 9.59,
+   "ma20": 9.59,
+   "ma60": 9.6
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅0.6%。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": null,
+  "ma": {
+   "ma5": 9.59,
+   "ma10": 9.61,
+   "ma20": 9.6
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

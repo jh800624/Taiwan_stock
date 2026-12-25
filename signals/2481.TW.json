@@ -1,0 +1,54 @@
+{
+ "symbol": "2481.TW",
+ "name": "PANJIT International Inc.",
+ "date": "2026/12/24",
+ "close": 83.7,
+ "changePct": 0.24,
+ "avgVolume5Lots": 5155,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅4.8%。",
+   "在長黑高點之下：90.8（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(87.46)<MA20(91.73)<MA60(122.35)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 90.8,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 87.46,
+   "ma20": 91.73,
+   "ma60": 122.35
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅14.6%。",
+   "在長黑高點之下：99（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(90.02)<MA10(105.91)<MA20(131.93)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 99,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 90.02,
+   "ma10": 105.91,
+   "ma20": 131.93
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

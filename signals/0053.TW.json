@@ -1,0 +1,55 @@
+{
+ "symbol": "0053.TW",
+ "name": "Yuanta/P-shares Taiwan Electronics Tech ETF",
+ "date": "2026/12/24",
+ "close": 24.42,
+ "changePct": 2.56,
+ "avgVolume5Lots": 9527,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.9%。",
+   "在中黑高點之下：24.8（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(24.5)<MA20(98.91)<MA60(186.64)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 24.8,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 24.5,
+   "ma20": 98.91,
+   "ma60": 186.64
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅6.9%。",
+   "在長黑高點之下：214.75（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(97.75)<MA10(156.36)<MA20(201.61)。",
+   "在MA20以下：多空分界偏空。",
+   "爆量：量為前20根均量的2.6倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 214.75,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 97.75,
+   "ma10": 156.36,
+   "ma20": 201.61
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

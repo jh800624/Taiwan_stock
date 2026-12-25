@@ -1,0 +1,54 @@
+{
+ "symbol": "3665.TW",
+ "name": "BizLink Holding Inc.",
+ "date": "2026/12/24",
+ "close": 1150,
+ "changePct": 0.44,
+ "avgVolume5Lots": 2943,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：1260（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(1241)<MA20(1446.75)<MA60(1703.08)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 1260,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 1241,
+   "ma20": 1446.75,
+   "ma60": 1703.08
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分6。",
+  "signals": [
+   "長黑棒：振幅15.9%，高點1350為壓力。",
+   "在長黑高點之下：1610（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(1425)<MA10(1477)<MA20(1849.5)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 1350,
+   "date": "2026/12/21",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 1425,
+   "ma10": 1477,
+   "ma20": 1849.5
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

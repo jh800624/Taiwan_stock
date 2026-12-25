@@ -1,0 +1,54 @@
+{
+ "symbol": "2201.TW",
+ "name": "Yulon Motor Company Ltd.",
+ "date": "2026/12/24",
+ "close": 23.85,
+ "changePct": 0.21,
+ "avgVolume5Lots": 1205,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅1.9%。",
+   "在中黑高點之下：24.6（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(23.72)<MA20(23.91)<MA60(26.36)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 24.6,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 23.72,
+   "ma20": 23.91,
+   "ma60": 26.36
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅6.7%。",
+   "在長黑高點之下：26.8（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(23.84)<MA10(25.36)<MA20(27.37)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 26.8,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 23.84,
+   "ma10": 25.36,
+   "ma20": 27.37
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

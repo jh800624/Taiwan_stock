@@ -1,0 +1,55 @@
+{
+ "symbol": "2915.TW",
+ "name": "Ruentex Industries Ltd.",
+ "date": "2026/12/24",
+ "close": 49.1,
+ "changePct": 0.72,
+ "avgVolume5Lots": 1167,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.4%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在中黑高點之下：50.5（2026/12/11）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(48.96)<MA20(49.59)<MA60(53.95)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 50.5,
+   "date": "2026/12/11",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 48.96,
+   "ma20": 49.59,
+   "ma60": 53.95
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅4.1%。",
+   "在長紅低點之下：52.6（2026/11/09）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(49.44)<MA10(52.31)<MA20(55.48)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 52.6,
+   "date": "2026/11/09",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 49.44,
+   "ma10": 52.31,
+   "ma20": 55.48
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

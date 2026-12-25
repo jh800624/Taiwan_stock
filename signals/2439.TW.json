@@ -1,0 +1,54 @@
+{
+ "symbol": "2439.TW",
+ "name": "Merry Electronics Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 60.5,
+ "changePct": -2.1,
+ "avgVolume5Lots": 1152,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "中黑棒：振幅3.1%。",
+   "在中黑高點之上：54.8（2026/12/14）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 62.2,
+   "date": "2026/12/24",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 59.32,
+   "ma20": 58.08,
+   "ma60": 68.15
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "一般紅棒：振幅14.7%。",
+   "漲破長黑高點：收盤60.5突破59.1（2026/12/07），不做空。",
+   "均線空頭排列：MA5(58.1)<MA10(64.08)<MA20(71.55)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 59.1,
+   "date": "2026/12/07",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 58.1,
+   "ma10": 64.08,
+   "ma20": 71.55
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

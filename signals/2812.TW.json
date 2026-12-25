@@ -1,0 +1,55 @@
+{
+ "symbol": "2812.TW",
+ "name": "Taichung Commercial Bank Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 15.15,
+ "changePct": 1,
+ "avgVolume5Lots": 5574,
+ "daily": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "一般紅棒：振幅1.0%。",
+   "漲破中黑高點：收盤15.15突破15.1（2026/12/15），不做空。",
+   "均線空頭排列：MA5(15.16)<MA20(15.48)<MA60(17.11)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 15.1,
+   "date": "2026/12/15",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 15.16,
+   "ma20": 15.48,
+   "ma60": 17.11
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.6%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：17.65（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(15.53)<MA10(16.55)<MA20(17.77)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 17.65,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 15.53,
+   "ma10": 16.55,
+   "ma20": 17.77
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

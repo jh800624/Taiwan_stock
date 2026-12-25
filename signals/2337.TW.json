@@ -1,0 +1,54 @@
+{
+ "symbol": "2337.TW",
+ "name": "Macronix International Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 59.4,
+ "changePct": -0.17,
+ "avgVolume5Lots": 25554,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.6%。",
+   "在長黑高點之下：69.9（2026/11/19）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(61.08)<MA20(64.94)<MA60(83.59)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 69.9,
+   "date": "2026/11/19",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 61.08,
+   "ma20": 64.94,
+   "ma60": 83.59
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅9.8%。",
+   "在長黑高點之下：69.6（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(64.08)<MA10(72.96)<MA20(96.96)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 69.6,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 64.08,
+   "ma10": 72.96,
+   "ma20": 96.96
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

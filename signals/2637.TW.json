@@ -1,0 +1,56 @@
+{
+ "symbol": "2637.TW",
+ "name": "Wisdom Marine Lines Co., Limited (Cayman)",
+ "date": "2026/12/24",
+ "close": 88.2,
+ "changePct": 0.68,
+ "avgVolume5Lots": 1301,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.7%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在中紅低點之下：89（2026/12/03）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(88.58)<MA20(89.35)<MA60(94.58)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 89,
+   "date": "2026/12/03",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 88.58,
+   "ma20": 89.35,
+   "ma60": 94.58
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.8%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：99.4（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(89.22)<MA10(92.33)<MA20(95.26)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 99.4,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 89.22,
+   "ma10": 92.33,
+   "ma20": 95.26
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

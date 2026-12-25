@@ -1,0 +1,54 @@
+{
+ "symbol": "6830.TW",
+ "name": "Msscorps Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 293,
+ "changePct": 0.34,
+ "avgVolume5Lots": 685,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅6.3%。",
+   "在長黑高點之下：326.5（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(317.8)<MA20(343.4)<MA60(419.18)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 326.5,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 317.8,
+   "ma20": 343.4,
+   "ma60": 419.18
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅19.1%。",
+   "在長黑高點之下：463.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(333.5)<MA10(377.25)<MA20(448.92)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 463.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 333.5,
+   "ma10": 377.25,
+   "ma20": 448.92
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

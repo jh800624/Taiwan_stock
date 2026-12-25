@@ -1,0 +1,54 @@
+{
+ "symbol": "8996.TW",
+ "name": "Kaori Heat Treatment Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 1215,
+ "changePct": 7.05,
+ "avgVolume5Lots": 3608,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅9.9%。",
+   "在長紅低點之上：1180（2026/12/03）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 1180,
+   "date": "2026/12/03",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 1273,
+   "ma20": 1201.8,
+   "ma60": 1338.6
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般黑棒：振幅22.6%。",
+   "在長紅低點之上：969（2026/11/30）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(1203.2)<MA10(1255.4)<MA20(1328.45)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 969,
+   "date": "2026/11/30",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 1203.2,
+   "ma10": 1255.4,
+   "ma20": 1328.45
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

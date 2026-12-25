@@ -1,0 +1,55 @@
+{
+ "symbol": "00891.TW",
+ "name": "CTBC Taiwan ESG Leading Semiconductor ETF",
+ "date": "2026/12/24",
+ "close": 26.95,
+ "changePct": 1.81,
+ "avgVolume5Lots": 11725,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般黑棒：振幅1.8%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長紅低點之上：24.24（2026/11/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(27.28)<MA20(27.57)<MA60(31.48)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 24.24,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 27.28,
+   "ma20": 27.57,
+   "ma60": 31.48
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅7.9%。",
+   "在長黑高點之下：28.31（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(27.29)<MA10(29.08)<MA20(32.58)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 28.31,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 27.29,
+   "ma10": 29.08,
+   "ma20": 32.58
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

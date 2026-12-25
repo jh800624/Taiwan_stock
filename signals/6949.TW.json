@@ -1,0 +1,54 @@
+{
+ "symbol": "6949.TW",
+ "name": "Pell Bio-Med Technology Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 37.25,
+ "changePct": 1.78,
+ "avgVolume5Lots": 7800,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅7.5%。",
+   "在長黑高點之下：40.8（2026/12/23）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 40.8,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 40.51,
+   "ma20": 39.59,
+   "ma60": 40.85
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅24.0%。",
+   "在長黑高點之下：50.9（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(39.1)<MA10(39.14)<MA20(223.45)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 50.9,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 39.1,
+   "ma10": 39.14,
+   "ma20": 223.45
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

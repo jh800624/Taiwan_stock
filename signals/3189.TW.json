@@ -1,0 +1,55 @@
+{
+ "symbol": "3189.TW",
+ "name": "Kinsus Interconnect Technology Corp.",
+ "date": "2026/12/24",
+ "close": 357.5,
+ "changePct": 0.85,
+ "avgVolume5Lots": 26898,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.5%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：397.5（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(389.5)<MA20(475.18)<MA60(716.22)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 397.5,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 389.5,
+   "ma20": 475.18,
+   "ma60": 716.22
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅21.8%。",
+   "在長黑高點之下：550（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(460.2)<MA10(602.8)<MA20(758)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 550,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 460.2,
+   "ma10": 602.8,
+   "ma20": 758
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "symbol": "3002.TW",
+ "name": "AHOKU Electronic Company",
+ "date": "2026/12/24",
+ "close": 14.5,
+ "changePct": -0.34,
+ "avgVolume5Lots": 22,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "中黑棒：振幅2.7%。",
+   "在長黑高點之下：17.45（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(14.58)<MA20(14.69)<MA60(16.56)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 17.45,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 14.58,
+   "ma20": 14.69,
+   "ma60": 16.56
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.8%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：20（2026/10/05）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(14.51)<MA10(15.65)<MA20(16.94)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 20,
+   "date": "2026/10/05",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 14.51,
+   "ma10": 15.65,
+   "ma20": 16.94
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

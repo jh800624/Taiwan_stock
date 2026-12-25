@@ -1,0 +1,54 @@
+{
+ "symbol": "3583.TW",
+ "name": "Scientech Corporation",
+ "date": "2026/12/24",
+ "close": 343,
+ "changePct": 1.48,
+ "avgVolume5Lots": 664,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.6%。",
+   "在長黑高點之下：373（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(363.4)<MA20(400.3)<MA60(509.83)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 373,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 363.4,
+   "ma20": 400.3,
+   "ma60": 509.83
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分6。",
+  "signals": [
+   "長黑棒：振幅13.9%，高點390為壓力。",
+   "在長黑高點之下：455（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(394.7)<MA10(441.5)<MA20(575.1)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 390,
+   "date": "2026/12/21",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 394.7,
+   "ma10": 441.5,
+   "ma20": 575.1
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

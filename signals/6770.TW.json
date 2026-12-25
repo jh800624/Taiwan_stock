@@ -1,0 +1,55 @@
+{
+ "symbol": "6770.TW",
+ "name": "Powerchip Semiconductor Manufacturing Corporation",
+ "date": "2026/12/24",
+ "close": 46.65,
+ "changePct": -1.27,
+ "avgVolume5Lots": 57127,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅4.6%。",
+   "在長黑高點之下：50.8（2026/12/18）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(47.65)<MA20(49.67)<MA60(58.27)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 50.8,
+   "date": "2026/12/18",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 47.65,
+   "ma20": 49.67,
+   "ma60": 58.27
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅8.4%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：56.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(48.94)<MA10(53.17)<MA20(62.49)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 56.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 48.94,
+   "ma10": 53.17,
+   "ma20": 62.49
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "symbol": "6957.TW",
+ "name": "Horizon Fixture Group Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 461,
+ "changePct": 4.54,
+ "avgVolume5Lots": 383,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅6.5%。",
+   "在長黑高點之下：525（2026/12/17）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 525,
+   "date": "2026/12/17",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 445.4,
+   "ma20": 466.25,
+   "ma60": 440.57
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅9.9%。",
+   "在長黑高點之上：430.5（2026/11/16）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(449.6)>MA10(433)>MA20(366.05)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 430.5,
+   "date": "2026/11/16",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 449.6,
+   "ma10": 433,
+   "ma20": 366.05
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

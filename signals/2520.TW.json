@@ -1,0 +1,55 @@
+{
+ "symbol": "2520.TW",
+ "name": "Kindom Development Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 30.75,
+ "changePct": 2.16,
+ "avgVolume5Lots": 1616,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅2.1%。",
+   "在長黑高點之下：32.7（2026/12/18）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(30.65)<MA20(31.16)<MA60(34)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 32.7,
+   "date": "2026/12/18",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 30.65,
+   "ma20": 31.16,
+   "ma60": 34
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.7%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：37.05（2026/11/02）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(31.4)<MA10(32.99)<MA20(34.88)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 37.05,
+   "date": "2026/11/02",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 31.4,
+   "ma10": 32.99,
+   "ma20": 34.88
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

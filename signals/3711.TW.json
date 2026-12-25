@@ -1,0 +1,54 @@
+{
+ "symbol": "3711.TW",
+ "name": "ASE Technology Holding Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 508,
+ "changePct": 2.32,
+ "avgVolume5Lots": 18396,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅4.8%。",
+   "在長黑高點之下：530（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(521.7)<MA20(531.65)<MA60(598.43)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 530,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 521.7,
+   "ma20": 531.65,
+   "ma60": 598.43
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅10.8%。",
+   "在長黑高點之下：560（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(523.4)<MA10(552.1)<MA20(600.8)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 560,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 523.4,
+   "ma10": 552.1,
+   "ma20": 600.8
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "symbol": "9931.TW",
+ "name": "Hsin Kao Gas Co.,Ltd.",
+ "date": "2026/12/24",
+ "close": 34.95,
+ "changePct": 0.29,
+ "avgVolume5Lots": 17,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅0.3%。",
+   "在中紅低點之上：34（2026/11/18）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 34,
+   "date": "2026/11/18",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 35.03,
+   "ma20": 35.05,
+   "ma60": 34.43
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分3。",
+  "signals": [
+   "一般黑棒：振幅1.3%。",
+   "在長黑高點之下：35.75（2026/06/29）為多空分界，線下偏空看。",
+   "均線多頭排列：MA5(34.97)>MA10(34.53)>MA20(34.25)。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 35.75,
+   "date": "2026/06/29",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 34.97,
+   "ma10": 34.53,
+   "ma20": 34.25
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

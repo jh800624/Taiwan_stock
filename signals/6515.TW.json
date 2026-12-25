@@ -1,0 +1,54 @@
+{
+ "symbol": "6515.TW",
+ "name": "WinWay Technology Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 2640,
+ "changePct": -0.94,
+ "avgVolume5Lots": 552,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.5%。",
+   "在長黑高點之下：2930（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(2886)<MA20(3319)<MA60(4115.92)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 2930,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 2886,
+   "ma20": 3319,
+   "ma60": 4115.92
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分6。",
+  "signals": [
+   "長黑棒：振幅20.7%，高點3280為壓力。",
+   "在長黑高點之下：3805（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(3223)<MA10(3577)<MA20(4913.25)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 3280,
+   "date": "2026/12/21",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 3223,
+   "ma10": 3577,
+   "ma20": 4913.25
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

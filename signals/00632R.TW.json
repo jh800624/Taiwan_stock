@@ -1,0 +1,55 @@
+{
+ "symbol": "00632R.TW",
+ "name": "Yuanta Daily Taiwan 50 Bear -1X ETF",
+ "date": "2026/12/24",
+ "close": 11.39,
+ "changePct": -2.65,
+ "avgVolume5Lots": 331105,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分4。",
+  "signals": [
+   "一般黑棒：振幅2.0%。",
+   "在中紅低點之上：11.26（2026/12/23）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(11.42)>MA20(11.29)>MA60(10.58)。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 11.26,
+   "date": "2026/12/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 11.42,
+   "ma20": 11.29,
+   "ma60": 10.58
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅6.4%。",
+   "在長紅低點之上：11（2026/12/07）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(11.36)>MA10(11.1)>MA20(10.41)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 11,
+   "date": "2026/12/07",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 11.36,
+   "ma10": 11.1,
+   "ma20": 10.41
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

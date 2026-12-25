@@ -1,0 +1,54 @@
+{
+ "symbol": "00947.TW",
+ "name": "Taishin Taiwan IC Design and Momentum ETF",
+ "date": "2026/12/24",
+ "close": 27.25,
+ "changePct": 0.44,
+ "avgVolume5Lots": 14380,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅2.6%。",
+   "在長黑高點之下：29.01（2026/12/23）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 29.01,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 27.98,
+   "ma20": 27.87,
+   "ma60": 31.68
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅10.7%。",
+   "在長黑高點之下：29.05（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(27.36)<MA10(28.66)<MA20(33.45)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 29.05,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 27.36,
+   "ma10": 28.66,
+   "ma20": 33.45
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

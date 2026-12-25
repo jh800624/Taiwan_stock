@@ -1,0 +1,54 @@
+{
+ "symbol": "2547.TW",
+ "name": "Radium Life Tech. Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 8.83,
+ "changePct": 0.8,
+ "avgVolume5Lots": 843,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅0.9%。",
+   "在中黑高點之下：9.16（2026/12/11）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(8.84)<MA20(8.94)<MA60(9.34)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 9.16,
+   "date": "2026/12/11",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 8.84,
+   "ma20": 8.94,
+   "ma60": 9.34
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅2.6%。",
+   "在長黑高點之下：9.69（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(8.91)<MA10(9.16)<MA20(9.56)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 9.69,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 8.91,
+   "ma10": 9.16,
+   "ma20": 9.56
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

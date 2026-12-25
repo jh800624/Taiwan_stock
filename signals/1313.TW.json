@@ -1,0 +1,54 @@
+{
+ "symbol": "1313.TW",
+ "name": "UPC Technology Corporation",
+ "date": "2026/12/24",
+ "close": 10.3,
+ "changePct": 0.49,
+ "avgVolume5Lots": 1163,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.5%。",
+   "在長黑高點之下：10.8（2026/11/20）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(10.23)<MA20(10.3)<MA60(11.38)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 10.8,
+   "date": "2026/11/20",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 10.23,
+   "ma20": 10.3,
+   "ma60": 11.38
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.4%。",
+   "在長黑高點之下：11.9（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(10.23)<MA10(10.85)<MA20(11.54)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 11.9,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 10.23,
+   "ma10": 10.85,
+   "ma20": 11.54
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

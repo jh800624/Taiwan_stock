@@ -1,0 +1,55 @@
+{
+ "symbol": "1795.TW",
+ "name": "Lotus Pharmaceutical Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 183.5,
+ "changePct": 0.27,
+ "avgVolume5Lots": 2090,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅2.4%。",
+   "在長紅低點之上：152.5（2026/12/17）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 152.5,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 179.1,
+   "ma20": 136.2,
+   "ma60": 150.5
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "一般紅棒：振幅10.4%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長紅低點之上：128（2026/12/14）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(139.8)<MA10(144.8)<MA20(162.96)。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 128,
+   "date": "2026/12/14",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 139.8,
+   "ma10": 144.8,
+   "ma20": 162.96
+  },
+  "noLong": true,
+  "noShort": true
+ }
+}

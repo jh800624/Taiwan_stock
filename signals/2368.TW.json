@@ -1,0 +1,54 @@
+{
+ "symbol": "2368.TW",
+ "name": "Gold Circuit Electronics Ltd.",
+ "date": "2026/12/24",
+ "close": 612,
+ "changePct": 4.26,
+ "avgVolume5Lots": 12809,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅6.5%。",
+   "在長黑高點之下：643（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(637.8)<MA20(759.4)<MA60(952.7)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 643,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 637.8,
+   "ma20": 759.4,
+   "ma60": 952.7
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅18.7%。",
+   "在長黑高點之下：848（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(747.4)<MA10(842.6)<MA20(968.55)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 848,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 747.4,
+   "ma10": 842.6,
+   "ma20": 968.55
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

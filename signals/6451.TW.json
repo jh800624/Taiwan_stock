@@ -1,0 +1,54 @@
+{
+ "symbol": "6451.TW",
+ "name": "ShunSin Technology Holdings Limited",
+ "date": "2026/12/24",
+ "close": 182,
+ "changePct": -1.62,
+ "avgVolume5Lots": 1365,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "中黑棒：振幅5.3%。",
+   "在長紅低點之下：231（2026/12/03）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(197.9)<MA20(211.55)<MA60(283.78)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 231,
+   "date": "2026/12/03",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 197.9,
+   "ma20": 211.55,
+   "ma60": 283.78
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅18.5%。",
+   "在長黑高點之下：285（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(204.7)<MA10(241.95)<MA20(332.2)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 285,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 204.7,
+   "ma10": 241.95,
+   "ma20": 332.2
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

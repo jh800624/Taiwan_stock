@@ -1,0 +1,55 @@
+{
+ "symbol": "1504.TW",
+ "name": "TECO Electric & Machinery Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 59.8,
+ "changePct": 0.84,
+ "avgVolume5Lots": 2950,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅2.2%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之上：55.8（2026/11/20）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 55.8,
+   "date": "2026/11/20",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 59.42,
+   "ma20": 58.38,
+   "ma60": 63.27
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅5.0%。",
+   "在長紅低點之上：50.9（2026/11/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(58.24)<MA10(60.64)<MA20(65.63)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 50.9,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 58.24,
+   "ma10": 60.64,
+   "ma20": 65.63
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

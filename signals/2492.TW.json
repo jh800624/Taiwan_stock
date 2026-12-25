@@ -1,0 +1,54 @@
+{
+ "symbol": "2492.TW",
+ "name": "Walsin Technology Corporation",
+ "date": "2026/12/24",
+ "close": 211,
+ "changePct": 2.68,
+ "avgVolume5Lots": 14253,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅6.5%。",
+   "在長黑高點之下：255.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(219.3)<MA20(229.33)<MA60(292.28)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 255.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 219.3,
+   "ma20": 229.33,
+   "ma60": 292.28
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅15.3%。",
+   "在長黑高點之下：255.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(223.8)<MA10(260)<MA20(294.48)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 255.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 223.8,
+   "ma10": 260,
+   "ma20": 294.48
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

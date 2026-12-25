@@ -1,0 +1,55 @@
+{
+ "symbol": "1702.TW",
+ "name": "Namchow Holdings Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 26,
+ "changePct": 0.19,
+ "avgVolume5Lots": 113,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅0.8%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在中黑高點之下：26.9（2026/12/11）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(25.81)<MA20(26.24)<MA60(29.83)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 26.9,
+   "date": "2026/12/11",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 25.81,
+   "ma20": 26.24,
+   "ma60": 29.83
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.5%。",
+   "在長黑高點之下：29.75（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(26.23)<MA10(28.53)<MA20(30.71)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 29.75,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 26.23,
+   "ma10": 28.53,
+   "ma20": 30.71
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

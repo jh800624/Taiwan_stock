@@ -1,0 +1,54 @@
+{
+ "symbol": "2887.TW",
+ "name": "TS Financial Holding Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 32.1,
+ "changePct": 2.07,
+ "avgVolume5Lots": 75118,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "一般紅棒：振幅2.8%。",
+   "在長黑高點之下：39.55（2026/11/18）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(31.42)<MA20(31.97)<MA60(37.41)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 39.55,
+   "date": "2026/11/18",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 31.42,
+   "ma20": 31.97,
+   "ma60": 37.41
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "中紅棒：振幅5.6%。",
+   "在長黑高點之下：33.1（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(32.33)<MA10(35.91)<MA20(38.33)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 33.1,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 32.33,
+   "ma10": 35.91,
+   "ma20": 38.33
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

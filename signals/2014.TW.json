@@ -1,0 +1,54 @@
+{
+ "symbol": "2014.TW",
+ "name": "Chung Hung Steel Corporation",
+ "date": "2026/12/24",
+ "close": 12.7,
+ "changePct": 0.4,
+ "avgVolume5Lots": 1219,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在中黑高點之下：13.1（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(12.84)<MA20(13.11)<MA60(14.89)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 13.1,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 12.84,
+   "ma20": 13.11,
+   "ma60": 14.89
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.7%。",
+   "在長黑高點之下：14.9（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(13.06)<MA10(14.09)<MA20(15.54)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 14.9,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 13.06,
+   "ma10": 14.09,
+   "ma20": 15.54
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

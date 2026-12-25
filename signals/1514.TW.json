@@ -1,0 +1,55 @@
+{
+ "symbol": "1514.TW",
+ "name": "Allis Electric Co.,Ltd.",
+ "date": "2026/12/24",
+ "close": 75.3,
+ "changePct": 0,
+ "avgVolume5Lots": 756,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅4.6%。",
+   "在長黑高點之上：72.1（2026/11/20）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 72.1,
+   "date": "2026/11/20",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 75.86,
+   "ma20": 75.51,
+   "ma60": 85.82
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.2%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：77.7（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(75.38)<MA10(79.99)<MA20(91.02)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 77.7,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 75.38,
+   "ma10": 79.99,
+   "ma20": 91.02
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

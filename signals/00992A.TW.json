@@ -1,0 +1,54 @@
+{
+ "symbol": "00992A.TW",
+ "name": "Capital Taiwan Technology Innovation Active ETF",
+ "date": "2026/12/24",
+ "close": 11.1,
+ "changePct": 3.45,
+ "avgVolume5Lots": 63582,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.0%。",
+   "在長黑高點之下：11.59（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(11.57)<MA20(12.33)<MA60(14.85)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 11.59,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 11.57,
+   "ma20": 12.33,
+   "ma60": 14.85
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅13.2%。",
+   "在長黑高點之下：12.97（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(12.11)<MA10(13.12)<MA20(15.82)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 12.97,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 12.11,
+   "ma10": 13.12,
+   "ma20": 15.82
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "symbol": "3037.TW",
+ "name": "Unimicron Technology Corp.",
+ "date": "2026/12/24",
+ "close": 561,
+ "changePct": 5.45,
+ "avgVolume5Lots": 34277,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅7.1%。",
+   "在長黑高點之下：590（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(592.6)<MA20(661.35)<MA60(857.15)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 590,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 592.6,
+   "ma20": 661.35,
+   "ma60": 857.15
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅21.2%。",
+   "在長黑高點之下：745（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(646.4)<MA10(735.5)<MA20(914)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 745,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 646.4,
+   "ma10": 735.5,
+   "ma20": 914
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

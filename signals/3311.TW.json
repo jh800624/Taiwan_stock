@@ -1,0 +1,54 @@
+{
+ "symbol": "3311.TW",
+ "name": "Silitech Technology Corporation",
+ "date": "2026/12/24",
+ "close": 34.75,
+ "changePct": -2.25,
+ "avgVolume5Lots": 437,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分5。",
+  "signals": [
+   "長黑棒：振幅7.1%，高點37.35為壓力。",
+   "在長紅低點之上：30.55（2026/11/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(34.72)<MA20(35.26)<MA60(39.88)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 37.35,
+   "date": "2026/12/24",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 34.72,
+   "ma20": 35.26,
+   "ma60": 39.88
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅10.8%。",
+   "在長黑高點之下：40.1（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(34.94)<MA10(36.36)<MA20(37.46)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 40.1,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 34.94,
+   "ma10": 36.36,
+   "ma20": 37.46
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

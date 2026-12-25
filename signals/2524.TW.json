@@ -1,0 +1,54 @@
+{
+ "symbol": "2524.TW",
+ "name": "King's Town Construction Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 30,
+ "changePct": 0,
+ "avgVolume5Lots": 146,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "中黑棒：振幅3.4%。",
+   "在長黑高點之下：31.45（2026/12/11）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(30.68)<MA20(30.91)<MA60(32.32)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 31.45,
+   "date": "2026/12/11",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 30.68,
+   "ma20": 30.91,
+   "ma60": 32.32
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅10.0%。",
+   "在長黑高點之下：32.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(31.27)<MA10(31.84)<MA20(33.35)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 32.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 31.27,
+   "ma10": 31.84,
+   "ma20": 33.35
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

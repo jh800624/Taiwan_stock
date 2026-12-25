@@ -1,0 +1,54 @@
+{
+ "symbol": "1762.TW",
+ "name": "Chunghwa Chemical Synthesis & Biotech Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 28.9,
+ "changePct": 4.52,
+ "avgVolume5Lots": 38,
+ "daily": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "一般紅棒：振幅5.2%。",
+   "漲破中黑高點：收盤28.9突破28.45（2026/12/14），不做空。",
+   "均線空頭排列：MA5(27.72)<MA20(27.88)<MA60(30.76)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 28.45,
+   "date": "2026/12/14",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 27.72,
+   "ma20": 27.88,
+   "ma60": 30.76
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅6.9%。",
+   "在長黑高點之下：30.9（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(27.99)<MA10(29.49)<MA20(32.15)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 30.9,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 27.99,
+   "ma10": 29.49,
+   "ma20": 32.15
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

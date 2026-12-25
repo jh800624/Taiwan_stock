@@ -1,0 +1,55 @@
+{
+ "symbol": "8021.TW",
+ "name": "Topoint Technology Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 197,
+ "changePct": 2.6,
+ "avgVolume5Lots": 5961,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅6.3%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：212（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(207.9)<MA20(250.08)<MA60(363.49)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 212,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 207.9,
+   "ma20": 250.08,
+   "ma60": 363.49
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅20.4%。",
+   "在長黑高點之下：292.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(242.9)<MA10(305.3)<MA20(385.84)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 292.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 242.9,
+   "ma10": 305.3,
+   "ma20": 385.84
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

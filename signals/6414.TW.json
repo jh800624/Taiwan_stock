@@ -1,0 +1,54 @@
+{
+ "symbol": "6414.TW",
+ "name": "Ennoconn Corporation",
+ "date": "2026/12/24",
+ "close": 365.5,
+ "changePct": -1.62,
+ "avgVolume5Lots": 2470,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅4.1%。",
+   "在長紅低點之上：320（2026/12/18）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 320,
+   "date": "2026/12/18",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 363.3,
+   "ma20": 324.35,
+   "ma60": 348.92
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "一般紅棒：振幅9.7%。",
+   "在長黑高點之上：326（2026/12/07）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(327.4)<MA10(333.45)<MA20(362.15)。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 326,
+   "date": "2026/12/07",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 327.4,
+   "ma10": 333.45,
+   "ma20": 362.15
+  },
+  "noLong": true,
+  "noShort": true
+ }
+}

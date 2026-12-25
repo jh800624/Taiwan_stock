@@ -1,0 +1,54 @@
+{
+ "symbol": "9914.TW",
+ "name": "Merida Industry Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 63.7,
+ "changePct": -0.62,
+ "avgVolume5Lots": 1346,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅3.5%。",
+   "在長紅低點之上：59（2026/11/06）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 59,
+   "date": "2026/11/06",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 64.54,
+   "ma20": 59.57,
+   "ma60": 62.11
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅6.6%。",
+   "在長黑高點之下：70.5（2026/10/19）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(60.32)<MA10(60.67)<MA20(67.52)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 70.5,
+   "date": "2026/10/19",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 60.32,
+   "ma10": 60.67,
+   "ma20": 67.52
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

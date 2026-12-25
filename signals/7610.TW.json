@@ -1,0 +1,55 @@
+{
+ "symbol": "7610.TW",
+ "name": "Lianyou Metals Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 774,
+ "changePct": 1.04,
+ "avgVolume5Lots": 743,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般黑棒：振幅7.0%。",
+   "在長紅低點之上：713（2026/12/10）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(770.8)<MA20(777.55)<MA60(1125.97)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 713,
+   "date": "2026/12/10",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 770.8,
+   "ma20": 777.55,
+   "ma60": 1125.97
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅11.5%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：830（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(775)<MA10(946.5)<MA20(1341)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 830,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 775,
+   "ma10": 946.5,
+   "ma20": 1341
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

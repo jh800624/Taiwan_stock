@@ -1,0 +1,55 @@
+{
+ "symbol": "2464.TW",
+ "name": "Mirle Automation Corporation",
+ "date": "2026/12/24",
+ "close": 188.5,
+ "changePct": 7.1,
+ "avgVolume5Lots": 45023,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分3。",
+  "signals": [
+   "一般紅棒：振幅10.3%。",
+   "在長黑高點之下：191.5（2026/12/23）為多空分界，線下偏空看。",
+   "均線多頭排列：MA5(189.9)>MA20(172)>MA60(166.33)。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 191.5,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 189.9,
+   "ma20": 172,
+   "ma60": 166.33
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅19.3%。",
+   "在長黑高點之上：159.5（2026/11/16）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。",
+   "爆量：量為前20根均量的3.0倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 159.5,
+   "date": "2026/11/16",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 173.5,
+   "ma10": 160.75,
+   "ma20": 175.95
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

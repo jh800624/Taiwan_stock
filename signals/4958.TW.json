@@ -1,0 +1,55 @@
+{
+ "symbol": "4958.TW",
+ "name": "Zhen Ding Technology Holding Limited",
+ "date": "2026/12/24",
+ "close": 262.5,
+ "changePct": 0.77,
+ "avgVolume5Lots": 21133,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅5.5%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：314（2026/12/14）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(278.1)<MA20(332.75)<MA60(428.33)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 314,
+   "date": "2026/12/14",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 278.1,
+   "ma20": 332.75,
+   "ma60": 428.33
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅17.7%。",
+   "在長黑高點之下：391.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(323.9)<MA10(379.55)<MA20(441.15)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 391.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 323.9,
+   "ma10": 379.55,
+   "ma20": 441.15
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

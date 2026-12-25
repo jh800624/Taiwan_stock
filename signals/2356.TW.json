@@ -1,0 +1,54 @@
+{
+ "symbol": "2356.TW",
+ "name": "Inventec Corporation",
+ "date": "2026/12/24",
+ "close": 40,
+ "changePct": 0.5,
+ "avgVolume5Lots": 9158,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅1.6%。",
+   "在長黑高點之下：46.25（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(40.7)<MA20(40.86)<MA60(49.54)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 46.25,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 40.7,
+   "ma20": 40.86,
+   "ma60": 49.54
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "中黑棒：振幅5.7%。",
+   "在長黑高點之下：46.25（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(41)<MA10(46.29)<MA20(54.5)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 46.25,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 41,
+   "ma10": 46.29,
+   "ma20": 54.5
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

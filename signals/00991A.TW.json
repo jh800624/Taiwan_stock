@@ -1,0 +1,54 @@
+{
+ "symbol": "00991A.TW",
+ "name": "Fuh Hwa Taiwan Future 50 Active ETF",
+ "date": "2026/12/24",
+ "close": 10.78,
+ "changePct": 3.95,
+ "avgVolume5Lots": 70462,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅2.7%。",
+   "在長黑高點之下：11.15（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(11.2)<MA20(12.04)<MA60(14.51)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 11.15,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 11.2,
+   "ma20": 12.04,
+   "ma60": 14.51
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅12.8%。",
+   "在長黑高點之下：12.73（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(11.82)<MA10(12.95)<MA20(15.46)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 12.73,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 11.82,
+   "ma10": 12.95,
+   "ma20": 15.46
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

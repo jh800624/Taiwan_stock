@@ -1,0 +1,54 @@
+{
+ "symbol": "3016.TW",
+ "name": "Episil-Precision Inc.",
+ "date": "2026/12/24",
+ "close": 72.6,
+ "changePct": -0.27,
+ "avgVolume5Lots": 2852,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅4.6%。",
+   "在長黑高點之下：80.8（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(76.84)<MA20(84.04)<MA60(117.68)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 80.8,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 76.84,
+   "ma20": 84.04,
+   "ma60": 117.68
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅15.8%。",
+   "在長黑高點之下：93.7（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(82.38)<MA10(98.66)<MA20(114.6)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 93.7,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 82.38,
+   "ma10": 98.66,
+   "ma20": 114.6
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

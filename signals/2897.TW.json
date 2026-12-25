@@ -1,0 +1,54 @@
+{
+ "symbol": "2897.TW",
+ "name": "O-Bank Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 9.47,
+ "changePct": 0.32,
+ "avgVolume5Lots": 2973,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅0.6%。",
+   "在中黑高點之下：9.83（2026/12/15）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(9.54)<MA20(9.85)<MA60(10.36)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 9.83,
+   "date": "2026/12/15",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 9.54,
+   "ma20": 9.85,
+   "ma60": 10.36
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅2.6%。",
+   "在中紅低點之下：10.7（2026/10/12）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(9.86)<MA10(10.21)<MA20(10.46)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 10.7,
+   "date": "2026/10/12",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 9.86,
+   "ma10": 10.21,
+   "ma20": 10.46
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

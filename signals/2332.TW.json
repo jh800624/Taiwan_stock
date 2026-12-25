@@ -1,0 +1,54 @@
+{
+ "symbol": "2332.TW",
+ "name": "D-Link Corporation",
+ "date": "2026/12/24",
+ "close": 19.7,
+ "changePct": 0.25,
+ "avgVolume5Lots": 14961,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅3.5%。",
+   "在長紅低點之上：18.45（2026/12/21）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 18.45,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 19.46,
+   "ma20": 18.02,
+   "ma60": 18.42
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅12.2%。",
+   "在長黑高點之上：17.3（2026/11/16）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 17.3,
+   "date": "2026/11/16",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 17.73,
+   "ma10": 17.65,
+   "ma20": 19.02
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

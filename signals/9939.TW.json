@@ -1,0 +1,55 @@
+{
+ "symbol": "9939.TW",
+ "name": "Taiwan Hon Chuan Enterprise Co., Ltd.",
+ "date": "2026/12/24",
+ "close": 138,
+ "changePct": 1.1,
+ "avgVolume5Lots": 2396,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅1.8%。",
+   "在中黑高點之上：124（2026/12/07）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(135.4)>MA20(125.63)>MA60(123.75)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 124,
+   "date": "2026/12/07",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 135.4,
+   "ma20": 125.63,
+   "ma60": 123.75
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅5.1%。",
+   "在長紅低點之上：111.5（2026/11/23）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 111.5,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 127.5,
+   "ma10": 124,
+   "ma20": 126.55
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}
