@@ -1,0 +1,54 @@
+{
+ "symbol": "9904.TW",
+ "name": "Pou Chen Corporation",
+ "date": "2026/12/31",
+ "close": 24.15,
+ "changePct": -0.62,
+ "avgVolume5Lots": 5657,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在中黑高點之下：24.85（2026/11/20）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(24.14)<MA20(24.27)<MA60(25.18)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 24.85,
+   "date": "2026/11/20",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 24.14,
+   "ma20": 24.27,
+   "ma60": 25.18
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.9%。",
+   "在長紅低點之下：25.05（2026/10/12）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(24.23)<MA10(24.8)<MA20(24.92)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 25.05,
+   "date": "2026/10/12",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 24.23,
+   "ma10": 24.8,
+   "ma20": 24.92
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

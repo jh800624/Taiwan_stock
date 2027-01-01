@@ -1,0 +1,54 @@
+{
+ "symbol": "6672.TW",
+ "name": "Ventec International Group Co.,Ltd.",
+ "date": "2026/12/31",
+ "close": 322,
+ "changePct": -0.46,
+ "avgVolume5Lots": 2557,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅4.3%。",
+   "在長黑高點之下：337（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(317.5)<MA20(356.43)<MA60(447.4)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 337,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 317.5,
+   "ma20": 356.43,
+   "ma60": 447.4
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅12.4%。",
+   "在長黑高點之下：372（2026/12/21）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 372,
+   "date": "2026/12/21",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 359.2,
+   "ma10": 402.85,
+   "ma20": 398.6
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

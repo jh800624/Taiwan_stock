@@ -1,0 +1,55 @@
+{
+ "symbol": "6472.TW",
+ "name": "Bora Pharmaceuticals Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 389.5,
+ "changePct": 3.32,
+ "avgVolume5Lots": 1970,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅8.6%。",
+   "在長紅低點之上：255（2026/11/23）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 255,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 374.6,
+   "ma20": 330.1,
+   "ma60": 356.07
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "K棒偏空但均線偏多，不做空。",
+  "signals": [
+   "一般紅棒：振幅13.6%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：418.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(337.9)<MA10(342)<MA20(383.05)。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 418.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 337.9,
+   "ma10": 342,
+   "ma20": 383.05
+  },
+  "noLong": true,
+  "noShort": true
+ }
+}

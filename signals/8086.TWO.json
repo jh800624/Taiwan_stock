@@ -1,0 +1,55 @@
+{
+ "symbol": "8086.TWO",
+ "name": "Advanced Wireless Semiconductor Company",
+ "date": "2026/12/31",
+ "close": 83.1,
+ "changePct": -1.31,
+ "avgVolume5Lots": 1565,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅2.2%。",
+   "在長黑高點之下：91.5（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(83.38)<MA20(84.09)<MA60(100.83)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 91.5,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 83.38,
+   "ma20": 84.09,
+   "ma60": 100.83
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅9.6%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：89.1（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(83.94)<MA10(88.81)<MA20(104.08)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 89.1,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 83.94,
+   "ma10": 88.81,
+   "ma20": 104.08
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

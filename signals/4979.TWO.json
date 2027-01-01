@@ -1,0 +1,54 @@
+{
+ "symbol": "4979.TWO",
+ "name": "LuxNet Corporation",
+ "date": "2026/12/31",
+ "close": 305,
+ "changePct": -3.17,
+ "avgVolume5Lots": 13197,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "一般黑棒：振幅4.4%。",
+   "在長紅低點之上：271.5（2026/12/29）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(290.3)<MA20(294.27)<MA60(368.93)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 271.5,
+   "date": "2026/12/29",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 290.3,
+   "ma20": 294.27,
+   "ma60": 368.93
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅23.3%。",
+   "在長黑高點之下：377.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(295.9)<MA10(315.8)<MA20(439.95)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 377.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 295.9,
+   "ma10": 315.8,
+   "ma20": 439.95
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

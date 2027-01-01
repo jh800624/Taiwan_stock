@@ -1,0 +1,55 @@
+{
+ "symbol": "00919.TW",
+ "name": "Capital Tip Customized Taiwan Select High Dividend ETF",
+ "date": "2026/12/31",
+ "close": 26.2,
+ "changePct": -0.64,
+ "avgVolume5Lots": 39797,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般黑棒：振幅0.5%。",
+   "在中紅低點之上：25.05（2026/12/17）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(26.2)<MA20(26.5)<MA60(29.48)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 25.05,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 26.2,
+   "ma20": 26.5,
+   "ma60": 29.48
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅2.1%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：31.7（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(26.51)<MA10(28.3)<MA20(30.15)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 31.7,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 26.51,
+   "ma10": 28.3,
+   "ma20": 30.15
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

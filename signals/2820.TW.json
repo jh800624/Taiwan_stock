@@ -1,0 +1,54 @@
+{
+ "symbol": "2820.TW",
+ "name": "China Bills Finance Corporation",
+ "date": "2026/12/31",
+ "close": 15.5,
+ "changePct": -0.96,
+ "avgVolume5Lots": 886,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅1.0%。",
+   "在中紅低點之下：15.8（2026/11/24）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(15.63)<MA20(15.69)<MA60(16.17)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 15.8,
+   "date": "2026/11/24",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 15.63,
+   "ma20": 15.69,
+   "ma60": 16.17
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅1.6%。",
+   "在長黑高點之下：16.7（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(15.67)<MA10(15.94)<MA20(16.43)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 16.7,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 15.67,
+   "ma10": 15.94,
+   "ma20": 16.43
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

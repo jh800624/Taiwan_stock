@@ -1,0 +1,54 @@
+{
+ "symbol": "5274.TWO",
+ "name": "ASPEED Technology Inc.",
+ "date": "2026/12/31",
+ "close": 9915,
+ "changePct": 1.95,
+ "avgVolume5Lots": 423,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.5%。",
+   "在長黑高點之下：10745（2026/12/24）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(9778)<MA20(11082.5)<MA60(12686.08)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 10745,
+   "date": "2026/12/24",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 9778,
+   "ma20": 11082.5,
+   "ma60": 12686.08
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅13.6%。",
+   "在長黑高點之下：12890（2026/12/21）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(10973)<MA10(11167)<MA20(14297.25)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 12890,
+   "date": "2026/12/21",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 10973,
+   "ma10": 11167,
+   "ma20": 14297.25
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

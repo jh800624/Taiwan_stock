@@ -1,0 +1,54 @@
+{
+ "symbol": "3556.TWO",
+ "name": "eGalax_eMPIA Technology Inc.",
+ "date": "2026/12/31",
+ "close": 55.6,
+ "changePct": 2.96,
+ "avgVolume5Lots": 84,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "中紅棒：振幅2.7%。",
+   "在長黑高點之下：56.7（2026/11/19）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 56.7,
+   "date": "2026/11/19",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 53.44,
+   "ma20": 52.55,
+   "ma60": 56.5
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "K棒偏多但均線偏空，不做多。",
+  "signals": [
+   "長紅棒：振幅8.6%，低點50.8為支撐。",
+   "漲破長黑高點：收盤55.6突破54.1（2026/12/07），不做空。",
+   "均線空頭排列：MA5(53.02)<MA10(53.91)<MA20(57.07)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 50.8,
+   "date": "2026/12/28",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 53.02,
+   "ma10": 53.91,
+   "ma20": 57.07
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

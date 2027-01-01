@@ -1,0 +1,54 @@
+{
+ "symbol": "3706.TW",
+ "name": "MiTAC Holdings Corporation",
+ "date": "2026/12/31",
+ "close": 71,
+ "changePct": 1,
+ "avgVolume5Lots": 11114,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅3.4%。",
+   "在長紅低點之上：64.8（2026/12/21）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 64.8,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 71.06,
+   "ma20": 65.05,
+   "ma60": 69.04
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅8.5%。",
+   "在長紅低點之上：64.8（2026/12/21）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 64.8,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 66.06,
+   "ma10": 65.32,
+   "ma20": 73.29
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

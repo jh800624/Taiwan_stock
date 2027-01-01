@@ -1,0 +1,54 @@
+{
+ "symbol": "2617.TW",
+ "name": "Taiwan Navigation Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 29.15,
+ "changePct": -0.85,
+ "avgVolume5Lots": 616,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅1.7%。",
+   "在長黑高點之上：28（2026/11/20）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 28,
+   "date": "2026/11/20",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 29.02,
+   "ma20": 27.92,
+   "ma60": 29.39
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.4%。",
+   "在長黑高點之下：30（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(28.03)<MA10(28.51)<MA20(30.33)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 30,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 28.03,
+   "ma10": 28.51,
+   "ma20": 30.33
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

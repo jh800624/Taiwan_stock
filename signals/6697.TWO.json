@@ -1,0 +1,56 @@
+{
+ "symbol": "6697.TWO",
+ "name": "Information Technology Total Services Co., Ltd",
+ "date": "2026/12/31",
+ "close": 86.5,
+ "changePct": 9.91,
+ "avgVolume5Lots": 4541,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅4.0%。",
+   "在長紅低點之上：63.5（2026/12/17）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(75.06)>MA20(67.5)>MA60(58.85)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 63.5,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 75.06,
+   "ma20": 67.5,
+   "ma60": 58.85
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅25.5%。",
+   "在長黑高點之上：70.1（2026/12/07）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(69.34)>MA10(64.54)>MA20(53)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 70.1,
+   "date": "2026/12/07",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 69.34,
+   "ma10": 64.54,
+   "ma20": 53
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

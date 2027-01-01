@@ -1,0 +1,56 @@
+{
+ "symbol": "2207.TW",
+ "name": "Hotai Motor Co.,Ltd.",
+ "date": "2026/12/31",
+ "close": 570,
+ "changePct": 0,
+ "avgVolume5Lots": 204,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅1.6%。",
+   "在長黑高點之上：550（2026/11/20）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(568.4)>MA20(545.15)>MA60(535.7)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 550,
+   "date": "2026/11/20",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 568.4,
+   "ma20": 545.15,
+   "ma60": 535.7
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分4。",
+  "signals": [
+   "一般紅棒：振幅2.5%。",
+   "在長黑高點之下：575（2026/03/02）為多空分界，線下偏空看。",
+   "均線多頭排列：MA5(549)>MA10(538.3)>MA20(532.3)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 575,
+   "date": "2026/03/02",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 549,
+   "ma10": 538.3,
+   "ma20": 532.3
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "symbol": "8299.TWO",
+ "name": "Phison Electronics Corp.",
+ "date": "2026/12/31",
+ "close": 1845,
+ "changePct": 2.22,
+ "avgVolume5Lots": 4356,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅10.0%。",
+   "在長黑高點之下：1890（2026/12/04）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。",
+   "爆量：量為前20根均量的2.5倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 1890,
+   "date": "2026/12/04",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 1739,
+   "ma20": 1639,
+   "ma60": 1718.17
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅22.0%。",
+   "漲破長黑高點：收盤1845突破1750（2026/12/07），不做空。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 1750,
+   "date": "2026/12/07",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 1652,
+   "ma10": 1623,
+   "ma20": 1832.5
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

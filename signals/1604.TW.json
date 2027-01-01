@@ -1,0 +1,54 @@
+{
+ "symbol": "1604.TW",
+ "name": "Sampo Corporation",
+ "date": "2026/12/31",
+ "close": 21.7,
+ "changePct": 0.7,
+ "avgVolume5Lots": 183,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅1.4%。",
+   "在長紅低點之上：20.95（2026/12/24）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 20.95,
+   "date": "2026/12/24",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 21.85,
+   "ma20": 21.08,
+   "ma60": 22.16
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般黑棒：振幅3.2%。",
+   "在長紅低點之上：20.6（2026/12/21）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(21.36)<MA10(21.81)<MA20(22.62)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 20.6,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 21.36,
+   "ma10": 21.81,
+   "ma20": 22.62
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

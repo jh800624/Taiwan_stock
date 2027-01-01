@@ -1,0 +1,54 @@
+{
+ "symbol": "00918.TW",
+ "name": "UOB Taiwan High Dividend Recovery ETF",
+ "date": "2026/12/31",
+ "close": 28.18,
+ "changePct": 0.21,
+ "avgVolume5Lots": 13740,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.1%。",
+   "在中黑高點之下：28.53（2026/12/15）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(27.91)<MA20(28.55)<MA60(31.37)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 28.53,
+   "date": "2026/12/15",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 27.91,
+   "ma20": 28.55,
+   "ma60": 31.37
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.0%。",
+   "在長黑高點之下：33.24（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(28.43)<MA10(30.03)<MA20(32.23)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 33.24,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 28.43,
+   "ma10": 30.03,
+   "ma20": 32.23
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

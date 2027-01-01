@@ -1,0 +1,54 @@
+{
+ "symbol": "8046.TW",
+ "name": "Nan Ya Printed Circuit Board Corporation",
+ "date": "2026/12/31",
+ "close": 484.5,
+ "changePct": -1.32,
+ "avgVolume5Lots": 14384,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅4.7%。",
+   "在長紅低點之上：462.5（2026/12/29）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(477.4)<MA20(554.13)<MA60(896.89)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 462.5,
+   "date": "2026/12/29",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 477.4,
+   "ma20": 554.13,
+   "ma60": 896.89
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅14.7%。",
+   "在長黑高點之下：719（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(550.4)<MA10(713.6)<MA20(977.05)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 719,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 550.4,
+   "ma10": 713.6,
+   "ma20": 977.05
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

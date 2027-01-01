@@ -1,0 +1,54 @@
+{
+ "symbol": "3374.TWO",
+ "name": "Xintec Inc.",
+ "date": "2026/12/31",
+ "close": 277,
+ "changePct": 0.36,
+ "avgVolume5Lots": 6945,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅4.7%。",
+   "在長紅低點之上：245.5（2026/12/29）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(261.9)<MA20(286)<MA60(382.19)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 245.5,
+   "date": "2026/12/29",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 261.9,
+   "ma20": 286,
+   "ma60": 382.19
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅18.2%。",
+   "在長黑高點之下：351.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(290.5)<MA10(348.45)<MA20(391.28)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 351.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 290.5,
+   "ma10": 348.45,
+   "ma20": 391.28
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "symbol": "6173.TWO",
+ "name": "Prosperity Dielectrics Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 133,
+ "changePct": -1.12,
+ "avgVolume5Lots": 3338,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅4.5%。",
+   "在長紅低點之上：129（2026/12/29）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(132.8)<MA20(148.78)<MA60(202.46)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 129,
+   "date": "2026/12/29",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 132.8,
+   "ma20": 148.78,
+   "ma60": 202.46
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅14.7%。",
+   "在長黑高點之下：155（2026/12/21）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(147.8)<MA10(169.25)<MA20(231.91)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 155,
+   "date": "2026/12/21",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 147.8,
+   "ma10": 169.25,
+   "ma20": 231.91
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

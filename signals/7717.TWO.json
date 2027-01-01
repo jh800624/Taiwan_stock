@@ -1,0 +1,54 @@
+{
+ "symbol": "7717.TWO",
+ "name": "Lightel Corporation",
+ "date": "2026/12/31",
+ "close": 629,
+ "changePct": -7.09,
+ "avgVolume5Lots": 906,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅9.7%。",
+   "在長紅低點之下：682（2026/12/29）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 682,
+   "date": "2026/12/29",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 689.8,
+   "ma20": 711.7,
+   "ma60": 559.73
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分4。",
+  "signals": [
+   "一般黑棒：振幅18.3%。",
+   "在長紅低點之上：416（2026/11/23）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(691.2)>MA10(569.3)>MA20(539.42)。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 416,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 691.2,
+   "ma10": 569.3,
+   "ma20": 539.42
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

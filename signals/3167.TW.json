@@ -1,0 +1,54 @@
+{
+ "symbol": "3167.TW",
+ "name": "Ta Liang Technology Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 496,
+ "changePct": 0.1,
+ "avgVolume5Lots": 2733,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.9%。",
+   "在長黑高點之下：526（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(487.8)<MA20(558.1)<MA60(738.28)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 526,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 487.8,
+   "ma20": 558.1,
+   "ma60": 738.28
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅14.3%。",
+   "在長黑高點之下：694（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(557)<MA10(635)<MA20(764.35)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 694,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 557,
+   "ma10": 635,
+   "ma20": 764.35
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

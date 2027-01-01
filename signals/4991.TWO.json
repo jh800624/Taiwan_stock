@@ -1,0 +1,54 @@
+{
+ "symbol": "4991.TWO",
+ "name": "GCS Holdings, Inc.",
+ "date": "2026/12/31",
+ "close": 236,
+ "changePct": -0.84,
+ "avgVolume5Lots": 2261,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅3.6%。",
+   "在長紅低點之上：210（2026/12/29）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(223.4)<MA20(240.45)<MA60(325.26)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 210,
+   "date": "2026/12/29",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 223.4,
+   "ma20": 240.45,
+   "ma60": 325.26
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅19.9%。",
+   "在長黑高點之下：359.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(240.2)<MA10(273.4)<MA20(376.05)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 359.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 240.2,
+   "ma10": 273.4,
+   "ma20": 376.05
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

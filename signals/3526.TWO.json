@@ -1,0 +1,55 @@
+{
+ "symbol": "3526.TWO",
+ "name": "Alltop Technology Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 212.5,
+ "changePct": -1.62,
+ "avgVolume5Lots": 143,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅1.9%。",
+   "在長黑高點之上：207.5（2026/11/19）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 207.5,
+   "date": "2026/11/19",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 214.4,
+   "ma20": 206.68,
+   "ma60": 223.15
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.9%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：217.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(206.8)<MA10(207.85)<MA20(240.7)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 217.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 206.8,
+   "ma10": 207.85,
+   "ma20": 240.7
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

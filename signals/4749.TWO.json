@@ -1,0 +1,54 @@
+{
+ "symbol": "4749.TWO",
+ "name": "Advanced Echem Materials Company Limited",
+ "date": "2026/12/31",
+ "close": 610,
+ "changePct": 2.52,
+ "avgVolume5Lots": 592,
+ "daily": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "一般紅棒：振幅6.1%。",
+   "漲破長黑高點：收盤610突破599（2026/12/14），不做空。",
+   "均線空頭排列：MA5(611.4)<MA20(613.4)<MA60(658.65)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 599,
+   "date": "2026/12/14",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 611.4,
+   "ma20": 613.4,
+   "ma60": 658.65
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅10.9%。",
+   "在長黑高點之下：676（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(620.6)<MA10(627.7)<MA20(689.45)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 676,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 620.6,
+   "ma10": 627.7,
+   "ma20": 689.45
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "symbol": "6163.TWO",
+ "name": "HwaCom Systems Inc.",
+ "date": "2026/12/31",
+ "close": 41.85,
+ "changePct": -2.9,
+ "avgVolume5Lots": 7014,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般黑棒：振幅4.8%。",
+   "在長黑高點之上：41.4（2026/12/07）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(41.66)>MA20(40.57)>MA60(39.42)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 41.4,
+   "date": "2026/12/07",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 41.66,
+   "ma20": 40.57,
+   "ma60": 39.42
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅10.5%。",
+   "在長黑高點之下：44.9（2026/11/16）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 44.9,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 40.34,
+   "ma10": 38.1,
+   "ma20": 39.87
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

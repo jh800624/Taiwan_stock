@@ -1,0 +1,54 @@
+{
+ "symbol": "3081.TWO",
+ "name": "LandMark Optoelectronics Corporation",
+ "date": "2026/12/31",
+ "close": 1370,
+ "changePct": -2.14,
+ "avgVolume5Lots": 4057,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅4.7%。",
+   "在長紅低點之上：1210（2026/12/28）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(1353)<MA20(1500.5)<MA60(1940.33)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 1210,
+   "date": "2026/12/28",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 1353,
+   "ma20": 1500.5,
+   "ma60": 1940.33
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅14.6%。",
+   "在長黑高點之下：2015（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(1469)<MA10(1633.5)<MA20(2246.25)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 2015,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 1469,
+   "ma10": 1633.5,
+   "ma20": 2246.25
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

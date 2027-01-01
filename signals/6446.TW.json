@@ -1,0 +1,56 @@
+{
+ "symbol": "6446.TW",
+ "name": "PharmaEssentia Corporation",
+ "date": "2026/12/31",
+ "close": 1445,
+ "changePct": 1.4,
+ "avgVolume5Lots": 3227,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅4.2%。",
+   "在長紅低點之上：1345（2026/12/23）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(1443)>MA20(1319.25)>MA60(1249.42)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 1345,
+   "date": "2026/12/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 1443,
+   "ma20": 1319.25,
+   "ma60": 1249.42
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長紅低點之上：1225（2026/12/21）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(1329)>MA10(1274.5)>MA20(1269)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 1225,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 1329,
+   "ma10": 1274.5,
+   "ma20": 1269
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "symbol": "2316.TW",
+ "name": "WUS Printed Circuit Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 145,
+ "changePct": 1.75,
+ "avgVolume5Lots": 7813,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分3。",
+  "signals": [
+   "一般紅棒：振幅4.1%。",
+   "在長黑高點之下：153（2026/12/30）為多空分界，線下偏空看。",
+   "均線多頭排列：MA5(151.2)>MA20(133.93)>MA60(133.2)。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 153,
+   "date": "2026/12/30",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 151.2,
+   "ma20": 133.93,
+   "ma60": 133.2
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅15.3%。",
+   "在長紅低點之上：123.5（2026/12/21）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 123.5,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 136.6,
+   "ma10": 125.39,
+   "ma20": 143.02
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

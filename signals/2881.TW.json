@@ -1,0 +1,54 @@
+{
+ "symbol": "2881.TW",
+ "name": "Fubon Financial Holding Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 127,
+ "changePct": -0.78,
+ "avgVolume5Lots": 21604,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅3.5%。",
+   "在長紅低點之上：122.5（2026/12/17）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 122.5,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 125.7,
+   "ma20": 125.65,
+   "ma60": 143.48
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅6.3%。",
+   "在長黑高點之下：129（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(125.8)<MA10(137.65)<MA20(143.88)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 129,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 125.8,
+   "ma10": 137.65,
+   "ma20": 143.88
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

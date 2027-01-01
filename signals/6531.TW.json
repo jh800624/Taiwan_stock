@@ -1,0 +1,54 @@
+{
+ "symbol": "6531.TW",
+ "name": "AP Memory Technology Corporation",
+ "date": "2026/12/31",
+ "close": 410,
+ "changePct": -4.21,
+ "avgVolume5Lots": 1256,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅2.7%。",
+   "在長黑高點之下：466.5（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(422.7)<MA20(460.35)<MA60(637.14)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 466.5,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 422.7,
+   "ma20": 460.35,
+   "ma60": 637.14
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅9.4%。",
+   "在長黑高點之下：531（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(452.7)<MA10(536.5)<MA20(733)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 531,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 452.7,
+   "ma10": 536.5,
+   "ma20": 733
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

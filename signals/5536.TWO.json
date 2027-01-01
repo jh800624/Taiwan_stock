@@ -1,0 +1,55 @@
+{
+ "symbol": "5536.TWO",
+ "name": "Acter Group Corporation Limited",
+ "date": "2026/12/31",
+ "close": 807,
+ "changePct": 2.8,
+ "avgVolume5Lots": 1225,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅10.0%。",
+   "在長紅低點之上：602（2026/12/15）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。",
+   "爆量：量為前20根均量的2.6倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 602,
+   "date": "2026/12/15",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 764.8,
+   "ma20": 702.1,
+   "ma60": 737.6
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅19.7%。",
+   "漲破長黑高點：收盤807突破735（2026/11/16），不做空。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 735,
+   "date": "2026/11/16",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 716,
+   "ma10": 691.9,
+   "ma20": 789.1
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

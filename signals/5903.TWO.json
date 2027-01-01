@@ -1,0 +1,51 @@
+{
+ "symbol": "5903.TWO",
+ "name": "Taiwan FamilyMart Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 191,
+ "changePct": 0.53,
+ "avgVolume5Lots": 83,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分4。",
+  "signals": [
+   "一般紅棒：振幅0.5%。",
+   "均線多頭排列：MA5(190.6)>MA20(188.98)>MA60(186.89)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": null,
+  "ma": {
+   "ma5": 190.6,
+   "ma20": 188.98,
+   "ma60": 186.89
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般黑棒：振幅3.6%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在中紅低點之上：187（2026/12/21）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(188.9)>MA10(187.2)>MA20(186.38)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 187,
+   "date": "2026/12/21",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 188.9,
+   "ma10": 187.2,
+   "ma20": 186.38
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

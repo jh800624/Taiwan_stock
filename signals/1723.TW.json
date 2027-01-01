@@ -1,0 +1,54 @@
+{
+ "symbol": "1723.TW",
+ "name": "China Steel Chemical Corporation",
+ "date": "2026/12/31",
+ "close": 71.5,
+ "changePct": 3.03,
+ "avgVolume5Lots": 233,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅2.2%。",
+   "在長紅低點之上：66.7（2026/11/06）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 66.7,
+   "date": "2026/11/06",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 70,
+   "ma20": 69.34,
+   "ma60": 73.06
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "一般紅棒：振幅3.4%。",
+   "漲破長黑高點：收盤71.5突破70.8（2026/11/16），不做空。",
+   "均線空頭排列：MA5(69.56)<MA10(70.03)<MA20(76.8)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 70.8,
+   "date": "2026/11/16",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 69.56,
+   "ma10": 70.03,
+   "ma20": 76.8
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

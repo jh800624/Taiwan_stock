@@ -1,0 +1,54 @@
+{
+ "symbol": "2023.TW",
+ "name": "Yieh Phui Enterprise Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 14.75,
+ "changePct": 1.03,
+ "avgVolume5Lots": 993,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅1.7%。",
+   "在中紅低點之上：13.95（2026/12/29）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 13.95,
+   "date": "2026/12/29",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 14.35,
+   "ma20": 13.92,
+   "ma60": 14.19
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "長紅棒：振幅6.1%，低點13.9為支撐。",
+   "在長黑高點之下：15.25（2026/10/27）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 13.9,
+   "date": "2026/12/28",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 13.99,
+   "ma10": 14.09,
+   "ma20": 14.07
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

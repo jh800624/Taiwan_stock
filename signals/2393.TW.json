@@ -1,0 +1,55 @@
+{
+ "symbol": "2393.TW",
+ "name": "Everlight Electronics Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 60.1,
+ "changePct": -2.28,
+ "avgVolume5Lots": 2783,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅2.6%。",
+   "在長紅低點之上：58.8（2026/12/10）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 58.8,
+   "date": "2026/12/10",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 60.22,
+   "ma20": 59.72,
+   "ma60": 62.52
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅11.5%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：62.4（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(59.88)<MA10(60.55)<MA20(63.05)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 62.4,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 59.88,
+   "ma10": 60.55,
+   "ma20": 63.05
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

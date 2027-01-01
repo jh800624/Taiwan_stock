@@ -1,0 +1,54 @@
+{
+ "symbol": "009816.TW",
+ "name": "KGI Taiwan TOP 50 ETF",
+ "date": "2026/12/31",
+ "close": 13.3,
+ "changePct": -0.6,
+ "avgVolume5Lots": 76322,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "一般紅棒：振幅1.6%。",
+   "在中黑高點之上：13.22（2026/12/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(13.2)<MA20(13.26)<MA60(14.51)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 13.22,
+   "date": "2026/12/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 13.2,
+   "ma20": 13.26,
+   "ma60": 14.51
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅4.7%。",
+   "在長黑高點之下：13.91（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(13.28)<MA10(13.75)<MA20(14.92)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 13.91,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 13.28,
+   "ma10": 13.75,
+   "ma20": 14.92
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

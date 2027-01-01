@@ -1,0 +1,55 @@
+{
+ "symbol": "2455.TW",
+ "name": "Visual Photonics Epitaxy Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 275,
+ "changePct": -2.83,
+ "avgVolume5Lots": 6185,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般黑棒：振幅3.6%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長紅低點之上：258.5（2026/12/29）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(273.6)<MA20(300.55)<MA60(372.35)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 258.5,
+   "date": "2026/12/29",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 273.6,
+   "ma20": 300.55,
+   "ma60": 372.35
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅14.2%。",
+   "在長黑高點之下：380（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(295.7)<MA10(318.85)<MA20(413.98)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 380,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 295.7,
+   "ma10": 318.85,
+   "ma20": 413.98
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

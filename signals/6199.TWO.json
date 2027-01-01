@@ -1,0 +1,56 @@
+{
+ "symbol": "6199.TWO",
+ "name": "TienPin United Enterprise CO., LTD.",
+ "date": "2026/12/31",
+ "close": 191,
+ "changePct": 0,
+ "avgVolume5Lots": 9056,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般黑棒：振幅0.5%。",
+   "在中紅低點之上：176.5（2026/12/08）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(190.7)>MA20(184.35)>MA60(168.16)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 176.5,
+   "date": "2026/12/08",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 190.7,
+   "ma20": 184.35,
+   "ma60": 168.16
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅1.6%。",
+   "在長紅低點之上：97.7（2026/09/14）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(184.6)>MA10(175.85)>MA20(147.23)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 97.7,
+   "date": "2026/09/14",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 184.6,
+   "ma10": 175.85,
+   "ma20": 147.23
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

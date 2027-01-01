@@ -1,0 +1,55 @@
+{
+ "symbol": "6182.TWO",
+ "name": "Wafer Works Corporation",
+ "date": "2026/12/31",
+ "close": 62.9,
+ "changePct": 1.29,
+ "avgVolume5Lots": 28341,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "一般紅棒：振幅11.8%。",
+   "在長黑高點之上：61.8（2026/12/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(59.48)<MA20(61.16)<MA60(79.98)。",
+   "在MA60以下：多空分界偏空。",
+   "爆量：量為前20根均量的3.8倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 61.8,
+   "date": "2026/12/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 59.48,
+   "ma20": 61.16,
+   "ma60": 79.98
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅22.7%。",
+   "在長黑高點之下：67.5（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(61.7)<MA10(67.45)<MA20(91.08)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 67.5,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 61.7,
+   "ma10": 67.45,
+   "ma20": 91.08
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

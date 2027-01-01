@@ -1,0 +1,48 @@
+{
+ "symbol": "00687B.TWO",
+ "name": "Cathay US Treasury 20+ YR ETF TWD",
+ "date": "2026/12/31",
+ "close": 26.86,
+ "changePct": -0.74,
+ "avgVolume5Lots": 8016,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅0.6%。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": null,
+  "ma": {
+   "ma5": 27.1,
+   "ma20": 27.54,
+   "ma60": 27.27
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅1.8%。",
+   "在中紅低點之下：27.52（2026/12/07）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 27.52,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 27.45,
+   "ma10": 27.51,
+   "ma20": 27.04
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

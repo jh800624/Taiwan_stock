@@ -1,0 +1,56 @@
+{
+ "symbol": "2471.TW",
+ "name": "Ares International Corp.",
+ "date": "2026/12/31",
+ "close": 110.5,
+ "changePct": 9.95,
+ "avgVolume5Lots": 16078,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分7。",
+  "signals": [
+   "長紅棒：振幅6.3%，低點103.5為支撐。",
+   "在長紅低點之上：94.4（2026/12/30）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(96.4)>MA20(90.51)>MA60(68.22)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 103.5,
+   "date": "2026/12/31",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 96.4,
+   "ma20": 90.51,
+   "ma60": 68.22
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅25.4%。",
+   "在長紅低點之上：64.5（2026/11/30）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(92.7)>MA10(76.28)>MA20(63.48)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 64.5,
+   "date": "2026/11/30",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 92.7,
+   "ma10": 76.28,
+   "ma20": 63.48
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

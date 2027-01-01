@@ -1,0 +1,54 @@
+{
+ "symbol": "2616.TW",
+ "name": "Shan-Loong Transportation Co.,Ltd",
+ "date": "2026/12/31",
+ "close": 10.65,
+ "changePct": 1.43,
+ "avgVolume5Lots": 42,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "一般紅棒：振幅1.9%。",
+   "在中紅低點之上：10.6（2026/12/01）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(10.48)<MA20(10.57)<MA60(11.76)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 10.6,
+   "date": "2026/12/01",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 10.48,
+   "ma20": 10.57,
+   "ma60": 11.76
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅4.2%。",
+   "在長黑高點之下：12.35（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(10.57)<MA10(11.26)<MA20(12.27)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 12.35,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 10.57,
+   "ma10": 11.26,
+   "ma20": 12.27
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

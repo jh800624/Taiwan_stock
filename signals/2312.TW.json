@@ -1,0 +1,54 @@
+{
+ "symbol": "2312.TW",
+ "name": "Kinpo Electronics, Inc.",
+ "date": "2026/12/31",
+ "close": 25.65,
+ "changePct": 1.99,
+ "avgVolume5Lots": 9429,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅2.7%。",
+   "在長紅低點之上：24.25（2026/12/29）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 24.25,
+   "date": "2026/12/29",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 25.03,
+   "ma20": 24.6,
+   "ma60": 26.8
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅8.2%。",
+   "在長紅低點之上：23（2026/11/30）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 23,
+   "date": "2026/11/30",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 25.13,
+   "ma10": 25.13,
+   "ma20": 28.25
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

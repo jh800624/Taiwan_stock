@@ -1,0 +1,54 @@
+{
+ "symbol": "8096.TWO",
+ "name": "CoAsia Electronics Corp.",
+ "date": "2026/12/31",
+ "close": 50.9,
+ "changePct": 1.19,
+ "avgVolume5Lots": 555,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅2.6%。",
+   "在長黑高點之下：53.6（2026/12/18）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(49.74)<MA20(52.3)<MA60(66.62)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 53.6,
+   "date": "2026/12/18",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 49.74,
+   "ma20": 52.3,
+   "ma60": 66.62
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅8.4%。",
+   "在長黑高點之下：60（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(52.34)<MA10(58.91)<MA20(75.9)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 60,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 52.34,
+   "ma10": 58.91,
+   "ma20": 75.9
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

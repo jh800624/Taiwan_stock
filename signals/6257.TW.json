@@ -1,0 +1,54 @@
+{
+ "symbol": "6257.TW",
+ "name": "Sigurd Microelectronics Corporation",
+ "date": "2026/12/31",
+ "close": 133.5,
+ "changePct": 1.91,
+ "avgVolume5Lots": 4616,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅6.0%。",
+   "在長黑高點之下：142.5（2026/12/14）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(130.8)<MA20(139.53)<MA60(180.46)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 142.5,
+   "date": "2026/12/14",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 130.8,
+   "ma20": 139.53,
+   "ma60": 180.46
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅10.9%。",
+   "在長黑高點之下：156（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(139.4)<MA10(152.05)<MA20(193.68)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 156,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 139.4,
+   "ma10": 152.05,
+   "ma20": 193.68
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

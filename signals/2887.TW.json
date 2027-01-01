@@ -1,0 +1,55 @@
+{
+ "symbol": "2887.TW",
+ "name": "TS Financial Holding Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 30.65,
+ "changePct": -2.7,
+ "avgVolume5Lots": 72908,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般黑棒：振幅4.6%。",
+   "在長黑高點之下：39.55（2026/11/18）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。",
+   "爆量：量為前20根均量的2.9倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 39.55,
+   "date": "2026/11/18",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 31.45,
+   "ma20": 31.34,
+   "ma60": 36.76
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅6.9%。",
+   "在長黑高點之下：33.1（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(31.52)<MA10(34.77)<MA20(37.98)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 33.1,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 31.52,
+   "ma10": 34.77,
+   "ma20": 37.98
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

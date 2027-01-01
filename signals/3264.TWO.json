@@ -1,0 +1,54 @@
+{
+ "symbol": "3264.TWO",
+ "name": "Ardentec Corporation",
+ "date": "2026/12/31",
+ "close": 150,
+ "changePct": 0.67,
+ "avgVolume5Lots": 6336,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅4.3%。",
+   "在長黑高點之下：168（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(146.5)<MA20(152.15)<MA60(188.47)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 168,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 146.5,
+   "ma20": 152.15,
+   "ma60": 188.47
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅12.0%。",
+   "在長黑高點之下：168（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(153.1)<MA10(163.25)<MA20(202.43)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 168,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 153.1,
+   "ma10": 163.25,
+   "ma20": 202.43
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

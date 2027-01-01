@@ -1,0 +1,54 @@
+{
+ "symbol": "3035.TW",
+ "name": "Faraday Technology Corporation",
+ "date": "2026/12/31",
+ "close": 190.5,
+ "changePct": 0.79,
+ "avgVolume5Lots": 3189,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅4.2%。",
+   "在長黑高點之上：188.5（2026/12/02）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 188.5,
+   "date": "2026/12/02",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 187,
+   "ma20": 184.45,
+   "ma60": 186.83
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅9.7%。",
+   "在長黑高點之下：211.5（2026/11/16）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 211.5,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 185.2,
+   "ma10": 181.85,
+   "ma20": 186.08
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "symbol": "2912.TW",
+ "name": "President Chain Store Corporation",
+ "date": "2026/12/31",
+ "close": 207,
+ "changePct": 1.97,
+ "avgVolume5Lots": 2614,
+ "daily": {
+  "direction": "觀望",
+  "reason": "收盤已站上MA20，等方向確立。",
+  "signals": [
+   "中紅棒：振幅2.4%。",
+   "均線空頭排列：MA5(202.8)<MA20(202.88)<MA60(211.3)。",
+   "在MA60以下：多空分界偏空。",
+   "爆量：量為前20根均量的3.8倍，持有者先減碼，不是放空訊號。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 202.5,
+   "date": "2026/12/31",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 202.8,
+   "ma20": 202.88,
+   "ma60": 211.3
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅3.6%。",
+   "在長黑高點之下：228.5（2026/11/02）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(202.8)<MA10(207.7)<MA20(212.7)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 228.5,
+   "date": "2026/11/02",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 202.8,
+   "ma10": 207.7,
+   "ma20": 212.7
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

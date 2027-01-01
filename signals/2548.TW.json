@@ -1,0 +1,54 @@
+{
+ "symbol": "2548.TW",
+ "name": "Huaku Development Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 105.5,
+ "changePct": -0.94,
+ "avgVolume5Lots": 4003,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分3。",
+  "signals": [
+   "在中黑高點之下：115（2026/12/28）為多空分界，線下偏空看。",
+   "均線多頭排列：MA5(109.9)>MA20(103.93)>MA60(96.18)。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 115,
+   "date": "2026/12/28",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 109.9,
+   "ma20": 103.93,
+   "ma60": 96.18
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "長黑棒：振幅9.1%，高點115為壓力。",
+   "在長紅低點之上：103（2026/12/21）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(105.36)>MA10(98.6)>MA20(96.25)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 115,
+   "date": "2026/12/28",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 105.36,
+   "ma10": 98.6,
+   "ma20": 96.25
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

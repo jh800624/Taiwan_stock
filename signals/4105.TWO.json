@@ -1,0 +1,57 @@
+{
+ "symbol": "4105.TWO",
+ "name": "TTY Biopharm Company Limited",
+ "date": "2026/12/31",
+ "close": 92.8,
+ "changePct": 1.2,
+ "avgVolume5Lots": 1022,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅1.9%。",
+   "在中紅低點之上：90（2026/12/23）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(91.94)>MA20(87.18)>MA60(82.98)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 90,
+   "date": "2026/12/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 91.94,
+   "ma20": 87.18,
+   "ma60": 82.98
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅3.6%。",
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之上：84.5（2026/11/16）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(87.88)>MA10(84)>MA20(81.55)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 84.5,
+   "date": "2026/11/16",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 87.88,
+   "ma10": 84,
+   "ma20": 81.55
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "symbol": "3529.TWO",
+ "name": "eMemory Technology Inc.",
+ "date": "2026/12/31",
+ "close": 4035,
+ "changePct": 1.38,
+ "avgVolume5Lots": 1968,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅4.3%。",
+   "在長黑高點之上：3520（2026/12/17）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(3899)>MA20(3406)>MA60(2704.83)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 3520,
+   "date": "2026/12/17",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 3899,
+   "ma20": 3406,
+   "ma60": 2704.83
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅16.2%。",
+   "在長紅低點之上：1950（2026/11/30）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(3373)>MA10(2724.5)>MA20(2715)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 1950,
+   "date": "2026/11/30",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 3373,
+   "ma10": 2724.5,
+   "ma20": 2715
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

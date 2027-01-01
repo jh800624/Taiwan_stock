@@ -1,0 +1,55 @@
+{
+ "symbol": "2344.TW",
+ "name": "Winbond Electronics Corporation",
+ "date": "2026/12/31",
+ "close": 98,
+ "changePct": -3.45,
+ "avgVolume5Lots": 43989,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般黑棒：振幅3.0%。",
+   "在長黑高點之下：106.5（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(99.12)<MA20(104.68)<MA60(126.94)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 106.5,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 99.12,
+   "ma20": 104.68,
+   "ma60": 126.94
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅7.1%。",
+   "長上引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：116（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(103.32)<MA10(111.98)<MA20(142.54)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 116,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 103.32,
+   "ma10": 111.98,
+   "ma20": 142.54
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

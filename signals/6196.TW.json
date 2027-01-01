@@ -1,0 +1,54 @@
+{
+ "symbol": "6196.TW",
+ "name": "Marketech International Corp.",
+ "date": "2026/12/31",
+ "close": 312.5,
+ "changePct": 0.32,
+ "avgVolume5Lots": 830,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅5.9%。",
+   "在長紅低點之上：275.5（2026/11/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(307.7)<MA20(318.88)<MA60(427)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 275.5,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 307.7,
+   "ma20": 318.88,
+   "ma60": 427
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分3。",
+  "signals": [
+   "一般紅棒：振幅12.2%。",
+   "在長紅低點之上：275.5（2026/11/23）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(318.4)<MA10(355.2)<MA20(458.25)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 275.5,
+   "date": "2026/11/23",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 318.4,
+   "ma10": 355.2,
+   "ma20": 458.25
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

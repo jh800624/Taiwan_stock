@@ -1,0 +1,54 @@
+{
+ "symbol": "1434.TW",
+ "name": "Formosa Taffeta Co., Ltd.",
+ "date": "2026/12/31",
+ "close": 15.2,
+ "changePct": 0,
+ "avgVolume5Lots": 471,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅1.0%。",
+   "在中黑高點之下：15.45（2026/12/18）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(15.16)<MA20(15.38)<MA60(17.15)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 15.45,
+   "date": "2026/12/18",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 15.16,
+   "ma20": 15.38,
+   "ma60": 17.15
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "長下引線：多空拉鋸，等後續K棒表態，不單獨判斷方向。",
+   "在長黑高點之下：17.6（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(15.37)<MA10(16.24)<MA20(17.38)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 17.6,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 15.37,
+   "ma10": 16.24,
+   "ma20": 17.38
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

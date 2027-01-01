@@ -1,0 +1,54 @@
+{
+ "symbol": "3693.TWO",
+ "name": "AIC Inc.",
+ "date": "2026/12/31",
+ "close": 497.5,
+ "changePct": -0.7,
+ "avgVolume5Lots": 615,
+ "daily": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "一般紅棒：振幅3.0%。",
+   "在長紅低點之上：457（2026/12/29）為多空分界，線上偏多看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 457,
+   "date": "2026/12/29",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 482.3,
+   "ma20": 472.83,
+   "ma60": 565.47
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅14.2%。",
+   "在長黑高點之下：717（2026/11/16）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(475.8)<MA10(512.5)<MA20(587.35)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 717,
+   "date": "2026/11/16",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 475.8,
+   "ma10": 512.5,
+   "ma20": 587.35
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

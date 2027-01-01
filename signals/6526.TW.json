@@ -1,0 +1,56 @@
+{
+ "symbol": "6526.TW",
+ "name": "Airoha Technology Corp.",
+ "date": "2026/12/31",
+ "close": 896,
+ "changePct": -0.11,
+ "avgVolume5Lots": 2393,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分4。",
+  "signals": [
+   "一般紅棒：振幅4.0%。",
+   "在長黑高點之下：925（2026/12/24）為多空分界，線下偏空看。",
+   "均線多頭排列：MA5(891.6)>MA20(796.75)>MA60(746.22)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 925,
+   "date": "2026/12/24",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 891.6,
+   "ma20": 796.75,
+   "ma60": 746.22
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "偏多",
+  "reason": "多方得分5。",
+  "signals": [
+   "一般紅棒：振幅13.6%。",
+   "在長黑高點之上：757（2026/11/16）為多空分界，線上偏多看。",
+   "均線多頭排列：MA5(795.6)>MA10(732.1)>MA20(725)。",
+   "站上MA20：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 757,
+   "date": "2026/11/16",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 795.6,
+   "ma10": 732.1,
+   "ma20": 725
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

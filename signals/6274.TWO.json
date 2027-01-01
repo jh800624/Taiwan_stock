@@ -1,0 +1,54 @@
+{
+ "symbol": "6274.TWO",
+ "name": "Taiwan Union Technology Corporation",
+ "date": "2026/12/31",
+ "close": 552,
+ "changePct": -0.18,
+ "avgVolume5Lots": 7425,
+ "daily": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅5.4%。",
+   "在長黑高點之下：564（2026/12/23）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(538.2)<MA20(614.25)<MA60(980.68)。",
+   "在MA60以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 564,
+   "date": "2026/12/23",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 538.2,
+   "ma20": 614.25,
+   "ma60": 980.68
+  },
+  "noLong": true,
+  "noShort": false
+ },
+ "weekly": {
+  "direction": "偏空",
+  "reason": "空方得分4。",
+  "signals": [
+   "一般紅棒：振幅15.0%。",
+   "在長黑高點之下：777（2026/12/07）為多空分界，線下偏空看。",
+   "均線空頭排列：MA5(614.6)<MA10(760)<MA20(1128.75)。",
+   "在MA20以下：多空分界偏空。"
+  ],
+  "keyBar": {
+   "name": "長黑高點",
+   "level": 777,
+   "date": "2026/12/07",
+   "closeIsAbove": false
+  },
+  "ma": {
+   "ma5": 614.6,
+   "ma10": 760,
+   "ma20": 1128.75
+  },
+  "noLong": true,
+  "noShort": false
+ }
+}

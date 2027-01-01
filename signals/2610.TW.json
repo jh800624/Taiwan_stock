@@ -1,0 +1,54 @@
+{
+ "symbol": "2610.TW",
+ "name": "China Airlines, Ltd.",
+ "date": "2026/12/31",
+ "close": 22.1,
+ "changePct": 4.49,
+ "avgVolume5Lots": 22428,
+ "daily": {
+  "direction": "觀望",
+  "reason": "觀望。",
+  "signals": [
+   "中紅棒：振幅5.4%。",
+   "在中紅低點之上：20.65（2026/12/30）為多空分界，線上偏多看。",
+   "均線空頭排列：MA5(21.12)<MA20(21.28)<MA60(21.33)。",
+   "站上MA60：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 20.9,
+   "date": "2026/12/31",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 21.12,
+   "ma20": 21.28,
+   "ma60": 21.33
+  },
+  "noLong": true,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "長紅棒：振幅6.6%，低點20.65為支撐。",
+   "漲破長黑高點：收盤22.1突破21.4（2026/08/10），不做空。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "長紅低點",
+   "level": 20.65,
+   "date": "2026/12/28",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 21.23,
+   "ma10": 21.36,
+   "ma20": 20.89
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}

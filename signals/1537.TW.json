@@ -1,0 +1,55 @@
+{
+ "symbol": "1537.TW",
+ "name": "Kung Long Batteries Industrial Co.,Ltd",
+ "date": "2026/12/31",
+ "close": 114.5,
+ "changePct": 1.33,
+ "avgVolume5Lots": 59,
+ "daily": {
+  "direction": "偏多",
+  "reason": "多方得分7。",
+  "signals": [
+   "一般紅棒：振幅1.7%。",
+   "漲破中黑高點：收盤114.5突破114（2026/12/01），不做空。",
+   "均線多頭排列：MA5(113.4)>MA20(111.98)>MA60(111.73)。",
+   "站上MA60：多空分界偏多。",
+   "站上MA5（多頭中）：強勢特徵。"
+  ],
+  "keyBar": {
+   "name": "中黑高點",
+   "level": 114,
+   "date": "2026/12/01",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 113.4,
+   "ma20": 111.98,
+   "ma60": 111.73
+  },
+  "noLong": false,
+  "noShort": true
+ },
+ "weekly": {
+  "direction": "觀望",
+  "reason": "均線未成排列，不做單。",
+  "signals": [
+   "中紅棒：振幅2.6%。",
+   "在中黑高點之下：115（2026/10/27）為多空分界，線下偏空看。",
+   "均線未成排列：糾結或轉換中，等方向確立。",
+   "站上MA20：多空分界偏多。"
+  ],
+  "keyBar": {
+   "name": "中紅低點",
+   "level": 112,
+   "date": "2026/12/28",
+   "closeIsAbove": true
+  },
+  "ma": {
+   "ma5": 112.3,
+   "ma10": 110.95,
+   "ma20": 113.5
+  },
+  "noLong": false,
+  "noShort": true
+ }
+}
